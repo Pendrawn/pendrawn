@@ -1,7 +1,7 @@
 # Changelog
 
 ## 0.3.0
-- New name: **Pendrawn** (module id `pendrawn`). Maps made with earlier test versions (id `engraved-estate-maps`) can be moved with ⤓ .json then Open….
+- New name: **Pendrawn** (module id `pendrawn`).
 Brings in the features of the Pendragon estate maps editor 2.0.0:
 - View filter (All / Perspective / Plan) for Place, Decor, Brush and bridge styles; the generator follows it (plan-view buildings, fields, forests, contour-line hills, moat, banks, motte, watermills on the river).
 - New tools: Bank (F) and Relief (H, contour-line hills with slope zone); plan-view bridges (stone, timber); blue wash.

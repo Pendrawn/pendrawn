@@ -1,10 +1,8 @@
-# Publishes a release of the module.
+# Publishes a release of the Foundry module.
 # Trigger: publish a GitHub release whose tag is the version, e.g. v0.3.0
 # 1. writes the version and the download URLs into module.json
 # 2. builds module.zip and attaches module.json + module.zip to the release
 # 3. if the FOUNDRY_PACKAGE_TOKEN secret exists, announces the version on foundryvtt.com
-# 4. publishes the standalone editor (editor/ folder) on GitHub Pages
-#    (one-time setup: Settings > Pages > Source: "GitHub Actions")
 name: Release
 
 on:
@@ -13,8 +11,6 @@ on:
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
 
 jobs:
   build:
@@ -41,14 +37,8 @@ jobs:
              --arg u "${{ steps.meta.outputs.url }}" \
              '.version=$v | .manifest=$m | .download=$d | .url=$u | .bugs=($u+"/issues") | .changelog=($u+"/blob/main/CHANGELOG.md")' \
              module.json > module.tmp && mv module.tmp module.json
-          # the editor shows its version in the help dialog
           sed -i -E "s/const ED_VER=\"[^\"]*\"/const ED_VER=\"${{ steps.meta.outputs.version }}\"/" editor/index.html
           cat module.json
-
-      - name: Standalone editor for GitHub Pages
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: editor
 
       - name: Build module.zip
         run: zip -r module.zip module.json README.md CHANGELOG.md LICENSE scripts lang editor -x "*.DS_Store"
@@ -74,14 +64,3 @@ jobs:
             '{id:$id, release:{version:$v, manifest:$m, notes:$n, compatibility:{minimum:$min, verified:$ver}}}')
           curl -sS --fail-with-body -X POST "https://api.foundryvtt.com/_api/packages/release_version/" \
             -H "Content-Type: application/json" -H "Authorization: $TOKEN" -d "$BODY"
-
-  pages:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
-    steps:
-      - name: Deploy the standalone editor
-        id: deploy
-        uses: actions/deploy-pages@v4
