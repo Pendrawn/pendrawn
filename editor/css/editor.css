@@ -17,7 +17,8 @@ LAYOUT: barre d'outils à gauche, carte au centre, panneau d'options à droite ;
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Fell",Georgia,serif;overflow:hidden;display:grid;grid-template-rows:auto 1fr;}
 header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:8px 14px;border-bottom:1px solid var(--line);background:var(--panel)}
-header h1{font:400 24px/1 "Fell SC",serif;margin:0 10px 0 0;color:var(--red)}
+header h1{font:400 24px/1 "Fell SC",serif;margin:0 10px 0 0;color:var(--red);display:flex;align-items:center;gap:8px}
+header h1 .logo{width:34px;height:34px;flex:none}
 header .sp{flex:1}
 button,select,input,textarea{font:inherit;color:var(--ink)}
 button{background:transparent;border:1px solid var(--line);border-radius:6px;padding:6px 11px;min-height:36px;cursor:pointer}

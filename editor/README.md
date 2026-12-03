@@ -26,6 +26,7 @@ lang/en.json          texts displayed in English
 lang/help.fr.html     user guide, French
 lang/help.en.html     user guide, English
 data/names.json       place names used by the generator
+img/                  Pendrawn logo (header)
 sprites/, fonts/      engraved symbols (CC0) and IM Fell fonts (OFL) — see NOTICE.md
 ```
 
