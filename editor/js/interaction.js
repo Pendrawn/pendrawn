@@ -60,7 +60,7 @@ function moveSel(s,o,dx,dy){
 function finishLine(){
   if(!drawing)return;const d=drawing;drawing=null;
   const need=(d.kind==="border"||d.kind==="lake"||d.kind==="relief"||(d.kind==="earth"&&opt.earthCl))?3:2,ok=d.pts.length>=need;
-  if(ok){commit();if(d.kind==="river")doc.rivers.push({pts:d.pts,w0:opt.lineWidth0,w1:opt.lineWidth1});if(d.kind==="road")doc.roads.push({pts:d.pts,k:opt.roadKind});if(d.kind==="relief")doc.relief.push({pts:d.pts,n:opt.relN,irr:opt.relIrr,t:opt.relT,sl:opt.relSl});if(d.kind==="earth")doc.earth.push({pts:d.pts,k:opt.earthKind,w:opt.earthW,sd:opt.earthSide,cl:opt.earthCl,dn:opt.earthDen});if(d.kind==="border")doc.border={pts:d.pts,mk:opt.borderMk,ev:opt.borderEv,col:opt.borderCol};if(d.kind==="lake"){doc.lakes=doc.lakes||[];doc.lakes.push(Object.assign({pts:d.pts,k:opt.lakeKind},opt.lakeReeds!=null?{rd:opt.lakeReeds}:{}))}}
+  if(ok){commit();if(d.kind==="river")doc.rivers.push({pts:d.pts,w0:opt.lineWidth0,w1:opt.lineWidth1});if(d.kind==="road")doc.roads.push({pts:d.pts,k:opt.roadKind});if(d.kind==="relief")doc.relief.push({pts:d.pts,n:opt.relN,irr:opt.relIrr,t:opt.relT,sl:opt.relSl});if(d.kind==="earth")doc.earth.push({pts:d.pts,k:opt.earthKind,w:opt.earthW,sd:opt.earthSide,cl:opt.earthCl,dn:opt.earthDen});if(d.kind==="border")(doc.borders=doc.borders||[]).push({pts:d.pts,mk:opt.borderMk,ev:opt.borderEv,col:opt.borderCol});if(d.kind==="lake"){doc.lakes=doc.lakes||[];doc.lakes.push(Object.assign({pts:d.pts,k:opt.lakeKind},opt.lakeReeds!=null?{rd:opt.lakeReeds}:{}))}}
   else toast(TF("Tracé trop court : il faut au moins {1} points.",need));
   render();
 }

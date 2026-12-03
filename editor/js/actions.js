@@ -34,8 +34,8 @@ function askConfirm(msg,okLabel,onOk){
   addEventListener("keydown",key,true);document.body.appendChild(d);d.querySelector('[data-a="ok"]').focus();
 }
 function duplicateSel(){
-  if(!sel)return;const LK={river:"rivers",road:"roads",lake:"lakes",earth:"earth",relief:"relief"};const its=(sel.kind==="multi"?sel.items:[sel]).filter(i=>["sym","label","bridge","wash"].includes(i.kind)||(i.kind==="line"&&LK[i.lk]));
-  if(!its.length){toast("Les limites du domaine ne se dupliquent pas.");return}
+  if(!sel)return;const LK={river:"rivers",road:"roads",lake:"lakes",earth:"earth",relief:"relief",border:"borders"};const its=(sel.kind==="multi"?sel.items:[sel]).filter(i=>["sym","label","bridge","wash"].includes(i.kind)||(i.kind==="line"&&LK[i.lk]));
+  if(!its.length){toast("Cet élément ne se duplique pas.");return}
   commit();const D=22,out=[];
   for(const it of its){const c=JSON.parse(JSON.stringify(it.ref,(k,v)=>k==="_box"?undefined:v));if(it.kind==="line"){c.pts=c.pts.map(q=>[q[0]+D,q[1]+D]);(doc[LK[it.lk]]=doc[LK[it.lk]]||[]).push(c);out.push({kind:"line",lk:it.lk,ref:c,v:-1});continue}c.x=Math.round(c.x+D);c.y=Math.round(c.y+D);
     ({sym:doc.syms,label:doc.labels,bridge:doc.bridges=doc.bridges||[],wash:doc.washes})[it.kind].push(c);out.push({kind:it.kind,ref:c})}
@@ -43,7 +43,7 @@ function duplicateSel(){
 }
 function clearAll(){askConfirm("Vider entièrement la carte ?<br><small>Le cartouche, la rose des vents et le blason restent. « Annuler » (Ctrl+Z) permet de revenir en arrière.</small>","Tout supprimer",doClearAll)}
 function doClearAll(){
-  commit();Object.assign(doc,{rivers:[],lakes:[],roads:[],earth:[],relief:[],bridges:[],border:null,syms:[],labels:[],washes:[]});
+  commit();Object.assign(doc,{rivers:[],lakes:[],roads:[],earth:[],relief:[],bridges:[],borders:[],syms:[],labels:[],washes:[]});
   sel=null;drawing=null;render();panel();updUndo();toast("Carte vidée.");
 }
 function deleteSel(){
@@ -54,7 +54,7 @@ function deleteSel(){
   if(sel.kind==="sym")doc.syms.splice(doc.syms.indexOf(sel.ref),1);
   else if(sel.kind==="label")doc.labels.splice(doc.labels.indexOf(sel.ref),1);
   else if(sel.kind==="bridge")doc.bridges.splice(doc.bridges.indexOf(sel.ref),1);
-  else if(sel.kind==="line"){if(sel.v>=0&&sel.ref.pts.length>(sel.lk==="border"||sel.lk==="lake"||sel.lk==="relief"||(sel.lk==="earth"&&sel.ref.cl)?3:2)){sel.ref.pts.splice(sel.v,1)}else{if(sel.lk==="river")doc.rivers.splice(doc.rivers.indexOf(sel.ref),1);if(sel.lk==="road")doc.roads.splice(doc.roads.indexOf(sel.ref),1);if(sel.lk==="earth")doc.earth.splice(doc.earth.indexOf(sel.ref),1);if(sel.lk==="relief")doc.relief.splice(doc.relief.indexOf(sel.ref),1);if(sel.lk==="border")doc.border=null;if(sel.lk==="lake")doc.lakes.splice(doc.lakes.indexOf(sel.ref),1)}}
+  else if(sel.kind==="line"){if(sel.v>=0&&sel.ref.pts.length>(sel.lk==="border"||sel.lk==="lake"||sel.lk==="relief"||(sel.lk==="earth"&&sel.ref.cl)?3:2)){sel.ref.pts.splice(sel.v,1)}else{if(sel.lk==="river")doc.rivers.splice(doc.rivers.indexOf(sel.ref),1);if(sel.lk==="road")doc.roads.splice(doc.roads.indexOf(sel.ref),1);if(sel.lk==="earth")doc.earth.splice(doc.earth.indexOf(sel.ref),1);if(sel.lk==="relief")doc.relief.splice(doc.relief.indexOf(sel.ref),1);if(sel.lk==="border")doc.borders.splice(doc.borders.indexOf(sel.ref),1);if(sel.lk==="lake")doc.lakes.splice(doc.lakes.indexOf(sel.ref),1)}}
   else if(sel.kind==="blason")doc.blason.on=false;else if(sel.kind==="cartouche")doc.cartouche.on=false;else if(sel.kind==="compass")doc.compass.on=false;else if(sel.kind==="echelle")doc.echelle.on=false;
   sel=null;render();panel();updUndo();
 }

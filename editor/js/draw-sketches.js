@@ -267,7 +267,7 @@ function render(tgt,o){o=o||{};
   doc.rivers.forEach(r=>drawRiver(x,r));
   (doc.lakes||[]).forEach(l=>drawLake(x,l));
   (doc.bridges||[]).forEach(b=>drawBridge(x,b));
-  if(doc.border&&doc.border.pts.length>2)drawBorder(x,doc.border);
+  (doc.borders||[]).forEach(b=>{if(b.pts.length>2)drawBorder(x,b)});
   [...doc.syms].sort(zOrder).forEach(s=>drawSprite(x,s));
   doc.labels.forEach(l=>drawLabel(x,l));
   if(!o.noDeco){if(doc.cartouche.on)drawCartouche(x);if(doc.compass.on)drawCompass(x);if(doc.echelle&&doc.echelle.on)drawEchelle(x);drawBlason(x)}
@@ -294,7 +294,7 @@ function paint(){
   if(drawing&&drawing.pts.length){c.strokeStyle="#c0392b";c.lineWidth=2*u;c.beginPath();const p=spline(hover?[...drawing.pts,hover]:drawing.pts,(drawing.kind==="border"||drawing.kind==="lake"||drawing.kind==="relief"||(drawing.kind==="earth"&&opt.earthCl)),10);p.forEach((q,i)=>i?c.lineTo(...q):c.moveTo(...q));c.stroke()}
   if(hover&&(tool==="brush"||tool==="erase"||tool==="wash")){c.strokeStyle=(tool==="erase"||(tool==="wash"&&opt.washErase))?"#c0392b":"rgba(58,38,24,0.8)";c.lineWidth=1.5*u;c.beginPath();c.arc(hover[0],hover[1],opt.radius,0,7);c.stroke()}
 }
-function allLines(){const out=[];doc.rivers.forEach((r,i)=>out.push({kind:"river",ref:r,pts:r.pts}));doc.roads.forEach(r=>out.push({kind:"road",ref:r,pts:r.pts}));(doc.earth||[]).forEach(r=>out.push({kind:"earth",ref:r,pts:r.pts}));(doc.relief||[]).forEach(r=>out.push({kind:"relief",ref:r,pts:r.pts}));(doc.lakes||[]).forEach(l=>out.push({kind:"lake",ref:l,pts:l.pts}));if(doc.border)out.push({kind:"border",ref:doc.border,pts:doc.border.pts});return out}
+function allLines(){const out=[];doc.rivers.forEach((r,i)=>out.push({kind:"river",ref:r,pts:r.pts}));doc.roads.forEach(r=>out.push({kind:"road",ref:r,pts:r.pts}));(doc.earth||[]).forEach(r=>out.push({kind:"earth",ref:r,pts:r.pts}));(doc.relief||[]).forEach(r=>out.push({kind:"relief",ref:r,pts:r.pts}));(doc.lakes||[]).forEach(l=>out.push({kind:"lake",ref:l,pts:l.pts}));(doc.borders||[]).forEach(b=>out.push({kind:"border",ref:b,pts:b.pts}));return out}
 function selBox(s){
   if(s.kind==="multi")return null;
   if(s.kind==="wash")return [s.ref.x-s.ref.r*.5,s.ref.y-s.ref.r*.5,s.ref.x+s.ref.r*.5,s.ref.y+s.ref.r*.5];

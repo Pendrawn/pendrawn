@@ -166,7 +166,7 @@
   "Saturation": "Saturation",
   "Luminosité": "Lightness",
   "OK": "OK",
-  "Les limites du domaine ne se dupliquent pas.": "The estate boundary cannot be duplicated.",
+  "Cet élément ne se duplique pas.": "This item cannot be duplicated.",
   "{1} éléments dupliqués.": "{1} items duplicated.",
   "Élément": "Item",
   "Élément dupliqué.": "Item duplicated.",

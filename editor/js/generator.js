@@ -45,7 +45,7 @@ function generate(){
   L(d.syms[d.syms.length-1],{t:P.house(manorName),x:Math.round(manor[0]),y:Math.round(manor[1])+30,size:40,f:"sc",a:0,red:false});
   // limites
   const bp=[];const rx=rnd(.33,.42)*W,ry=rnd(.34,.42)*H;for(let k=0;k<12;k++){const a=k/12*6.283,f=rnd(.8,1.12);bp.push([Math.round(Math.max(90,Math.min(W-90,manor[0]+Math.cos(a)*rx*f))),Math.round(Math.max(90,Math.min(H-90,manor[1]+Math.sin(a)*ry*f)))])}
-  d.border={pts:bp};
+  d.borders=[{pts:bp}];
   const inside=p=>{let c=false;for(let i=0,j=bp.length-1;i<bp.length;j=i++){const a=bp[i],b=bp[j];if((a[1]>p[1])!==(b[1]>p[1])&&p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0])c=!c}return c};
   // chapelle et moulin
   const ch=[manor[0]+rnd(-210,-140),manor[1]+rnd(-40,10)];d.syms.push({c:"eglise",i:Math.floor(R()*4),x:Math.round(ch[0]),y:Math.round(ch[1]),s:1.1,f:false});taken.push(ch);

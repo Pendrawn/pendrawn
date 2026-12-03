@@ -43,7 +43,7 @@ function rectSelect(a,b){
 function removeItem(it){
   const out=(a,x)=>{const i=a.indexOf(x);if(i>=0)a.splice(i,1)};
   if(it.kind==="sym")out(doc.syms,it.ref);else if(it.kind==="label")out(doc.labels,it.ref);else if(it.kind==="bridge")out(doc.bridges,it.ref);else if(it.kind==="wash")out(doc.washes,it.ref);
-  else if(it.kind==="line"){if(it.lk==="river")out(doc.rivers,it.ref);if(it.lk==="road")out(doc.roads,it.ref);if(it.lk==="earth")out(doc.earth,it.ref);if(it.lk==="relief")out(doc.relief,it.ref);if(it.lk==="lake")out(doc.lakes,it.ref);if(it.lk==="border")doc.border=null}
+  else if(it.kind==="line"){if(it.lk==="river")out(doc.rivers,it.ref);if(it.lk==="road")out(doc.roads,it.ref);if(it.lk==="earth")out(doc.earth,it.ref);if(it.lk==="relief")out(doc.relief,it.ref);if(it.lk==="lake")out(doc.lakes,it.ref);if(it.lk==="border")out(doc.borders,it.ref)}
   else if(it.kind==="blason")doc.blason.on=false;else if(it.kind==="cartouche")doc.cartouche.on=false;else if(it.kind==="compass")doc.compass.on=false;else if(it.kind==="echelle")doc.echelle.on=false;
 }
 function showHelp(){
