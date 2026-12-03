@@ -1,0 +1,38 @@
+{
+  "id": "pendrawn",
+  "title": "Pendrawn — Engraved Estate Maps",
+  "description": "Generate and draw the map of a manor, fief or village estate in the style of an old engraved map (ink on parchment, period symbols), in perspective or seen from above, right inside Foundry. The editable map is stored in the scene and the image is applied as its background. System agnostic. / Générez et dessinez la carte d'un domaine, d'un fief ou d'un village dans le style d'une carte gravée ancienne, en perspective ou vue de dessus, directement dans Foundry.",
+  "version": "0.3.0",
+  "authors": [
+    {
+      "name": "Tontione"
+    }
+  ],
+  "compatibility": {
+    "minimum": "13",
+    "verified": "14"
+  },
+  "esmodules": [
+    "scripts/main.js"
+  ],
+  "socket": true,
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    },
+    {
+      "lang": "fr",
+      "name": "Français",
+      "path": "lang/fr.json"
+    }
+  ],
+  "url": "https://github.com/Pendrawn/pendrawn",
+  "manifest": "https://github.com/Pendrawn/pendrawn/releases/latest/download/module.json",
+  "download": "https://github.com/Pendrawn/pendrawn/releases/download/v0.3.0/module.zip",
+  "license": "LICENSE",
+  "readme": "README.md",
+  "bugs": "https://github.com/Pendrawn/pendrawn/issues",
+  "changelog": "https://github.com/Pendrawn/pendrawn/blob/main/CHANGELOG.md"
+}

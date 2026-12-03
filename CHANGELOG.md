@@ -1,0 +1,19 @@
+# Changelog
+
+## 0.3.0
+- New name: **Pendrawn** (module id `pendrawn`). Maps made with earlier test versions (id `engraved-estate-maps`) can be moved with ⤓ .json then Open….
+Brings in the features of the Pendragon estate maps editor 2.0.0:
+- View filter (All / Perspective / Plan) for Place, Decor, Brush and bridge styles; the generator follows it (plan-view buildings, fields, forests, contour-line hills, moat, banks, motte, watermills on the river).
+- New tools: Bank (F) and Relief (H, contour-line hills with slope zone); plan-view bridges (stone, timber); blue wash.
+- New items: walls and enclosures (26), plan-view trees, forests, buildings, fields and marshes.
+- Compass rose: 6 styles, rotation and size. Background tint. Built-in colour picker.
+- Easier selection of areas (hover outline, click inside), Ctrl+D on lines and reliefs, compact tool column.
+- Export window: size 25–200 %, auto-crop, keep/hide cartouche, compass, scale bar and arms, WebP/PNG/JPEG. Apply to scene uses it; the scene takes the image size.
+- Estate map button shown to any player who owns at least one estate scene, with a chooser when they own several.
+- All new texts in English and French.
+
+## 0.2.0
+- Stacking order for symbols (⇈ ↑ ↓ ⇊ buttons, Page Up / Page Down).
+
+## 0.1.0
+- First system-agnostic release, English and French interface, name sets, configurable coat of arms.

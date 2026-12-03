@@ -1,0 +1,36 @@
+{
+  "EEM": {
+    "Title": "Estate map — Pendrawn",
+    "Button": "Estate map",
+    "Warn": {
+      "NoScene": "No scene to map.",
+      "NoEstate": "You do not own any estate yet."
+    },
+    "Error": {
+      "NotOwner": "You do not own this scene.",
+      "UploadRefused": "The upload was refused.",
+      "NoGM": "You are not allowed to upload images, and no GM is connected to do it for you. The map is saved; try again when a GM is online.",
+      "GMTimeout": "The GM did not answer in time."
+    },
+    "Settings": {
+      "UploadFolder": {
+        "Name": "Image folder",
+        "Hint": "Folder (inside Data) where map images applied to scenes are stored."
+      },
+      "HeraldryPages": {
+        "Name": "Coat of arms pages",
+        "Hint": "Journal page names, comma-separated. A page with one of these names that contains an image is offered as a coat of arms in the editor. Leave empty to disable."
+      },
+      "HeraldryField": {
+        "Name": "Actor coat of arms field",
+        "Hint": "Path of an actor field holding a coat of arms image, e.g. system.heraldry for Pendragon. Leave empty if your system has none."
+      },
+      "SceneSize": {
+        "Name": "Resize the scene",
+        "Hint": "Sets the scene to the image size when the map is applied as background."
+      }
+    },
+    "Estate": "Estate",
+    "Open": "Open"
+  }
+}

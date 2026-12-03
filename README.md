@@ -1,0 +1,85 @@
+# Pendrawn — Engraved Estate Maps
+
+*Français plus bas.*
+
+Generate and draw the map of a manor, fief or village estate in the style of an old engraved map — brown ink on parchment, period symbols, red boundary dots, cartouche and compass rose — without leaving Foundry VTT. Works with any game system.
+
+## Features
+- **Generator**: one click gives a complete estate (manor house, villages, fields, woods, hills, river with bridges, roads, chapel, mill, boundary). Same seed, same map. Place-name sets: English, French, German, and English landscape with French-style names.
+- **Perspective or plan**: a View filter switches between engraved symbols drawn in perspective and items seen from above (buildings, fields, forests, walls and enclosures, contour-line hills, banks and ditches, plan-view bridges); the generator follows it.
+- **Editor**: place symbols and decorations, paint terrain with a brush, draw rivers, roads (three kinds), bodies of water and boundaries, colour washes, texts, bridges (three styles), cartouche, compass rose (6 styles), scale bar, frame, background tint, coat of arms, stacking order.
+- **Stored in the scene**: the editable map is saved in the scene itself; reopen the editor any time to change it. **Apply to scene** exports an image (size, cropping and format chosen in the export window) and sets it as the scene background.
+- **Players**: a player who owns a scene can open the editor for it. If players cannot upload files, the image is relayed through the GM's browser.
+- Interface in English and French (follows Foundry's language).
+
+## Use
+- Open a scene and click **Estate map — Pendrawn** in the token controls, or right-click a scene in the Scenes directory.
+- Macro: `game.modules.get("pendrawn").api.open("<scene id>")`.
+
+## Settings
+- **Image folder**: where applied images are stored (default `assets/pendrawn`).
+- **Coat of arms pages**: journal page names that hold a coat of arms image (default: Heraldry, Coat of arms, Blason, Armoiries, Wappen).
+- **Actor coat of arms field**: actor field holding a coat of arms image, if your system has one (for example `system.heraldry` with Pendragon).
+- **Resize the scene**: give the scene the size of the image when applying.
+
+<!-- KOFI
+## Support the project
+Pendrawn is free. If it is useful at your table and you would like to support its development, you can buy me a coffee on Ko-fi: https://ko-fi.com/KOFI_USERNAME
+
+[![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/KOFI_USERNAME)
+KOFI -->
+
+## Try it online
+The editor also runs on its own in any browser, without Foundry: https://pendrawn.github.io/pendrawn/ (maps are kept in your browser; export the image or the .json to use them elsewhere).
+
+## Install
+In Foundry, Add-on Modules › Install Module, search for “Pendrawn”, or paste this manifest URL:
+`https://github.com/Pendrawn/pendrawn/releases/latest/download/module.json`
+
+Bugs and ideas: https://github.com/Pendrawn/pendrawn/issues
+
+## Credits and licences
+- Code: MIT licence (see `LICENSE`).
+- Engraved symbols: K. M. Alexander's free map brush sets (Vischer, Blaeu, Braun, L'Isle, Gomboust), released under **CC0** (public domain) — https://kmalexander.com/free-stuff/fantasy-map-brushes/ — PNG conversions by Richard Moyer. Symbols recoloured and cropped for this module.
+- Typeface: IM Fell English and IM Fell English SC by Igino Marini, SIL Open Font License 1.1 (see `editor/fonts/OFL.txt`).
+- Walls and enclosures, plan-view items, bridges, roads, reliefs, banks, washes, frames, compass roses, figures, animals and other decorations without a K. M. Alexander sprite are drawn by the module.
+
+---
+
+# Pendrawn — Cartes de domaines gravées
+
+Générez et dessinez la carte d'un manoir, d'un fief ou d'un village dans le style d'une carte gravée ancienne (encre brune sur parchemin, symboles d'époque, limites en points rouges, cartouche, rose des vents) sans quitter Foundry VTT. Fonctionne avec tous les systèmes de jeu.
+
+## Fonctions
+- **Générateur** : un clic donne un domaine complet (demeure, villages, champs, bois, collines, rivière et ponts, chemins, chapelle, moulin, limites). Même graine, même carte. Jeux de noms : anglais, français, allemands, et campagne anglaise avec des noms francisés.
+- **Perspective ou plan** : un filtre Vue bascule entre les symboles gravés en perspective et les éléments vus de dessus (bâtiments, champs, forêts, murs et enceintes, collines en courbes de niveau, talus et fossés, ponts en plan) ; le générateur le suit.
+- **Éditeur** : lieux et décors, pinceau de terrain, rivières, chemins (trois types), étendues d'eau, limites, lavis de couleur, textes, ponts (trois styles), cartouche, rose des vents (6 styles), échelle, cadre, teinte du fond, blason, ordre de superposition.
+- **Rangée dans la scène** : la carte modifiable est enregistrée dans la scène elle-même. **Appliquer à la scène** exporte l’image (taille, recadrage et format dans la fenêtre d’export) et la met en fond de la scène.
+- **Joueurs** : un joueur propriétaire d'une scène peut ouvrir l'éditeur pour cette scène. S'il n'a pas le droit de téléverser, l'image passe par le navigateur du MJ.
+- Interface en français et en anglais (suit la langue de Foundry).
+
+## Utilisation
+- Ouvrir une scène et cliquer sur **Carte du domaine** dans les outils des jetons, ou faire un clic droit sur une scène dans le répertoire des scènes.
+- Macro : `game.modules.get("pendrawn").api.open("<id de scène>")`.
+
+## Réglages
+- **Dossier des images**, **Pages de blason**, **Champ de blason des acteurs** (par exemple `system.heraldry` pour Pendragon), **Redimensionner la scène**.
+
+<!-- KOFI
+## Soutenir le projet
+Pendrawn est gratuit. S'il vous rend service et que vous souhaitez soutenir son développement, vous pouvez m'offrir un café sur Ko-fi : https://ko-fi.com/KOFI_USERNAME
+KOFI -->
+
+## Essayer en ligne
+L'éditeur fonctionne aussi seul, dans n'importe quel navigateur, sans Foundry : https://pendrawn.github.io/pendrawn/ (les cartes restent dans votre navigateur ; exportez l'image ou le .json pour les utiliser ailleurs).
+
+## Installation
+Dans Foundry, Modules › Installer un module, cherchez « Pendrawn », ou collez l'URL du manifeste :
+`https://github.com/Pendrawn/pendrawn/releases/latest/download/module.json`
+
+Bugs et idées : https://github.com/Pendrawn/pendrawn/issues
+
+## Crédits et licences
+- Code : licence MIT (voir `LICENSE`).
+- Symboles gravés : jeux de pinceaux gratuits de K. M. Alexander (Vischer, Blaeu, Braun, L'Isle, Gomboust), sous licence **CC0** (domaine public), conversions PNG de Richard Moyer.
+- Police : IM Fell English et IM Fell English SC d'Igino Marini, SIL Open Font License 1.1.

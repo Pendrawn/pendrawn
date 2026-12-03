@@ -1,0 +1,36 @@
+{
+  "EEM": {
+    "Title": "Carte du domaine — Pendrawn",
+    "Button": "Carte du domaine",
+    "Warn": {
+      "NoScene": "Aucune scène à cartographier.",
+      "NoEstate": "Aucun domaine ne vous appartient pour l'instant."
+    },
+    "Error": {
+      "NotOwner": "Vous n'êtes pas propriétaire de cette scène.",
+      "UploadRefused": "Le téléversement a été refusé.",
+      "NoGM": "Vous n'avez pas le droit de téléverser d'images, et aucun MJ n'est connecté pour le faire à votre place. La carte est enregistrée ; réessayez quand un MJ sera là.",
+      "GMTimeout": "Le MJ n'a pas répondu à temps."
+    },
+    "Settings": {
+      "UploadFolder": {
+        "Name": "Dossier des images",
+        "Hint": "Dossier (dans Data) où sont déposées les images de carte appliquées aux scènes."
+      },
+      "HeraldryPages": {
+        "Name": "Pages de blason",
+        "Hint": "Noms de pages de journal, séparés par des virgules. Une page portant l'un de ces noms et contenant une image est proposée comme blason dans l'éditeur. Laisser vide pour désactiver."
+      },
+      "HeraldryField": {
+        "Name": "Champ de blason des acteurs",
+        "Hint": "Chemin d'un champ d'acteur contenant une image de blason, par exemple system.heraldry pour Pendragon. Laisser vide si votre système n'en a pas."
+      },
+      "SceneSize": {
+        "Name": "Redimensionner la scène",
+        "Hint": "Donne à la scène la taille de l'image quand la carte est appliquée en fond."
+      }
+    },
+    "Estate": "Domaine",
+    "Open": "Ouvrir"
+  }
+}

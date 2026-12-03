@@ -1,0 +1,87 @@
+# Publishes a release of the module.
+# Trigger: publish a GitHub release whose tag is the version, e.g. v0.3.0
+# 1. writes the version and the download URLs into module.json
+# 2. builds module.zip and attaches module.json + module.zip to the release
+# 3. if the FOUNDRY_PACKAGE_TOKEN secret exists, announces the version on foundryvtt.com
+# 4. publishes the standalone editor (editor/ folder) on GitHub Pages
+#    (one-time setup: Settings > Pages > Source: "GitHub Actions")
+name: Release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Version and URLs from the release
+        id: meta
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          VERSION="${TAG#v}"
+          REPO="https://github.com/${GITHUB_REPOSITORY}"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "manifest=$REPO/releases/latest/download/module.json" >> "$GITHUB_OUTPUT"
+          echo "download=$REPO/releases/download/$TAG/module.zip" >> "$GITHUB_OUTPUT"
+          echo "url=$REPO" >> "$GITHUB_OUTPUT"
+
+      - name: Update module.json
+        run: |
+          jq --arg v "${{ steps.meta.outputs.version }}" \
+             --arg m "${{ steps.meta.outputs.manifest }}" \
+             --arg d "${{ steps.meta.outputs.download }}" \
+             --arg u "${{ steps.meta.outputs.url }}" \
+             '.version=$v | .manifest=$m | .download=$d | .url=$u | .bugs=($u+"/issues") | .changelog=($u+"/blob/main/CHANGELOG.md")' \
+             module.json > module.tmp && mv module.tmp module.json
+          # the editor shows its version in the help dialog
+          sed -i -E "s/const ED_VER=\"[^\"]*\"/const ED_VER=\"${{ steps.meta.outputs.version }}\"/" editor/index.html
+          cat module.json
+
+      - name: Standalone editor for GitHub Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: editor
+
+      - name: Build module.zip
+        run: zip -r module.zip module.json README.md CHANGELOG.md LICENSE scripts lang editor -x "*.DS_Store"
+
+      - name: Attach files to the release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            module.json
+            module.zip
+
+      - name: Announce the version on foundryvtt.com
+        env:
+          TOKEN: ${{ secrets.FOUNDRY_PACKAGE_TOKEN }}
+        if: ${{ env.TOKEN != '' }}
+        run: |
+          MIN=$(jq -r '.compatibility.minimum' module.json)
+          VER=$(jq -r '.compatibility.verified' module.json)
+          BODY=$(jq -n --arg id "$(jq -r .id module.json)" --arg v "${{ steps.meta.outputs.version }}" \
+            --arg m "https://github.com/${GITHUB_REPOSITORY}/releases/download/${GITHUB_REF_NAME}/module.json" \
+            --arg n "https://github.com/${GITHUB_REPOSITORY}/releases/tag/${GITHUB_REF_NAME}" \
+            --arg min "$MIN" --arg ver "$VER" \
+            '{id:$id, release:{version:$v, manifest:$m, notes:$n, compatibility:{minimum:$min, verified:$ver}}}')
+          curl -sS --fail-with-body -X POST "https://api.foundryvtt.com/_api/packages/release_version/" \
+            -H "Content-Type: application/json" -H "Authorization: $TOKEN" -d "$BODY"
+
+  pages:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Deploy the standalone editor
+        id: deploy
+        uses: actions/deploy-pages@v4
