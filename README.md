@@ -39,7 +39,7 @@ In Foundry, Add-on Modules › Install Module, search for “Pendrawn”, or pas
 Bugs and ideas: https://github.com/Pendrawn/pendrawn/issues
 
 ## Credits and licences
-- Code: MIT licence (see `LICENSE`).
+- Code: MIT License (see `LICENSE`; third-party assets are listed in `NOTICE.md`).
 - Engraved symbols: K. M. Alexander's free map brush sets (Vischer, Blaeu, Braun, L'Isle, Gomboust), released under **CC0** (public domain) — https://kmalexander.com/free-stuff/fantasy-map-brushes/ — PNG conversions by Richard Moyer. Symbols recoloured and cropped for this module.
 - Typeface: IM Fell English and IM Fell English SC by Igino Marini, SIL Open Font License 1.1 (see `editor/fonts/OFL.txt`).
 - Walls and enclosures, plan-view items, bridges, roads, reliefs, banks, washes, frames, compass roses, figures, animals and other decorations without a K. M. Alexander sprite are drawn by the module.
@@ -81,7 +81,7 @@ Dans Foundry, Modules › Installer un module, cherchez « Pendrawn », ou colle
 Bugs et idées : https://github.com/Pendrawn/pendrawn/issues
 
 ## Crédits et licences
-- Code : licence MIT (voir `LICENSE`).
+- Code : licence MIT (voir `LICENSE` ; les éléments tiers sont listés dans `NOTICE.md`).
 - Symboles gravés : jeux de pinceaux gratuits de K. M. Alexander (Vischer, Blaeu, Braun, L'Isle, Gomboust), sous licence **CC0** (domaine public), conversions PNG de Richard Moyer.
 - Police : IM Fell English et IM Fell English SC d'Igino Marini, SIL Open Font License 1.1.
 - Conception et direction : Tontione. Code écrit avec l'aide de **Claude** (Anthropic), un assistant d'intelligence artificielle ; les symboles gravés et la police sont les œuvres humaines créditées ci-dessus.

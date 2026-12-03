@@ -1,0 +1,7 @@
+# Notice
+
+Pendrawn is distributed under the MIT License (see `LICENSE`), which covers its code.
+Third-party assets included in the module keep their own licences:
+
+- `editor/sprites/` : engraved symbols from K. M. Alexander's free map brush sets (Vischer, Blaeu, Braun, L'Isle, Gomboust), CC0 1.0 (public domain) — https://kmalexander.com/free-stuff/fantasy-map-brushes/ — PNG conversions by Richard Moyer, recoloured and cropped for Pendrawn. Other sprites in this folder are drawn by Pendrawn's code and fall under the MIT License.
+- `editor/fonts/` : IM Fell English and IM Fell English SC by Igino Marini, SIL Open Font License 1.1 (see `editor/fonts/OFL.txt`).
