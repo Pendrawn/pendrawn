@@ -43,6 +43,7 @@ Bugs and ideas: https://github.com/Pendrawn/pendrawn/issues
 - Engraved symbols: K. M. Alexander's free map brush sets (Vischer, Blaeu, Braun, L'Isle, Gomboust), released under **CC0** (public domain) — https://kmalexander.com/free-stuff/fantasy-map-brushes/ — PNG conversions by Richard Moyer. Symbols recoloured and cropped for this module.
 - Typeface: IM Fell English and IM Fell English SC by Igino Marini, SIL Open Font License 1.1 (see `editor/fonts/OFL.txt`).
 - Walls and enclosures, plan-view items, bridges, roads, reliefs, banks, washes, frames, compass roses, figures, animals and other decorations without a K. M. Alexander sprite are drawn by the module.
+- Design and direction: Tontione. Code written with the help of **Claude** (Anthropic), an AI assistant; the engraved symbols and the typeface are the human-made works credited above.
 
 ---
 
@@ -83,3 +84,4 @@ Bugs et idées : https://github.com/Pendrawn/pendrawn/issues
 - Code : licence MIT (voir `LICENSE`).
 - Symboles gravés : jeux de pinceaux gratuits de K. M. Alexander (Vischer, Blaeu, Braun, L'Isle, Gomboust), sous licence **CC0** (domaine public), conversions PNG de Richard Moyer.
 - Police : IM Fell English et IM Fell English SC d'Igino Marini, SIL Open Font License 1.1.
+- Conception et direction : Tontione. Code écrit avec l'aide de **Claude** (Anthropic), un assistant d'intelligence artificielle ; les symboles gravés et la police sont les œuvres humaines créditées ci-dessus.
