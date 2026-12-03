@@ -1,6 +1,6 @@
 {
   "EEM": {
-    "Title": "Carte du domaine — Pendrawn",
+    "Title": "Carte du domaine - Pendrawn",
     "Button": "Carte du domaine",
     "Warn": {
       "NoScene": "Aucune scène à cartographier.",
@@ -18,7 +18,7 @@
         "Hint": "Dossier (dans Data) où sont déposées les images de carte appliquées aux scènes."
       },
       "HeraldryPages": {
-        "Name": "Pages de blason",
+        "Name": "Pages des blasons",
         "Hint": "Noms de pages de journal, séparés par des virgules. Une page portant l'un de ces noms et contenant une image est proposée comme blason dans l'éditeur. Laisser vide pour désactiver."
       },
       "HeraldryField": {
