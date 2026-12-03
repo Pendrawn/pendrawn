@@ -1,0 +1,74 @@
+/* Pendrawn editor — Constants, utilities, the map document, undo / redo. */
+const W = 2400, H = 1600;   // map size in pixels
+const FAPI = (()=>{try{return window.parent!==window?window.parent.game?.modules?.get("pendrawn")?.api||null:null}catch(e){return null}})();
+const SCENE_ID = new URLSearchParams(location.search).get("scene") || (()=>{try{return window.frameElement?.dataset?.scene||null}catch(e){return null}})();
+const LSKEY = "pendrawn-map"+(SCENE_ID?"-"+SCENE_ID:"");
+const C = {parch:"#ECE0C4", ink:"#3A2618", water:"rgba(128,152,160,0.62)", red:"#96281C", wash:"rgba(120,132,88,0.30)"};
+const WASH = {vert:{n:"Vert pastel",rgb:"rgb(120,132,88)",a:.32},vert_sombre:{n:"Vert sombre",rgb:"rgb(46,66,34)",a:.42},marron:{n:"Marron",rgb:"rgb(116,80,48)",a:.30},ocre:{n:"Ocre",rgb:"rgb(196,146,62)",a:.32},bleu:{n:"Bleu",rgb:"rgb(78,112,150)",a:.34}};
+const LAYER = c => /^champ|^vigne/.test(c) ? 0 : 1;
+// ordre d'affichage : plan choisi (z), puis champs sous le reste, puis du haut vers le bas de la carte
+const zOrder=(a,b)=>(a.z||0)-(b.z||0)||LAYER(a.c)-LAYER(b.c)||a.y-b.y;
+function restack(how){if(!sel)return;const its=(sel.kind==="multi"?sel.items:[sel]).filter(i=>i.kind==="sym").map(i=>i.ref);if(!its.length)return;
+  commit();const zs=doc.syms.map(s=>s.z||0),mx=Math.max(...zs),mn=Math.min(...zs);
+  its.forEach(s=>{const z=s.z||0;s.z=how==="top"?mx+1:how==="bottom"?mn-1:how==="up"?z+1:z-1;if(!s.z)delete s.z});
+  render();panel();updUndo();toast({top:"Mis au premier plan.",bottom:"Mis à l’arrière-plan.",up:"Avancé d’un plan.",down:"Reculé d’un plan."}[how])}
+const CAT_FR = {moulin_eau:"Moulin à eau",gibet:"Gibet",pilori:"Pilori",justice:"Gibet et pilori",bataille:"Bataille",personnage:"Personnage",cavalier:"Cavalier",animal:"Animaux",figure:"Figure gravée",gens:"Passants (gravure)",charrue:"Charrue",convoi:"Attelage, convoi",tente:"Tente, campement",bateau:"Bateau",bac:"Bac (passage d'eau)",poisson:"Poisson",monstre:"Monstre",grotte:"Grotte",calvaire:"Calvaire",menhir:"Menhir",dolmen:"Dolmen",manoir:"Manoir",chateau:"Tours et châteaux",enceinte:"Murs et enceintes",village:"Village",maison:"Ferme / maison",repere:"Lieu-dit",eglise:"Église",monastere:"Monastère",moulin:"Moulin à vent",ruine:"Ruine / tumulus",
+  foret:"Forêt",arbre:"Arbres",arbre_plan:"Arbres (plan)",manoir_plan:"Manoir (plan)",village_plan:"Village (plan)",maison_plan:"Ferme / maison (plan)",eglise_plan:"Église (plan)",moulin_plan:"Moulin à eau (plan)",ruine_plan:"Ruine (plan)",champ_plan:"Champs (plan)",marais_plan:"Marais (plan)",foret_plan:"Forêt (plan)",broussaille:"Broussailles",marais:"Marais",colline:"Collines",colline_cultivee:"Collines cultivées",champ_laboure:"Champs labourés",champ_ouvert:"Champs ouverts",champ_haies:"Champs à haies",vigne:"Vignes"};
+const DECOR_CATS = ["personnage","gens","figure","cavalier","animal","charrue","convoi","tente","bataille","bateau","bac","poisson","monstre","justice"];
+const SYM_CATS = ["manoir","manoir_plan","chateau","enceinte","village","village_plan","maison","maison_plan","repere","eglise","eglise_plan","monastere","moulin","moulin_eau","moulin_plan","ruine","ruine_plan","calvaire","menhir","dolmen","grotte"];
+const BRUSH_CATS = ["foret","arbre","foret_plan","arbre_plan","colline","colline_cultivee","marais","marais_plan","broussaille","champ_laboure","champ_ouvert","champ_haies","champ_plan","vigne"];
+const DEF_SCALE = {enceinte:1.3,moulin_eau:1.1,gibet:1.1,pilori:1.1,justice:1.1,bataille:.55,personnage:1,cavalier:1.1,animal:1.3,figure:.45,enlumine:.5,drolerie:.5,ornement:.7,lettrine:.35,gens:1.1,charrue:1,convoi:.45,tente:.5,bateau:.45,bac:.3,poisson:1,monstre:1,grotte:.85,calvaire:1,menhir:1,dolmen:1,manoir:1.5,chateau:1.3,village:1.0,maison:0.9,repere:0.9,eglise:1.1,monastere:1.0,moulin:1.2,ruine:1.1,foret:1.05,arbre:1.0,foret_plan:1.05,arbre_plan:1.0,manoir_plan:1.3,village_plan:1.2,maison_plan:1,eglise_plan:1.1,moulin_plan:1.1,ruine_plan:1,champ_plan:1,marais_plan:1,broussaille:0.95,marais:1.0,colline:0.85,colline_cultivee:0.9,champ_laboure:0.9,champ_ouvert:0.9,champ_haies:0.9,vigne:0.9};
+const FONTS = {it:'italic {s}px "Fell"', sc:'{s}px "Fell SC"', rm:'{s}px "Fell"'};
+
+const $ = id => document.getElementById(id);
+const view = $("view"), vctx = view.getContext("2d");
+const map = document.createElement("canvas"); map.width = W; map.height = H;
+const mctx = map.getContext("2d");
+let parchment = null, parchSeed = null;
+let manifest = {}, IMG = {};
+let doc = null, undo = [], redo = [], hoverLine = null;
+let tool = "select", sel = null, drawing = null, hover = null;
+let viewT = {s:0.4, x:0, y:0};
+let opt = {decCat:"personnage",decIdx:0,lakeKind:"etang",lakeReeds:null,bridgeSt:"arches",bridgeW:10,borderMk:"drapeau",borderEv:12,borderCol:"#96281C",washColor:"vert",washErase:false,vue:(()=>{try{return localStorage.getItem("pdr-vue")||"tout"}catch(e){return "tout"}})(),roadKind:"chemin",earthKind:"talus",earthW:34,earthSide:1,earthCl:false,earthDen:5,relN:5,relIrr:4,relT:true,relSl:100,symCat:"manoir", symIdx:0, brushCat:"foret", radius:90, density:5, lineWidth0:14, lineWidth1:30, labelSize:30, labelFont:"it"};
+let gen = {seed:Math.floor(Math.random()*9000)+1000, names:LANG==="fr"?"fr_france":"en_england", manor:"", hundred:"", county:"", year:"", villages:3, forest:0.5, hills:0.5, marsh:0.5, river:true};
+
+/* ---------- utilitaires ---------- */
+function rng(seed){let a = seed>>>0; return ()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+let R = rng(1);
+const rnd = (a,b)=>a+(b-a)*R(), pick = arr => arr[Math.floor(R()*arr.length)];
+const dist = (a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+function spline(pts, closed, n=14){
+  if(pts.length<2) return pts.slice();
+  const P = closed ? [pts[pts.length-1],...pts,pts[0],pts[1]] : [pts[0],...pts,pts[pts.length-1]];
+  const out=[];
+  for(let i=1;i<P.length-2;i++){for(let k=0;k<n;k++){const t=k/n,t2=t*t,t3=t2*t;
+    out.push([0,1].map(j=>0.5*(2*P[i][j]+(-P[i-1][j]+P[i+1][j])*t+(2*P[i-1][j]-5*P[i][j]+4*P[i+1][j]-P[i+2][j])*t2+(-P[i-1][j]+3*P[i][j]-3*P[i+1][j]+P[i+2][j])*t3)))}}
+  out.push(closed?out[0]:pts[pts.length-1]); return out;
+}
+function offsetLine(line, wf){
+  const L=[],Rr=[];
+  for(let i=0;i<line.length;i++){const a=line[Math.max(i-1,0)],b=line[Math.min(i+1,line.length-1)];
+    let dx=b[0]-a[0],dy=b[1]-a[1],n=Math.hypot(dx,dy)||1;const nx=-dy/n,ny=dx/n,w=wf(i/(line.length-1||1));
+    L.push([line[i][0]+nx*w,line[i][1]+ny*w]);Rr.push([line[i][0]-nx*w,line[i][1]-ny*w])}
+  return [L,Rr];
+}
+(()=>{const b=document.getElementById("bLang");if(!b)return;if(IN_FOUNDRY){b.hidden=true;return}
+  b.textContent=LANG==="fr"?"EN":"FR";b.title="Changer de langue (info-bulle)";
+  b.onclick=()=>{const n=LANG==="fr"?"en":"fr";try{localStorage.setItem("pendrawn-lang",n)}catch(e){}
+    try{if(/^#(fr|en)$/i.test(location.hash))history.replaceState(null,"",location.pathname+location.search)}catch(e){}location.reload()}})();
+function toast(msg){const t=$("toast");setText(t,trMsg(msg));t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),2200)}
+// toasts: whole message, or the identifiers it contains (longest first)
+function trMsg(m){let r=trText(m);if(r!==m)return r;
+  const keys=Object.keys(TEXTS).filter(k=>k.length>3&&TEXTS[k]!==k&&m.includes(k)).sort((a,b)=>b.length-a.length);for(const k of keys)r=r.split(k).join(TEXTS[k]);return r}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
+/* ---------- document ---------- */
+
+const ECH_UNITS=T("Unités de l’échelle").split(/\s*,\s*/);   // a list, separated by commas
+const ECH_DEF=()=>({on:false,x:430,y:1490,val:1,unit:ECH_UNITS[0],len:420,div:4});
+function fixDoc(d){if(d.frameStyle&&!FRAME_FR[d.frameStyle])d.frameStyle="simple";if(!Array.isArray(d.earth))d.earth=[];if(!Array.isArray(d.relief))d.relief=[];if(!d.echelle)d.echelle=ECH_DEF();if(typeof d.hundred!=="string")d.hundred="";{const m=(d.subtitle||"").match(/^(.*?)\s*[—–-]\s*l['’]an\s+(.+)$/i);if(m){d.subtitle=m[1];d.year=m[2]}else if(typeof d.year!=="string")d.year=""}if(!d.blason)d.blason={x:190,y:230,h:170,on:false,src:""};return d}
+function emptyDoc(){return {v:1,echelle:ECH_DEF(),seed:gen.seed,title:T("Domaine de …"),hundred:"",subtitle:gen.county,year:gen.year,rivers:[],lakes:[],roads:[],earth:[],relief:[],bridges:[],border:null,syms:[],labels:[],washes:[],cartouche:{x:2080,y:1450,on:true},blason:{x:190,y:230,h:170,on:false,src:""},compass:{x:2230,y:170,on:true},frame:true}}
+function commit(){undo.push(JSON.stringify(doc));if(undo.length>80)undo.shift();redo=[];updUndo()}
+function updUndo(){$("bUndo").disabled=!undo.length;$("bRedo").disabled=!redo.length;try{localStorage.setItem(LSKEY,JSON.stringify(doc))}catch(e){}}
+function doUndo(){if(!undo.length)return;redo.push(JSON.stringify(doc));doc=JSON.parse(undo.pop());sel=null;render();panel();updUndo()}
+function doRedo(){if(!redo.length)return;undo.push(JSON.stringify(doc));doc=JSON.parse(redo.pop());sel=null;render();panel();updUndo()}

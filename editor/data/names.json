@@ -1,0 +1,490 @@
+{
+ "_info": "Noms de lieux du générateur, par jeu de noms. {n} = nom tiré au sort ; {de n} = « de » ou « d’ » + nom (élision automatique). « label » est le nom du jeu affiché dans le panneau Générateur (il passe aussi par lang/*.json).",
+ "en_england": {
+  "label": "Campagne anglaise",
+  "title": "The Manor of {n}",
+  "house": "{n} Manor",
+  "hamlet": "{n} End",
+  "chapel": "St {n}’s Chapel",
+  "marsh": [
+   "The Marshes",
+   "The Fens",
+   "Moor End"
+  ],
+  "motte": [
+   "Castle Mound",
+   "The Motte",
+   "Old Keep"
+  ],
+  "saints": [
+   "Aldhelm",
+   "Edmund",
+   "Swithun",
+   "Martin",
+   "Michael",
+   "Brigid"
+  ],
+  "mill": "Mill",
+  "calvary": "Wayside Cross",
+  "pond": [
+   "Monk’s Pond",
+   "Willow Pond",
+   "Black Pond",
+   "Fairy Pond",
+   "Lord’s Pond"
+  ],
+  "pool": [
+   "Mere",
+   "Duck Pool",
+   "Ford Pool"
+  ],
+  "menhir": [
+   "Standing Stone",
+   "The Long Stone",
+   "Giant’s Stone"
+  ],
+  "dolmen": [
+   "Dolmen",
+   "Giant’s Table",
+   "Covered Stone"
+  ],
+  "cave": [
+   "Cave",
+   "Fairy Cave",
+   "Wolf’s Hole"
+  ],
+  "manor": [
+   "Wylye",
+   "Stapleford",
+   "Codford",
+   "Boyton",
+   "Sherrington",
+   "Chitterne",
+   "Ebbesbourne",
+   "Winterbourne",
+   "Tilshead",
+   "Orcheston",
+   "Berwick",
+   "Coombe",
+   "Hindon",
+   "Fonthill",
+   "Teffont",
+   "Chilmark"
+  ],
+  "village": [
+   "Ashford",
+   "Wydcombe",
+   "Brockley",
+   "Elmstead",
+   "Hartwell",
+   "Coldbrook",
+   "Thornbury",
+   "Fordham",
+   "Kingsmead",
+   "Oakley",
+   "Redbourne",
+   "Alderby",
+   "Bramwell",
+   "Cresswell",
+   "Dunmere",
+   "Langford",
+   "Southcot",
+   "Westbury",
+   "Hazelden",
+   "Middlecot"
+  ],
+  "river": [
+   "River Wylye",
+   "River Nadder",
+   "River Bourne",
+   "River Ebble",
+   "River Till",
+   "River Avon",
+   "River Kennet"
+  ],
+  "forest": [
+   "Grovely Wood",
+   "Clarendon Forest",
+   "Chute Forest",
+   "Melchet Wood",
+   "Gallows Wood",
+   "Hamwood"
+  ],
+  "hills": [
+   "The Downs",
+   "Gaunt Hill",
+   "Gallows Hill",
+   "White Downs",
+   "High Pasture"
+  ],
+  "ruin": [
+   "Barrow",
+   "Standing Stones",
+   "Old Camp",
+   "Giants’ Mound"
+  ]
+ },
+ "fr_angleterre": {
+  "label": "Campagne anglaise (noms francisés)",
+  "title": "Domaine {de n}",
+  "house": "Manoir {de n}",
+  "hamlet": "Hameau {de n}",
+  "chapel": "Chapelle St-{n}",
+  "marsh": [
+   "Les Marais",
+   "Les Mouilles",
+   "La Fange"
+  ],
+  "motte": [
+   "La Motte",
+   "Motte du Vieux Château",
+   "Motte aux Corbeaux"
+  ],
+  "saints": [
+   "Aldhelm",
+   "Edmund",
+   "Swithun",
+   "Martin",
+   "Michel",
+   "Brigid"
+  ],
+  "mill": "Moulin",
+  "calvary": "Calvaire",
+  "pond": [
+   "Étang du Moine",
+   "Étang aux Saules",
+   "Étang Noir",
+   "Étang des Fées",
+   "Étang du Seigneur"
+  ],
+  "pool": [
+   "Mare",
+   "La Mare aux Canes",
+   "Mare du Gué"
+  ],
+  "menhir": [
+   "Pierre levée",
+   "La Pierre Longue",
+   "Pierre du Géant"
+  ],
+  "dolmen": [
+   "Dolmen",
+   "La Table du Géant",
+   "Pierre couverte"
+  ],
+  "cave": [
+   "Grotte",
+   "Grotte aux Fées",
+   "Trou du Loup"
+  ],
+  "manor": [
+   "Wylye",
+   "Stapleford",
+   "Codford",
+   "Boyton",
+   "Sherrington",
+   "Chitterne",
+   "Ebbesbourne",
+   "Winterbourne",
+   "Tilshead",
+   "Orcheston",
+   "Berwick",
+   "Coombe",
+   "Hindon",
+   "Fonthill",
+   "Teffont",
+   "Chilmark"
+  ],
+  "village": [
+   "Ashford",
+   "Wydcombe",
+   "Brockley",
+   "Elmstead",
+   "Hartwell",
+   "Coldbrook",
+   "Thornbury",
+   "Fordham",
+   "Kingsmead",
+   "Oakley",
+   "Redbourne",
+   "Alderby",
+   "Bramwell",
+   "Cresswell",
+   "Dunmere",
+   "Langford",
+   "Southcot",
+   "Westbury",
+   "Hazelden",
+   "Middlecot"
+  ],
+  "river": [
+   "la Wylye",
+   "la Nadder",
+   "la Bourne",
+   "l’Ebble",
+   "le Till",
+   "l’Avon",
+   "la Kennet"
+  ],
+  "forest": [
+   "Bois de Grovely",
+   "Bois de Clarendon",
+   "Bois de Chute",
+   "Forêt de Melchet",
+   "Bois des Gibets",
+   "Bois de Hamwood"
+  ],
+  "hills": [
+   "Les Hauteurs",
+   "Mont Gaunt",
+   "Colline du Gibet",
+   "Les Dunes Blanches",
+   "Haut-Pâtis"
+  ],
+  "ruin": [
+   "Tumulus",
+   "Pierres levées",
+   "Vieux camp",
+   "Tertre des Anciens"
+  ]
+ },
+ "fr_france": {
+  "label": "Campagne française",
+  "title": "Seigneurie {de n}",
+  "house": "Château {de n}",
+  "hamlet": "Hameau {de n}",
+  "chapel": "Chapelle St-{n}",
+  "marsh": [
+   "Les Marais",
+   "Les Mouilles",
+   "La Fange"
+  ],
+  "motte": [
+   "La Motte",
+   "Motte du Vieux Château",
+   "Motte aux Corbeaux"
+  ],
+  "saints": [
+   "Martin",
+   "Rémi",
+   "Éloi",
+   "Germain",
+   "Médard",
+   "Geneviève"
+  ],
+  "mill": "Moulin",
+  "calvary": "Calvaire",
+  "pond": [
+   "Étang du Moine",
+   "Étang aux Saules",
+   "Étang Noir",
+   "Étang des Fées",
+   "Étang du Seigneur"
+  ],
+  "pool": [
+   "Mare",
+   "La Mare aux Canes",
+   "Mare du Gué"
+  ],
+  "menhir": [
+   "Pierre levée",
+   "La Pierre Longue",
+   "Pierre du Géant"
+  ],
+  "dolmen": [
+   "Dolmen",
+   "La Table du Géant",
+   "Pierre couverte"
+  ],
+  "cave": [
+   "Grotte",
+   "Grotte aux Fées",
+   "Trou du Loup"
+  ],
+  "manor": [
+   "Montfort",
+   "Beaurepaire",
+   "Hauterive",
+   "Roquebrune",
+   "Villeneuve",
+   "Saint-Aubin",
+   "Chantemerle",
+   "Belvézer",
+   "Rochefort",
+   "Malvoisin",
+   "Clairvaux",
+   "Courtenay",
+   "Valmont",
+   "Mortemer",
+   "Pierrefonds",
+   "Briançon"
+  ],
+  "village": [
+   "Beaumont",
+   "Fontenay",
+   "Bourgneuf",
+   "Champigny",
+   "Vauclair",
+   "Longpré",
+   "Aubepierre",
+   "Marcilly",
+   "Saulnay",
+   "Courcelles",
+   "Le Mesnil",
+   "Noirval",
+   "Bellefontaine",
+   "Ormoy",
+   "Chênevières",
+   "La Ferté",
+   "Varennes",
+   "Ruffey",
+   "Thiais",
+   "Sermaise"
+  ],
+  "river": [
+   "la Vesle",
+   "l’Aube",
+   "la Sèvre",
+   "le Loing",
+   "l’Yonne",
+   "la Vanne",
+   "l’Ource"
+  ],
+  "forest": [
+   "Bois de la Garenne",
+   "Forêt de Brocéliande",
+   "Bois des Loups",
+   "Forêt d’Othe",
+   "Bois Brûlé",
+   "Bois du Roi"
+  ],
+  "hills": [
+   "Mont Vaudois",
+   "Les Côtes",
+   "Colline des Justices",
+   "Les Hauts-Prés",
+   "Le Grand Tertre"
+  ],
+  "ruin": [
+   "Tumulus",
+   "Menhirs",
+   "Vieux camp romain",
+   "Butte aux Fées"
+  ]
+ },
+ "de_land": {
+  "label": "Campagne allemande",
+  "title": "Rittergut {n}",
+  "house": "Herrenhaus {n}",
+  "hamlet": "{n}er Weiler",
+  "chapel": "St.-{n}-Kapelle",
+  "marsh": [
+   "Das Moor",
+   "Die Sümpfe",
+   "Das Ried"
+  ],
+  "motte": [
+   "Burghügel",
+   "Turmhügel",
+   "Alte Motte"
+  ],
+  "saints": [
+   "Martin",
+   "Michael",
+   "Georg",
+   "Nikolaus",
+   "Ulrich",
+   "Walburga"
+  ],
+  "mill": "Mühle",
+  "calvary": "Wegkreuz",
+  "pond": [
+   "Mönchsweiher",
+   "Weidenteich",
+   "Schwarzer Teich",
+   "Feenweiher",
+   "Herrenteich"
+  ],
+  "pool": [
+   "Tümpel",
+   "Entenpfuhl",
+   "Furtweiher"
+  ],
+  "menhir": [
+   "Hinkelstein",
+   "Langer Stein",
+   "Riesenstein"
+  ],
+  "dolmen": [
+   "Dolmen",
+   "Riesentisch",
+   "Deckstein"
+  ],
+  "cave": [
+   "Höhle",
+   "Feenhöhle",
+   "Wolfsloch"
+  ],
+  "manor": [
+   "Falkenstein",
+   "Rabenau",
+   "Lindenfels",
+   "Hohenberg",
+   "Eichhorst",
+   "Wolfsburg",
+   "Rotenfels",
+   "Schwanenburg",
+   "Bärenfels",
+   "Hirschhorn",
+   "Greifenstein",
+   "Adlersberg"
+  ],
+  "village": [
+   "Altdorf",
+   "Lindenau",
+   "Birkenfeld",
+   "Kirchheim",
+   "Rosenthal",
+   "Waldau",
+   "Mühlbach",
+   "Eichenrode",
+   "Brunnenthal",
+   "Steinach",
+   "Hagenau",
+   "Wiesenbach",
+   "Hasselbach",
+   "Moosburg",
+   "Ottendorf",
+   "Tannheim"
+  ],
+  "river": [
+   "die Lauter",
+   "die Wipper",
+   "die Schwalm",
+   "die Ilm",
+   "die Elster",
+   "die Saale"
+  ],
+  "forest": [
+   "Schwarzwald",
+   "Eichenforst",
+   "Wolfsholz",
+   "Hagenwald",
+   "Dunkelwald",
+   "Königsforst"
+  ],
+  "hills": [
+   "Galgenberg",
+   "Hoher Kopf",
+   "Weißer Berg",
+   "Kahle Höhe",
+   "Sonnenhang"
+  ],
+  "ruin": [
+   "Hünengrab",
+   "Steinkreis",
+   "Alte Schanze",
+   "Heidenburg"
+  ]
+ }
+}

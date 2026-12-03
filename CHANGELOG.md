@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0 (in progress)
+- Editor code split into separate files (`editor/js/`, `editor/css/`); see `editor/README.md`.
+- All displayed texts moved out of the code: `editor/lang/fr.json`, `editor/lang/en.json`, user guide in `editor/lang/help.*.html`, generator place names in `editor/data/names.json`.
+- Plurals in the multiple-selection panel (“2 washes”, “2 coats of arms”).
+- Files carry the version in their address, so an update is never mixed with files cached from the previous one.
+- `tools/textes.mjs`: progress of the rewriting of the French texts (`docs/TEXTES.md`).
+
 ## 0.3.0
 - New name: **Pendrawn** (module id `pendrawn`).
 Brings in the features of the Pendragon estate maps editor 2.0.0:

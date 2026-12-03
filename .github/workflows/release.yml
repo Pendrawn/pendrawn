@@ -37,7 +37,9 @@ jobs:
              --arg u "${{ steps.meta.outputs.url }}" \
              '.version=$v | .manifest=$m | .download=$d | .url=$u | .bugs=($u+"/issues") | .changelog=($u+"/blob/main/CHANGELOG.md")' \
              module.json > module.tmp && mv module.tmp module.json
-          sed -i -E "s/const ED_VER=\"[^\"]*\"/const ED_VER=\"${{ steps.meta.outputs.version }}\"/" editor/index.html
+          # editor version: the "?v=" of the CSS and boot.js links (shown in the help, and used against stale caches)
+          sed -i -E "s/\?v=[0-9A-Za-z.+-]+/?v=${{ steps.meta.outputs.version }}/g" editor/index.html
+          grep -o '?v=[^"]*' editor/index.html
           cat module.json
 
       - name: Build module.zip

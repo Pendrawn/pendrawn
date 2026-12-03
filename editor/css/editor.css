@@ -1,0 +1,56 @@
+[hidden]{display:none!important}
+/*
+VOICE: atelier de cartographe, sobre et précis ; l'outil s'efface devant la carte.
+IDEA: la table du graveur : planche de parchemin au centre, casiers de poinçons autour.
+PICTURE: la carte elle-même, en grand, éditable directement.
+COLOUR and TYPE: encre brune, parchemin, rouge de rubrique pour l'action ; IM Fell English pour les titres.
+LAYOUT: barre d'outils à gauche, carte au centre, panneau d'options à droite ; empilé sous 900px.
+*/
+@font-face{font-family:"Fell";src:url(../fonts/im-fell-english-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Fell";font-style:italic;src:url(../fonts/im-fell-english-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Fell SC";src:url(../fonts/im-fell-english-sc-latin-400-normal.woff2) format("woff2")}
+:root{color-scheme:light dark;
+--bg:light-dark(#e4d8bc,#1d1813);--panel:light-dark(#f3ead6,#28211a);--ink:light-dark(#2e1f14,#eadcc0);
+--mute:light-dark(#6d5a47,#b3a186);--line:light-dark(#cbb994,#4a3d2f);--red:light-dark(#96281c,#d0574a);--sel:light-dark(#e9d9b4,#3a2f24)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Fell",Georgia,serif;overflow:hidden;display:grid;grid-template-rows:auto 1fr;}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:8px 14px;border-bottom:1px solid var(--line);background:var(--panel)}
+header h1{font:400 24px/1 "Fell SC",serif;margin:0 10px 0 0;color:var(--red)}
+header .sp{flex:1}
+button,select,input,textarea{font:inherit;color:var(--ink)}
+button{background:transparent;border:1px solid var(--line);border-radius:6px;padding:6px 11px;min-height:36px;cursor:pointer}
+button:hover{background:var(--sel)}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+button.primary{background:var(--red);color:#fff8ec;border-color:var(--red)}
+button:disabled{opacity:.4;cursor:default}
+main{display:grid;grid-template-columns:76px minmax(0,1fr) 300px;min-height:0}
+#tools{display:flex;flex-direction:column;gap:clamp(0px,.3vh,4px);padding:clamp(4px,.7vh,8px) 5px;border-right:1px solid var(--line);background:var(--panel);overflow-y:auto}
+#tools>*{flex:none}#tools button[hidden]{display:none!important}#vueBar{display:flex;flex-direction:column;gap:1px;padding-bottom:4px;margin-bottom:2px;border-bottom:1px solid var(--line)}#vueBar .vLab{font-size:11px;text-align:center;font-variant:small-caps;opacity:.75}#tools #vueBar button{padding:1px 2px;font-size:clamp(10px,1.1vh,11px);min-height:0;border-color:var(--line)}#tools #vueBar button.vOn{background:var(--red);color:#fff;border-color:var(--red)}
+#tools button{display:flex;flex-direction:column;align-items:center;gap:1px;padding:clamp(2px,.45vh,6px) 2px;min-height:0;font-size:clamp(10px,1.15vh,12px);line-height:1.05;border-color:transparent}
+#tools button svg{width:clamp(16px,2.3vh,26px);height:clamp(16px,2.3vh,26px);stroke:currentColor;fill:none;stroke-width:1.6}
+#tools button[aria-pressed=true]{background:var(--sel);border-color:var(--line);color:var(--red)}
+#stage{position:relative;overflow:hidden;background:light-dark(#cdbf9f,#14110d);touch-action:none}
+#view{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+#hint{position:absolute;left:12px;bottom:10px;padding:5px 10px;border-radius:6px;background:color-mix(in srgb,var(--panel) 90%,transparent);font-size:13px;color:var(--mute);pointer-events:none;max-width:calc(100% - 210px)}
+#zoom{position:absolute;right:10px;bottom:10px;display:flex;gap:4px}
+#zoom button{background:var(--panel);min-width:36px}
+aside{border-left:1px solid var(--line);background:var(--panel);overflow-y:auto;padding:12px 14px 24px}
+aside h2{font:400 19px/1.2 "Fell SC",serif;margin:14px 0 8px;color:var(--red)}
+aside h2:first-child{margin-top:0}
+label{display:block;font-size:13px;color:var(--mute);margin:8px 0 3px}
+input[type=text],input[type=number],select,textarea{width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:light-dark(#fffaf0,#1d1813);font-size:16px}
+input[type=range]{width:100%;accent-color:var(--red)}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}
+.chk{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:14px;margin:6px 0}
+#palette{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:6px}
+#palette button{padding:3px;min-height:54px;display:grid;place-items:center;background:light-dark(#ece0c4,#3b3127)}
+#palette button[aria-pressed=true]{outline:2px solid var(--red)}
+#palette img{max-width:100%;max-height:46px}
+.note{font-size:13px;color:var(--mute);margin:6px 0}
+#toast{position:fixed;left:50%;top:64px;transform:translateX(-50%);background:var(--ink);color:var(--panel);padding:8px 14px;border-radius:6px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9}
+#toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+@media(max-width:900px){body{overflow:auto}main{grid-template-columns:1fr;grid-template-rows:auto 62vh auto}
+#tools{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line)}#tools button{flex:none;min-width:64px}
+aside{border-left:0;border-top:1px solid var(--line)}}
