@@ -1,3 +1,5 @@
+<p align="center"><img src="media/pendrawn-icon-256.png" width="160" alt="Pendrawn"></p>
+
 # Pendrawn — Engraved Estate Maps
 
 *Français plus bas.*
