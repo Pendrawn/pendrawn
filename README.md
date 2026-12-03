@@ -39,7 +39,7 @@ In Foundry, Add-on Modules › Install Module, search for “Pendrawn”, or pas
 Bugs and ideas: https://github.com/Pendrawn/pendrawn/issues
 
 ## Where it comes from
-Pendrawn was born at the table, during a *Pendragon* campaign: we wanted every player-knight's manor to have its own map, in the spirit of the engraved maps of the *Pendragon* 6th edition books, and to watch the estate change from one Winter Phase to the next. The tool grew from there, then became system agnostic so that any medieval or fantasy game can use it. *Pendragon* players get a small extra: the coat of arms is read straight from the character sheet (setting “Actor coat of arms field” = `system.heraldry`).
+Pendrawn was born from a *Pendragon* campaign: we wanted every player-knight's manor to have its own map, in the spirit of the engraved maps of the *Pendragon* 6th edition books, and to watch the estate change from one Winter Phase to the next. The tool grew from there, then became system agnostic so that any medieval or fantasy game can use it. *Pendragon* players get a small extra: the coat of arms is read straight from the character sheet (setting “Actor coat of arms field” = `system.heraldry`).
 
 *Pendragon* is a trademark of Chaosium Inc. Pendrawn is an independent project; it is not affiliated with, nor endorsed by, Chaosium, and it contains no Chaosium content.
 
@@ -86,7 +86,7 @@ Dans Foundry, Modules › Installer un module, cherchez « Pendrawn », ou colle
 Bugs et idées : https://github.com/Pendrawn/pendrawn/issues
 
 ## D'où ça vient
-Pendrawn est né autour de la table, pendant une campagne de *Pendragon* : nous voulions que le manoir de chaque chevalier ait sa propre carte, dans l'esprit des cartes gravées des livres de *Pendragon* 6ᵉ édition, et voir le domaine évoluer d'une Phase d'hiver à l'autre. L'outil a grandi à partir de là, puis il est devenu indépendant de tout système pour servir à n'importe quel jeu médiéval ou de fantasy. Les joueurs de *Pendragon* ont un petit bonus : le blason est lu directement sur la fiche du personnage (réglage « Champ de blason des acteurs » = `system.heraldry`).
+Pendrawn est né d'une campagne de *Pendragon* : nous voulions que le manoir de chaque chevalier ait sa propre carte, dans l'esprit des cartes gravées des livres de *Pendragon* 6ᵉ édition, et voir le domaine évoluer d'une Phase d'hiver à l'autre. L'outil a grandi à partir de là, puis il est devenu indépendant de tout système pour servir à n'importe quel jeu médiéval ou de fantasy. Les joueurs de *Pendragon* ont un petit bonus : le blason est lu directement sur la fiche du personnage (réglage « Champ de blason des acteurs » = `system.heraldry`).
 
 *Pendragon* est une marque de Chaosium Inc. Pendrawn est un projet indépendant, sans lien avec Chaosium ni approuvé par elle, et ne contient aucun contenu de Chaosium.
 
