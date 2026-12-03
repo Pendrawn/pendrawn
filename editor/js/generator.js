@@ -29,8 +29,11 @@ function settleLabels(d,pend,riverLine){
   }
 }
 function generate(){
-  commit();R=rng(gen.seed);const d=emptyDoc();d.seed=gen.seed;const MODE=opt.vue||"tout",R2=rng(gen.seed*13+5),rnd2=(a,b)=>a+(b-a)*R2();
-  const P=PK(),manorName=gen.manor||pick(P.manor);d.title=P.title(manorName);d.subtitle=gen.county;d.year=gen.year;d.hundred=(gen.hundred||"").trim();
+  commit();R=rng(gen.seed);const d=emptyDoc();
+  // keep the map settings chosen before generating (« Carte » panel): cartouche, coat of arms, compass rose, scale, frame, background, parchment grain
+  if(doc)for(const k of ["cartouche","blason","compass","echelle","frame","frameStyle","fond","seed"])if(doc[k]!==undefined)d[k]=JSON.parse(JSON.stringify(doc[k]));
+  const MODE=opt.vue||"tout",R2=rng(gen.seed*13+5),rnd2=(a,b)=>a+(b-a)*R2();
+  const P=PK(),manorName=gen.manor||pick(P.manor);d.title=P.title(manorName);d.subtitle=gen.county||doc?.subtitle||"";d.year=gen.year||doc?.year||"";d.hundred=(gen.hundred||doc?.hundred||"").trim();
   const taken=[];const free=(p,m)=>taken.every(t=>dist(t,p)>m);
   const pend=[];const L=(sym,o)=>pend.push({o,sym});
   // rivière

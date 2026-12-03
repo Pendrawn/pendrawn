@@ -4,6 +4,7 @@
 - Editor code split into separate files (`editor/js/`, `editor/css/`); see `editor/README.md`.
 - All displayed texts moved out of the code: `editor/lang/fr.json`, `editor/lang/en.json`, user guide in `editor/lang/help.*.html`, generator place names in `editor/data/names.json`.
 - Domain boundaries: as many as wanted (each with its own markers and colour), and they can be duplicated (Ctrl+D). Maps saved with the single boundary of earlier versions open unchanged.
+- Generating a new estate keeps the Map panel settings (cartouche, coat of arms, compass rose, scale, frame, parchment tint and grain, subdivision, region, date) instead of resetting them.
 - Plurals in the multiple-selection panel (“2 washes”, “2 coats of arms”).
 - Files carry the version in their address, so an update is never mixed with files cached from the previous one.
 - `tools/textes.mjs`: progress of the rewriting of the French texts (`docs/TEXTES.md`).
