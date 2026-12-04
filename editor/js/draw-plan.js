@@ -58,7 +58,8 @@ const WALLS_PLAN=[
   {box:[100,106],draw(ctx,r){pWall(ctx,r,pArc(-40,46,80,-Math.PI/2,0,20),17,-1)}},                 // mur courbe (quart de cercle)
   {box:[154,50],draw(ctx,r){pWall(ctx,r,pArc(0,158,170,-Math.PI/2-.42,-Math.PI/2+.42,22),17,-1)}},// mur courbe (arc)
   {box:[154,60],draw(ctx,r){pWall(ctx,r,pArc(0,160,170,-Math.PI/2-.43,-Math.PI/2+.43,22),16,-1,true,[holeRound(0,-10,18)]);pRoundTower(ctx,r,0,-10,18)}}, // mur courbe avec tour
-  {box:[172,90],draw(ctx,r){const h=[holeSquare(0,-18,42)];pWall(ctx,r,[[-84,-18],[0,-18]],15,-1,true,h);pWall(ctx,r,[[0,-18],[84,-18]],15,-1,true,h);
+  {box:[172,90],draw(ctx,r){const h=[holeSquare(0,-18,42)];pWall(ctx,r,[[-84,-18],[0,-18]],15,-1,false,h);pWall(ctx,r,[[0,-18],[84,-18]],15,-1,false,h);
+    for(const sx of [-1,1])pMerlons(ctx,r,pOffset([[84*sx,-18],[30*sx,-18]],7.5*sx),sx);  // no merlon right against the gatehouse
     pExcept(ctx,[holeSquare(0,-18,42)],()=>{const b=pRect(0,22,16,36);pShadow(ctx,b);pFill(ctx,b,.06);sketch(ctx,[[-8,4],[-8,40]],r,.9,.3,1);sketch(ctx,[[8,4],[8,40]],r,.9,.3,1);for(let y=6;y<40;y+=3)sketch(ctx,[[-8,y],[8,y]],r,.55,.2,1)});
     pSquareTower(ctx,r,0,-18,42,.5,true)}},                                                       // porte à pont-levis
   {box:[168,22],draw(ctx,r){pStakes(ctx,[[-82,0],[-24,0]],r);pStakes(ctx,[[24,0],[82,0]],r);
