@@ -1,7 +1,8 @@
 # Changelog
 
-## 0.5.0 (in progress)
-- Link to support Pendrawn on Ko-fi at the top of the help window, next to the version number.
+## 0.4.1
+- Link to support Pendrawn on Ko-fi at the top of the help window, next to the version number; Ko-fi links in the README.
+- README: wording of the description and of the origin of the name.
 
 ## 0.4.0
 - Editor code split into separate files (`editor/js/`, `editor/css/`); see `editor/README.md`.

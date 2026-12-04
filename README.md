@@ -4,7 +4,7 @@
 
 *Français plus bas.*
 
-Generate and draw the map of a manor, fief or village estate in the style of an old engraved map — brown ink on parchment, period symbols, red boundary dots, cartouche and compass rose — without leaving Foundry VTT or in your browser for the standalone version. Works with any game system.
+Generate and draw the map of a manor, fief or village estate in the style of an old engraved map — brown ink on parchment, period symbols, red boundary dots, cartouche and compass rose — inside Foundry VTT, or in your browser with the standalone version. Works with any game system.
 
 ## Features
 - **Generator**: one click gives a complete estate (manor house, villages, fields, woods, hills, river with bridges, roads, chapel, mill, boundary). Same seed, same map. Place-name sets: English, French, German, and English landscape with French-style names.
@@ -39,7 +39,7 @@ In Foundry, Add-on Modules › Install Module, search for “Pendrawn”, or pas
 Bugs and ideas: https://github.com/Pendrawn/pendrawn/issues
 
 ## Where it comes from
-*Pendrawn* was born from a *Pendragon* roleplaying campaign (hence its name, a nod to both *Pendr…agon* and *pen-drawn*, drawn with a quill): we wanted every player-knight's manor to have its own map, in the spirit of the old medieval maps, and to watch the estate change from one Winter Phase to the next. The tool grew from there, then became system agnostic so that any medieval or fantasy game can use it. *Pendragon* players get a small extra: the coat of arms is read straight from the character sheet (setting “Actor coat of arms field” = `system.heraldry`).
+*Pendrawn* was born from a *Pendragon* roleplaying campaign (hence its name, a nod to both *Pendr…agon* and *pen-drawn*, drawn with a quill): we wanted every player-knight's manor to have its own map, in the spirit of old engraved maps, and to watch the estate change from one Winter Phase to the next. The tool grew from there, then became system agnostic so that any medieval or fantasy game can use it. *Pendragon* players get a small extra: the coat of arms is read straight from the character sheet (setting “Actor coat of arms field” = `system.heraldry`).
 
 *Pendragon* is a trademark of Chaosium Inc. Pendrawn is an independent project; it is not affiliated with, nor endorsed by, Chaosium, and it contains no Chaosium content.
 
@@ -94,4 +94,4 @@ Bugs et idées : https://github.com/Pendrawn/pendrawn/issues
 - Code : licence MIT (voir `LICENSE` ; les éléments tiers sont listés dans `NOTICE.md`).
 - Symboles : jeux de pinceaux gratuits de K. M. Alexander (Vischer, Blaeu, Braun, L'Isle, Gomboust), sous licence **CC0** (domaine public), conversions PNG de Richard Moyer.
 - Police : IM Fell English et IM Fell English SC d'Igino Marini, SIL Open Font License 1.1.
-- Conception et direction : Tontione. Code écrit avec l'aide de **Claude** (Anthropic), un assistant d'intelligence artificielle ; les symboles gravés et la police sont les œuvres humaines créditées ci-dessus.
+- Conception et direction : Tontione. Code écrit avec l'aide de **Claude** (Anthropic), un assistant d'intelligence artificielle ; les symboles et la police sont les œuvres humaines créditées ci-dessus.
