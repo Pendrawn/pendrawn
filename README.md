@@ -54,7 +54,7 @@ Pendrawn was born from a *Pendragon* campaign: we wanted every player-knight's m
 
 ---
 
-# Pendrawn — Cartes de domaines gravées
+# Pendrawn — Cartographie à l'ancienne
 
 Générez et dessinez la carte d'un manoir, d'un fief ou d'un village dans le style d'une carte gravée ancienne (encre brune sur parchemin, symboles d'époque, limites en points rouges, cartouche, rose des vents) sans quitter Foundry VTT. Fonctionne avec tous les systèmes de jeu.
 
