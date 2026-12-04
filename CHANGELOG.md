@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.5.0 (in progress)
+## 0.5.0
 - New symbols from K. M. Alexander's Donia set (CC0): 4 churches, 2 small towns (Village), 2 manors with their park (Manor).
 - Curved texts: a Curve setting (−100 to 100) bends a text along an arc, arched or hollow.
 - Symbols are stored by source set (`editor/sprites/vischer/`, `blaeu/`, `braun/`, `gomboust/`, `lisle/`, `donia/`…), with a `set` field in the manifest. A Collection menu under View limits the Place, Decor and Brush tools to one collection; the generator has a Symbol collection option. With "All", maps are unchanged.
@@ -18,6 +18,8 @@
 - Symbol images are loaded when first needed instead of all at startup.
 - Map owner: in Foundry, the GM can right-click a scene › **Map owner…** to give it to a player (and let the others see it or not), since Foundry 14 no longer offers scene ownership in its menus. Also `api.setOwner(sceneId, userId, othersCanSee)` for macros.
 - Export no longer fails when the symbol images are served from another address (CDN): they are requested with CORS; if a map still cannot be read back, a message says so.
+- Compass rose “Circles and letters”: W in English (was O).
+- Code clean-up: leftovers of frames, initials and decorations that are not part of Pendrawn removed.
 - When a symbol is selected, its variants follow the View and Collection filters, like when placing one (its own variant always stays visible).
 - Left / right arrow keys rotate the selected item(s) by 5° (15° with Shift); texts can now be rotated with Shift + wheel too.
 

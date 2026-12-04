@@ -200,7 +200,6 @@ function blasonImg(src){if(!src)return null;let im=BLASON_IMG[src];if(!im){im=ne
 function drawBlason(ctx){const b=doc.blason;if(!b||!b.on){if(b)b._box=null;return}const im=blasonImg(b.src);
   if(!im){b._box=[b.x-b.h*.4,b.y-b.h/2,b.x+b.h*.4,b.y+b.h/2];if(b.src)return;ctx.save();ctx.setLineDash([8,6]);ctx.strokeStyle="rgba(58,38,24,.5)";ctx.lineWidth=2;ctx.strokeRect(...b._box.slice(0,2),b.h*.8,b.h);ctx.setLineDash([]);ctx.fillStyle="rgba(58,38,24,.6)";ctx.font='italic 22px "Fell"';ctx.textAlign="center";ctx.fillText(T("Blason"),b.x,b.y+8);ctx.restore();return}
   const h=b.h,w=h*im.naturalWidth/im.naturalHeight;ctx.drawImage(im,b.x-w/2,b.y-h/2,w,h);b._box=[b.x-w/2,b.y-h/2,b.x+w/2,b.y+h/2]}
-const LETTRINE={};function lettrineImg(L){let im=LETTRINE[L];if(!im){im=new Image();im.onload=()=>render();im.src="sprites/lettrines/"+L+".webp";LETTRINE[L]=im}return im.complete&&im.naturalWidth?im:null}
 function drawCartouche(ctx){
   const k=doc.cartouche,hu=(doc.hundred||"").trim(),yr=(doc.year||"").trim(),sub=[(doc.subtitle||"").trim(),yr].filter(Boolean).join(" — ");
   const first=(doc.title||"").trim().charAt(0),L=first.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase(),lt=null;
@@ -258,7 +257,7 @@ function drawCompass(ctx){
     ctx.beginPath();ctx.arc(0,0,r*.13,0,7);ctx.fillStyle=C.parch;ctx.fill();ctx.lineWidth=1.6;ctx.stroke();ctx.beginPath();ctx.arc(0,0,r*.05,0,7);ctx.fillStyle=C.red;ctx.fill();letter("N",0,r+28,40,C.red)}
   else if(st==="cercles"){ring(r*.74,1.4);ring(r*.66,.7);ring(r*.36,.8);for(let k=0;k<32;k++){const q=P(k*11.25,r*.36),q2=P(k*11.25,r*.66);ctx.beginPath();ctx.moveTo(...q);ctx.lineTo(...q2);ctx.lineWidth=.45;ctx.globalAlpha=.6;ctx.stroke();ctx.globalAlpha=1}
     for(const [ang,ln,w] of [[0,.86,7],[90,.86,7],[180,.86,7],[270,.86,7],[45,.55,5],[135,.55,5],[225,.55,5],[315,.55,5]])point(ang,r*ln,w,C.ink,C.parch);
-    letter("N",0,r*1.02,30,C.red);letter("E",90,r*1.02,24,C.ink);letter("S",180,r*1.02,24,C.ink);letter("O",270,r*1.02,24,C.ink);ext=r+30}
+    letter("N",0,r*1.02,30,C.red);letter("E",90,r*1.02,24,C.ink);letter("S",180,r*1.02,24,C.ink);letter(LANG==="fr"?"O":"W",270,r*1.02,24,C.ink);ext=r+30}
   else{// étoile simple : 4 pointes et une flèche
     for(const a of [90,180,270])point(a,r*.62,8,C.ink,C.parch);point(0,r*.95,10,C.red,C.parch);ctx.beginPath();ctx.arc(0,0,4,0,7);ctx.fillStyle=C.ink;ctx.fill();letter("N",0,r+16,34,C.ink);ext=r+36}
   ctx.restore();

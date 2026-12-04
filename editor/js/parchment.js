@@ -36,37 +36,6 @@ function drawFrame(x,W,H){
     x.lineWidth=3;x.strokeRect(o-6,o-6,W-2*o+12,H-2*o+12);x.restore();return}
   if(st==="enluminure")drawIllumFrame(x,W,H);
 }
-const FRAME_IMG={};function frameImg(n){let im=FRAME_IMG[n];if(!im){im=new Image();im.onload=()=>render();im.src="sprites/cadres/"+n+".png";FRAME_IMG[n]=im}return im.complete&&im.naturalWidth?im:null}
-// tuile en miroir alternée : continuité parfaite aux raccords
-function tileMirror(x,im,sx,sy,sw,sh,dx,dy,len,th,vertical){
-  const tl=vertical?sh*th/sw:sw*th/sh;let p=0,k=0;
-  while(p<len){const L=Math.min(tl,len-p),f=L/tl;x.save();
-    if(!vertical){x.translate(dx+p+(k%2?L:0),dy);if(k%2)x.scale(-1,1);x.drawImage(im,sx,sy,sw*f,sh,0,0,L,th)}
-    else{x.translate(dx,dy+p+(k%2?L:0));if(k%2)x.scale(1,-1);x.drawImage(im,sx,sy,sw,sh*f,0,0,th,L)}
-    x.restore();p+=tl;k++}}
-function drawChevalierFrame(x,W,H){
-  const im=frameImg("chevalier");if(!im)return;const sw=im.naturalWidth,sh=im.naturalHeight,c=200,d=200;
-  // coins
-  x.drawImage(im,0,0,c,c,0,0,d,d);x.drawImage(im,sw-c,0,c,c,W-d,0,d,d);x.drawImage(im,0,sh-c,c,c,0,H-d,d,d);x.drawImage(im,sw-c,sh-c,c,c,W-d,H-d,d,d);
-  // côtés en tuiles miroir
-  tileMirror(x,im,c,0,sw-2*c,c,d,0,W-2*d,d,false);tileMirror(x,im,c,sh-c,sw-2*c,c,d,H-d,W-2*d,d,false);
-  tileMirror(x,im,0,c,c,sh-2*c,0,d,H-2*d,d,true);tileMirror(x,im,sw-c,c,c,sh-2*c,W-d,d,H-2*d,d,true);
-}
-function drawFriseFrame(x,W,H){
-  const fr=frameImg("frise"),bg=frameImg("bouquet-g"),bd=frameImg("bouquet-d");if(!fr||!bg||!bd)return;
-  const th=46,o=14,sw=fr.naturalWidth,sh=fr.naturalHeight;
-  x.save();x.strokeStyle="rgba(150,40,28,.3)";x.lineWidth=1;x.strokeRect(o+th+10,o+th+10,W-2*(o+th+10),H-2*(o+th+10));x.restore();
-  tileMirror(x,fr,0,0,sw,sh,o,o,W-2*o,th,false);
-  x.save();x.translate(0,H);x.scale(1,-1);tileMirror(x,fr,0,0,sw,sh,o,o,W-2*o,th,false);x.restore();
-  // côtés : même frise tournée
-  x.save();x.translate(o+th,o);x.rotate(Math.PI/2);tileMirror(x,fr,0,0,sw,sh,0,0,H-2*o,th,false);x.restore();
-  x.save();x.translate(W-o-th,H-o);x.rotate(-Math.PI/2);tileMirror(x,fr,0,0,sw,sh,0,0,H-2*o,th,false);x.restore();
-  // bouquets d'angle
-  const bh=210,bwg=bg.naturalWidth*bh/bg.naturalHeight,bwd=bd.naturalWidth*bh/bd.naturalHeight;
-  x.save();x.translate(0,0);x.scale(1,-1);x.drawImage(bg,0,-bh,bwg,bh);x.restore();
-  x.save();x.scale(1,-1);x.drawImage(bd,W-bwd,-bh,bwd,bh);x.restore();
-  x.drawImage(bg,0,H-bh,bwg,bh);x.drawImage(bd,W-bwd,H-bh,bwd,bh);
-}
 function drawIllumFrame(x,W,H){
   const r=rng(51007),m=40,amp=14,per=190;
   x.save();x.lineJoin="round";x.lineCap="round";
