@@ -185,6 +185,7 @@
   "Tracé trop court : il faut au moins {1} points.": "Line too short: at least {1} points are needed."
  },
  "panel.js": {
+  "Courbure": "Curve",
   "Décor": "Decor",
   "Décor (K)": "Decor (K)",
   "Pinceau": "Brush",

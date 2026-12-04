@@ -180,10 +180,20 @@ function drawFlag(ctx,x,y,top,r,col=C.red){
   ctx.beginPath();ctx.arc(top[0],top[1]-1.2,1.3,0,7);ctx.fillStyle=C.ink;ctx.fill();
   ctx.restore();
 }
+// curved text: l.cv from -100 to 100 bends the line along an arc (up to half a circle);
+// positive = arched like a bridge, negative = hollow like a bowl
+function labelArc(ctx,l){const cv=l.cv||0;if(!cv||!l.t)return null;
+  const chars=[...l.t],ws=chars.map(c=>ctx.measureText(c).width),w=ws.reduce((a,b)=>a+b,0);if(!w)return null;
+  const th=Math.abs(cv)/100*Math.PI,R=w/th,sg=Math.sign(cv),sag=R*(1-Math.cos(th/2));
+  let s=-w/2;return chars.map((c,k)=>{const m=s+ws[k]/2;s+=ws[k];const f=m/R;
+    return {c,x:R*Math.sin(f),y:sg*(R*(1-Math.cos(f))-sag/2),r:sg*f}})}
 function drawLabel(ctx,l){
   ctx.save();ctx.translate(l.x,l.y);ctx.rotate((l.a||0)*Math.PI/180);ctx.font=labelFont(l);ctx.textAlign="center";ctx.textBaseline="middle";
-  ctx.lineWidth=7;ctx.strokeStyle="rgba(236,224,196,0.82)";ctx.lineJoin="round";ctx.strokeText(l.t,0,0);
-  ctx.fillStyle=l.red?C.red:C.ink;ctx.fillText(l.t,0,0);ctx.restore();
+  ctx.lineWidth=7;ctx.strokeStyle="rgba(236,224,196,0.82)";ctx.lineJoin="round";ctx.fillStyle=l.red?C.red:C.ink;
+  const arc=labelArc(ctx,l);
+  if(!arc){ctx.strokeText(l.t,0,0);ctx.fillText(l.t,0,0)}
+  else for(const pass of ["strokeText","fillText"])for(const g of arc){ctx.save();ctx.translate(g.x,g.y);ctx.rotate(g.r);ctx[pass](g.c,0,0);ctx.restore()}
+  ctx.restore();
 }
 const BLASON_IMG={};
 function blasonImg(src){if(!src)return null;let im=BLASON_IMG[src];if(!im){im=new Image();if(/^https?:/.test(src))im.crossOrigin="anonymous";im.onload=()=>{if(doc&&doc.blason&&doc.blason.src===src)render()};im.src=src;BLASON_IMG[src]=im}return im.complete&&im.naturalWidth?im:null}

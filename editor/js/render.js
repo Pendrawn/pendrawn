@@ -9,7 +9,8 @@ function drawSprite(ctx,s){
 function spriteBox(s){const b=spriteBox0(s);if(!s.r)return b;const cx=(b[0]+b[2])/2,cy=(b[1]+b[3])/2,a=s.r*Math.PI/180,c=Math.abs(Math.cos(a)),n=Math.abs(Math.sin(a)),hw=(b[2]-b[0])/2,hh=(b[3]-b[1])/2,W=hw*c+hh*n,H=hw*n+hh*c;return [cx-W,cy-H,cx+W,cy+H]}
 function spriteBox0(s){if(PROC[s.c]){const [bw,bh]=PROC[s.c].box;return [s.x-bw*s.s/2,s.y-bh*s.s,s.x+bw*s.s/2,s.y+3*s.s]}const im=IMG[s.c]&&IMG[s.c][s.i%IMG[s.c].length];const w=(im?im.naturalWidth:60)*s.s,h=(im?im.naturalHeight:60)*s.s;return [s.x-w/2,s.y-h,s.x+w/2,s.y]}
 function labelFont(l){return FONTS[l.f].replace("{s}",l.size)}
-function labelBox(l){mctx.font=labelFont(l);const w=mctx.measureText(l.t).width;return {w,h:l.size}}
+function labelBox(l){mctx.font=labelFont(l);const w=mctx.measureText(l.t).width,cv=Math.abs(l.cv||0);if(!cv||!w)return {w,h:l.size};
+  const th=cv/100*Math.PI,R=w/th;return {w:2*R*Math.sin(Math.min(th,Math.PI)/2)+l.size*.4,h:l.size+R*(1-Math.cos(th/2))}}
 function dashed(ctx,pts){ctx.setLineDash([14,9]);ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.stroke();ctx.setLineDash([])}
 function drawRiver(ctx,r){
   const line=spline(r.pts,false,18);if(line.length<2)return;

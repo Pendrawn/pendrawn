@@ -1,6 +1,7 @@
 # Changelog
 
 ## 0.5.0 (in progress)
+- Curved texts: a Curve setting (−100 to 100) bends a text along an arc, arched or hollow.
 - Left / right arrow keys rotate the selected item(s) by 5° (15° with Shift); texts can now be rotated with Shift + wheel too.
 
 ## 0.4.1
