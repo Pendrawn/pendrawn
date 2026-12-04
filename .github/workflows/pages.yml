@@ -1,5 +1,7 @@
 # Publishes the standalone editor (editor/ folder) on GitHub Pages
-# at every push to main.
+# at every push to main and at every published release.
+# The editor version (the "?v=" of index.html, shown in the help and used against stale caches)
+# is the latest release tag, followed by the number of commits and the commit when main is ahead of it.
 # One-time setup: Settings > Pages > Source: "GitHub Actions".
 name: Standalone editor
 
@@ -7,6 +9,8 @@ on:
   push:
     branches: [main]
     paths: ["editor/**", ".github/workflows/pages.yml"]
+  release:
+    types: [published]
   workflow_dispatch:
 
 permissions:
@@ -23,6 +27,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Stamp the editor version
+        run: |
+          V=$(git describe --tags --match 'v[0-9]*' 2>/dev/null | sed 's/^v//')
+          V=${V:-dev}
+          sed -i -E "s/\?v=[0-9A-Za-z.+-]+/?v=$V/g" editor/index.html
+          grep -o '?v=[^"]*' editor/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: editor

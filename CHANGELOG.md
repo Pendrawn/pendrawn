@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.1 (in progress)
+- Faster parchment fill for the opaque parts of drawn symbols (towers, merlons, trees seen from above).
+- Online editor: shows the version of the latest release (plus the commit when it is ahead), and refreshes the browser cache at each update; working copies show “dev”.
+
 ## 0.5.0
 - New symbols from K. M. Alexander's Donia set (CC0): 4 churches, 2 small towns (Village), 2 manors with their park (Manor).
 - Curved texts: a Curve setting (−100 to 100) bends a text along an arc, arched or hollow.
