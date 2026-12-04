@@ -15,6 +15,7 @@
 - A category drawn by the editor (rocks, animals, figures, gallows…) can also hold engraved images after its drawn variants. The engraved passers-by (Gomboust) are now in Figure, after the drawn ones, and the engraved sheep is in Animals; maps saved with earlier versions are converted when opened (document format 2).
 - A symbol is drawn at the size given in the manifest, so an image can be stored at a higher resolution than it is shown.
 - Symbol images are loaded when first needed instead of all at startup.
+- Map owner: in Foundry, the GM can right-click a scene › **Map owner…** to give it to a player (and let the others see it or not), since Foundry 14 no longer offers scene ownership in its menus. Also `api.setOwner(sceneId, userId, othersCanSee)` for macros.
 - When a symbol is selected, its variants follow the View and Collection filters, like when placing one (its own variant always stays visible).
 - Left / right arrow keys rotate the selected item(s) by 5° (15° with Shift); texts can now be rotated with Shift + wheel too.
 

@@ -21,7 +21,9 @@ Generate and draw the map of a manor, fief or village estate in the style of an 
 3. Click the **Estate map** button in the token controls (left toolbar), or right-click the scene in the Scenes directory and choose **Estate map**.
 4. Generate or draw the map, then click **Apply to scene**: the image becomes the scene background, and the editable map is kept in the scene, ready to be reopened and changed.
 
-From a macro: `game.modules.get("pendrawn").api.open("<scene id>")`.
+To let a player draw the map of their own estate: as GM, right-click the scene in the Scenes directory, choose **Map owner…** and pick the player (Foundry 14 no longer offers scene ownership in its own menus). That player then opens the editor with the **Estate map** button, whatever scene is displayed, and can apply the map; if players cannot upload files, the image goes through the GM's browser.
+
+From a macro: `game.modules.get("pendrawn").api.open("<scene id>")`; to set the owner: `api.setOwner("<scene id>", "<user id>", true)` (the last value lets the other players see the scene).
 
 ### In your browser (standalone)
 Open https://pendrawn.github.io/pendrawn/: nothing to install, no Foundry needed. Maps are kept in your browser; use **Save (.json)** to keep a copy and **Export image** to use the map elsewhere.
@@ -76,7 +78,9 @@ Générez et dessinez la carte d'un manoir, d'un fief ou d'un village dans le st
 3. Cliquer sur le bouton **Cartographie - Pendrawn** dans les outils des jetons (barre de gauche), ou faire un clic droit sur la scène dans le répertoire des scènes et choisir **Cartographie - Pendrawn**.
 4. Générer ou dessiner la carte, puis cliquer sur **Appliquer à la scène** : l'image devient le fond de la scène, et la carte modifiable reste enregistrée dans la scène, prête à être rouverte et retouchée.
 
-Depuis une macro : `game.modules.get("pendrawn").api.open("<id de scène>")`.
+Pour qu'un joueur dessine la carte de son propre domaine : en tant que MJ, faire un clic droit sur la scène dans le répertoire des scènes, choisir **Propriétaire de la carte…** et désigner le joueur (Foundry 14 ne propose plus de régler les droits d'une scène dans ses propres menus). Ce joueur ouvre ensuite l'éditeur avec le bouton **Cartographie - Pendrawn**, quelle que soit la scène affichée, et peut y appliquer la carte ; si les joueurs ne peuvent pas téléverser de fichiers, l'image passe par le navigateur du MJ.
+
+Depuis une macro : `game.modules.get("pendrawn").api.open("<id de scène>")` ; pour désigner le propriétaire : `api.setOwner("<id de scène>", "<id du joueur>", true)` (la dernière valeur laisse les autres joueurs voir la scène).
 
 ### Dans le navigateur (version autonome)
 Ouvrir https://pendrawn.github.io/pendrawn/ : rien à installer, pas besoin de Foundry. Les cartes restent dans votre navigateur ; **Enregistrer (.json)** en garde une copie et **Exporter l'image** permet d'utiliser la carte ailleurs.

@@ -31,6 +31,16 @@
       }
     },
     "Estate": "Domaine",
-    "Open": "Ouvrir"
+    "Open": "Ouvrir",
+    "Owner": {
+      "Menu": "Propriétaire de la carte…",
+      "Title": "Propriétaire de la carte",
+      "Player": "Joueur propriétaire de cette carte",
+      "Nobody": "— personne —",
+      "Others": "Les autres joueurs peuvent voir la scène",
+      "Hint": "Le propriétaire peut ouvrir l’éditeur de cette scène avec le bouton des outils des jetons, et y appliquer la carte.",
+      "Apply": "Appliquer",
+      "Done": "Propriétaire de la carte mis à jour."
+    }
   }
 }

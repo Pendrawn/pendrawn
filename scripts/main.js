@@ -204,6 +204,33 @@ async function openMine() {
   if (id) api.open(id);
 }
 
+/* ---------- map owner: Foundry v14 no longer offers "Configure Ownership" for scenes ---------- */
+/** Give a scene to a player (userId, or "" for nobody); others = true lets the other players see it. */
+api.setOwner = async (id, userId, others = false) => {
+  const scene = game.scenes.get(id);
+  if (!scene || !game.user.isGM) return;
+  const L0 = CONST.DOCUMENT_OWNERSHIP_LEVELS, own = { default: others ? L0.LIMITED : L0.NONE };
+  for (const [k, v] of Object.entries(scene.ownership)) if (k !== "default" && game.users.get(k)?.isGM) own[k] = v;
+  if (userId) own[userId] = L0.OWNER;
+  await scene.update({ ownership: own }, { diff: false, recursive: false });
+};
+async function ownerDialog(id) {
+  const scene = game.scenes.get(id); if (!scene) return;
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const players = game.users.filter(u => !u.isGM).sort((a, b) => a.name.localeCompare(b.name));
+  const cur = players.find(u => scene.testUserPermission(u, "OWNER"))?.id ?? "";
+  const seen = (scene.ownership.default ?? 0) >= CONST.DOCUMENT_OWNERSHIP_LEVELS.LIMITED;
+  const res = await foundry.applications.api.DialogV2.prompt({
+    window: { title: `${L("Owner.Title")} — ${scene.name}`, icon: "fa-solid fa-user-shield" },
+    content: `<div class="form-group"><label>${esc(L("Owner.Player"))}</label><select name="user"><option value="">${esc(L("Owner.Nobody"))}</option>${players.map(u => `<option value="${u.id}"${u.id === cur ? " selected" : ""}>${esc(u.name)}${u.character ? " — " + esc(u.character.name) : ""}</option>`).join("")}</select></div>
+      <div class="form-group"><label>${esc(L("Owner.Others"))}</label><input type="checkbox" name="others"${seen ? " checked" : ""}></div>
+      <p class="hint">${esc(L("Owner.Hint"))}</p>`,
+    ok: { label: L("Owner.Apply"), callback: (ev, btn) => ({ user: btn.form.elements.user.value, others: btn.form.elements.others.checked }) },
+    rejectClose: false
+  });
+  if (res) { await api.setOwner(id, res.user, res.others); ui.notifications.info(L("Owner.Done")); }
+}
+
 /* ---------- scene controls button ---------- */
 Hooks.on("getSceneControlButtons", controls => {
   // visible to the GM, and to any player who owns at least one estate, whatever scene is shown
@@ -224,6 +251,11 @@ function sceneEntry(options) {
     name: "EEM.Button", label: "EEM.Button", icon: '<i class="fa-solid fa-map-location-dot"></i>',
     condition: li => !!game.scenes.get(idOf(li))?.isOwner, visible: li => !!game.scenes.get(idOf(li))?.isOwner,
     callback: li => api.open(idOf(li)), onClick: (ev, li) => api.open(idOf(li ?? ev?.currentTarget))
+  });
+  options.push({
+    name: "EEM.Owner.Menu", label: "EEM.Owner.Menu", icon: '<i class="fa-solid fa-user-shield"></i>',
+    condition: () => game.user.isGM, visible: () => game.user.isGM,
+    callback: li => ownerDialog(idOf(li)), onClick: (ev, li) => ownerDialog(idOf(li ?? ev?.currentTarget))
   });
 }
 Hooks.on("getSceneContextOptions", (app, options) => sceneEntry(options));        // v13+

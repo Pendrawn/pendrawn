@@ -31,6 +31,16 @@
       }
     },
     "Estate": "Estate",
-    "Open": "Open"
+    "Open": "Open",
+    "Owner": {
+      "Menu": "Map owner…",
+      "Title": "Map owner",
+      "Player": "Player who owns this map",
+      "Nobody": "— nobody —",
+      "Others": "Other players can see the scene",
+      "Hint": "The owner can open the editor for this scene with the button in the token controls, and apply the map to it.",
+      "Apply": "Apply",
+      "Done": "Map owner updated."
+    }
   }
 }
