@@ -42,8 +42,8 @@ PLAN = [
  (S + 'Points of Interest/Tiny Windmills', 'moulin', 40, None),
  (S + 'Points of Interest/Mill', 'moulin_plan', 30, None),
  (S + 'Points of Interest/Cross', 'calvaire', 45, None),
- (S + 'Points of Interest/Gallows', 'gibet_grave', 45, None),
- (S + 'Points of Interest/Gibbet', 'gibet_grave', 45, None),
+ (S + 'Points of Interest/Gallows', 'justice', 45, None),
+ (S + 'Points of Interest/Gibbet', 'justice', 45, None),
  (S + 'Points of Interest/Ferry Landings', 'bac', 26, None),
  (S + 'Points of Interest/Fields', 'champ_plan', 110, lambda n: n.startswith('Field')),
  (S + 'Points of Interest/Fields', 'colline_cultivee', 90, {'Orchard and Hill 001'}),
@@ -55,10 +55,10 @@ PLAN = [
  (C + 'Landforms/Swamps', 'marais', None, None),
  (C + 'Landforms/Mountains', 'colline', 70, None),
  (C + 'Landforms/Mountain Pairs', 'colline', 70, None),
- (C + 'Cartouches/Animals', 'bete', 34, {'Dog 001 (Normal Dog)', 'Dog 002 (Upset Dog)', 'Dog 003 (Skinny Puppy)', 'Elk 001 (Thirsty)', 'Elk 002 (Snooty)', 'Sheep', 'Squirrel'}),
- (B + 'Animals', 'bete', 34, lambda n: re.match(r'(Cow|Dog|Fox|Old Goat|Running Cow|Rearing Elk|Running Elk|Small Elk|Sitting Fox|Weird Cat)', n)),
+ (C + 'Cartouches/Animals', 'animal', 34, {'Dog 001 (Normal Dog)', 'Dog 002 (Upset Dog)', 'Dog 003 (Skinny Puppy)', 'Elk 001 (Thirsty)', 'Elk 002 (Snooty)', 'Sheep', 'Squirrel'}),
+ (B + 'Animals', 'animal', 34, lambda n: re.match(r'(Cow|Dog|Fox|Old Goat|Running Cow|Rearing Elk|Running Elk|Small Elk|Sitting Fox|Weird Cat)', n)),
  (B + 'Watercraft', 'bateau', None, {'Ship 001', 'Ship 002'}),
- (B + 'People', 'gens', 30, {'Pitchfork Wielder 001'}),
+ (B + 'People', 'personnage', 30, {'Pitchfork Wielder 001'}),
 ]
 
 def load(p):

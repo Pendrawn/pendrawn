@@ -31,10 +31,10 @@ PLAN = [
  ('Buildings/Shrines and Monuments/Sepulchres', 'edifice', .55, None),
  ('Buildings/Shrines and Monuments/Shrines', 'edifice', .55, None),
  ('Buildings/Fountains', 'fontaine', .55, None),
- ('Fauna/Animals', 'bete', 1.0, None),
- ('Fauna/People/Individuals', 'gens', .4, None),
- ('Fauna/People/Pairs', 'gens', .4, None),
- ('Fauna/People/Crowds', 'gens', .4, None),
+ ('Fauna/Animals', 'animal', 1.0, None),
+ ('Fauna/People/Individuals', 'personnage', .4, None),
+ ('Fauna/People/Pairs', 'personnage', .4, None),
+ ('Fauna/People/Crowds', 'personnage', .4, None),
  ('Fauna/People/Angels', 'figure', .9, None),
  ('Fauna/People/Death', 'figure', .9, None),
  ('Fauna/People/Torture', 'calvaire', .6, {1, 2, 3}),
@@ -46,7 +46,7 @@ PLAN = [
  ('Flora/Individual Trees', 'arbre', .45, 'pick15'),
  ('Landforms/Caves', 'grotte', .45, None),
  ('Landforms/Ponds', 'mare', .55, None),
- ('Landforms/Rocks', 'roche', .45, None),
+ ('Landforms/Rocks', 'rocher', .45, None),
 ]
 
 def load(p):
