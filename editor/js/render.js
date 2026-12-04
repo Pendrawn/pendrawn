@@ -3,7 +3,7 @@
 function drawSprite(ctx,s){
   if(PROC[s.c]){ctx.save();ctx.translate(s.x,s.y);if(s.r){const cy=-PROC[s.c].box[1]*s.s/2;ctx.translate(0,cy);ctx.rotate(s.r*Math.PI/180);ctx.translate(0,-cy)}ctx.scale(s.f?-s.s:s.s,s.s);ctx.strokeStyle=C.ink;ctx.lineCap="round";ctx.lineJoin="round";PROC[s.c].draw(ctx,rng(1000+(s.i%PROC[s.c].n)*7919+s.c.length*131),s.i%PROC[s.c].n);ctx.restore();return}
   const im=spriteImg(s.c,s.i);if(!im)return;
-  const w=im.naturalWidth*s.s,h=im.naturalHeight*s.s;
+  const [w0,h0]=spriteSize(s.c,s.i),w=w0*s.s,h=h0*s.s;
   ctx.save();ctx.globalAlpha=LAYER(s.c)===0?0.85:1;ctx.translate(s.x,s.y);if(s.r){ctx.translate(0,-h/2);ctx.rotate(s.r*Math.PI/180);ctx.translate(0,h/2)}if(s.f)ctx.scale(-1,1);ctx.drawImage(im,-w/2,-h,w,h);ctx.restore();
 }
 function spriteBox(s){const b=spriteBox0(s);if(!s.r)return b;const cx=(b[0]+b[2])/2,cy=(b[1]+b[3])/2,a=s.r*Math.PI/180,c=Math.abs(Math.cos(a)),n=Math.abs(Math.sin(a)),hw=(b[2]-b[0])/2,hh=(b[3]-b[1])/2,W=hw*c+hh*n,H=hw*n+hh*c;return [cx-W,cy-H,cx+W,cy+H]}

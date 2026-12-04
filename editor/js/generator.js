@@ -7,6 +7,10 @@ const NAME_PACKS=(()=>{const tpl=s=>typeof s==="string"&&s.includes("{")?(n=>s.s
 const PACK_IDS=Object.keys(NAME_PACKS);
 // Index of a symbol of category c: among the first n by default, or among those of the chosen symbol set
 // (gen.jeu) when that set has any in this category. One draw from r either way, so "all sets" keeps old maps.
+// Symbols of the sets Pendrawn started with come first in each category; by default the generator draws
+// only among those, so later additions (Donia, Hogenburg…) neither mix styles nor change existing maps.
+const BASE_SETS=new Set(["vischer","blaeu","braun","gomboust","lisle","pendrawn"]);
+const baseN=c=>(manifest[c]||[]).filter(e=>!e.set||BASE_SETS.has(e.set)).length||1;
 function pickI(r,c,n){const J=gen.jeu;if(J){const L=[];(manifest[c]||[]).forEach((e,i)=>{if(e.set===J)L.push(i)});if(L.length)return L[Math.floor(r()*L.length)]}return Math.floor(r()*n)}
 const PK=()=>NAME_PACKS[gen.names]||NAME_PACKS[PACK_IDS[0]];
 function settleLabels(d,pend,riverLine){
@@ -85,7 +89,7 @@ function generate(){
   const occupied=(q,m)=>!free(q,m+60)||(riverLine.length&&nearRiver(q,75))||reserved(q);
   const scatterZone=(c,center,rx,ry,count,minD,sc)=>{let n=0,placed=[];for(let k=0;k<count*10&&n<count;k++){const a=rnd(0,6.283),r=Math.sqrt(R());const q=[center[0]+Math.cos(a)*rx*r,center[1]+Math.sin(a)*ry*r];
       if(q[0]<50||q[0]>W-50||q[1]<70||q[1]>H-40)continue;if(occupied(q,150))continue;if(placed.some(p=>dist(p,q)<minD))continue;placed.push(q);n++;
-      d.syms.push({c,i:pickI(R,c,(manifest[c]||[1]).length),x:Math.round(q[0]),y:Math.round(q[1]),s:+(sc*rnd(.85,1.15)).toFixed(2),f:R()<.5})}return placed};
+      d.syms.push({c,i:pickI(R,c,baseN(c)),x:Math.round(q[0]),y:Math.round(q[1]),s:+(sc*rnd(.85,1.15)).toFixed(2),f:R()<.5})}return placed};
   reseed("forest");if(gen.forest>0){const k=gen.forest;const pl=scatterZone("foret",fc,520*k+200,330*k+140,Math.round(34*k)+6,95,1.05);
     pl.filter((_,i)=>i%2===0).forEach(p=>d.washes.push({x:Math.round(p[0]),y:Math.round(p[1]),r:150}));
     scatterZone("arbre",fc,620*k+260,420*k+180,Math.round(26*k)+4,60,1.0);

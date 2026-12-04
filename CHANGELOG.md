@@ -4,6 +4,8 @@
 - New symbols from K. M. Alexander's Donia set (CC0): 4 churches, 2 small towns (Village), 2 manors with their park (Manor).
 - Curved texts: a Curve setting (−100 to 100) bends a text along an arc, arched or hollow.
 - Symbols are stored by source set (`editor/sprites/vischer/`, `blaeu/`, `braun/`, `gomboust/`, `lisle/`, `donia/`, `pendrawn/` for those drawn by Pendrawn's code), with a `set` field in the manifest. A Set menu under View limits the Place, Decor and Brush tools to one set; the generator has a Symbol set option. With "All", maps are unchanged.
+- 591 symbols from K. M. Alexander's Hogenburg set (CC0), recoloured in brown ink: castles, town walls, gates and towers, houses, villages, town blocks, notable buildings, fountains, tents, people, figures, animals, objects and banners, forests, trees, bushes, caves, ponds and rocks. New categories: Gates and towers, Town blocks, Notable buildings, Engraved rocks, Pond (Place); Fountain, Engraved animals, Objects, banners (Decor). The generator keeps drawing from the original sets unless a Symbol set is chosen. Import script: `tools/import-hogenburg.py`.
+- A symbol is drawn at the size given in the manifest, so an image can be stored at a higher resolution than it is shown.
 - Symbol images are loaded when first needed instead of all at startup.
 - Left / right arrow keys rotate the selected item(s) by 5° (15° with Shift); texts can now be rotated with Shift + wheel too.
 
