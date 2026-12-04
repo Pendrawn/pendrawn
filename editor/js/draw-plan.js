@@ -22,7 +22,12 @@ function pMerlons(ctx,r,line,side,gap=11,sz=5){let acc=gap/2;
     while(acc<l){const x=a[0]+ux*acc+nx*sz/2,y=a[1]+uy*acc+ny*sz/2,q=[[x-ux*sz/2-nx*sz/2,y-uy*sz/2-ny*sz/2],[x+ux*sz/2-nx*sz/2,y+uy*sz/2-ny*sz/2],[x+ux*sz/2+nx*sz/2,y+uy*sz/2+ny*sz/2],[x-ux*sz/2+nx*sz/2,y-uy*sz/2+ny*sz/2]];
       pFill(ctx,q,.08);pOutline(ctx,q,r,.75);acc+=gap}acc-=l}}
 // a stretch of wall along a centre line: thickness T, hatched walk, merlons outside, thick inner face
-function pWall(ctx,r,line,T=15,side=-1,merl=true){const A=pOffset(line,-T/2),B=pOffset(line,T/2),poly=[...A,...B.slice().reverse()];
+// draw fn() everywhere except inside the given holes (polygons): walls stop at the edge of a tower
+function pExcept(ctx,holes,fn){if(!holes||!holes.length)return fn();ctx.save();ctx.beginPath();ctx.rect(-1e4,-1e4,2e4,2e4);
+  for(const h of holes){h.forEach((q,i)=>i?ctx.lineTo(...q):ctx.moveTo(...q));ctx.closePath()}ctx.clip('evenodd');fn();ctx.restore()}
+const holeRound=(cx,cy,R)=>pArc(cx,cy,R+4.5,0,6.283,36),holeSquare=(cx,cy,S)=>pRect(cx,cy,S+9,S+9);
+function pWall(ctx,r,line,T=15,side=-1,merl=true,holes){pExcept(ctx,holes,()=>pWall0(ctx,r,line,T,side,merl))}
+function pWall0(ctx,r,line,T,side,merl){const A=pOffset(line,-T/2),B=pOffset(line,T/2),poly=[...A,...B.slice().reverse()];
   pShadow(ctx,poly);pFill(ctx,poly,.08);pHatch(ctx,poly,r,-.95,2.6,.55);
   sketch(ctx,A,r,.8,.3,1);sketch(ctx,B,r,.8,.3,1);sketch(ctx,side<0?B:A,r,1.8,.3,1);
   if(merl)pMerlons(ctx,r,side<0?A:B,side<0?-1:1)}
@@ -46,15 +51,15 @@ const WALLS_PLAN=[
   {box:[150,36],draw(ctx,r){pWall(ctx,r,[[-72,2],[72,2]],16)}},                                   // mur droit
   {box:[70,70],draw(ctx,r){pRoundTower(ctx,r,-2,-2,26)}},                                          // tour ronde
   {box:[66,66],draw(ctx,r){pSquareTower(ctx,r,-2,-2,48)}},                                         // tour carrée
-  {box:[104,108],draw(ctx,r){pWall(ctx,r,[[-50,24],[4,24]],15,-1);pWall(ctx,r,[[22,-52],[22,6]],15,1);pRoundTower(ctx,r,22,24,21)}}, // angle avec tour
-  {box:[172,48],draw(ctx,r){pWall(ctx,r,[[-84,0],[-48,0]],14);pWall(ctx,r,[[48,0],[84,0]],14);
-    const g=pRect(0,0,30,13);pShadow(ctx,g);pFill(ctx,g,.28);for(let x=-14;x<=14;x+=2.4)sketch(ctx,[[x,-6.5],[x,6.5]],r,.45,.2,1);pOutline(ctx,g,r,1);
+  {box:[104,108],draw(ctx,r){const h=[holeRound(22,24,21)];pWall(ctx,r,[[-50,24],[22,24]],15,-1,true,h);pWall(ctx,r,[[22,-52],[22,24]],15,1,true,h);pRoundTower(ctx,r,22,24,21)}}, // angle avec tour
+  {box:[172,48],draw(ctx,r){const h=[holeRound(-33,0,17),holeRound(33,0,17)];pWall(ctx,r,[[-84,0],[-33,0]],14,-1,true,h);pWall(ctx,r,[[33,0],[84,0]],14,-1,true,h);
+    pExcept(ctx,[holeRound(-33,0,17),holeRound(33,0,17)],()=>{const g=pRect(0,0,40,13);pShadow(ctx,g);pFill(ctx,g,.28);for(let x=-19;x<=19;x+=2.4)sketch(ctx,[[x,-6.5],[x,6.5]],r,.45,.2,1);pOutline(ctx,g,r,1)});
     pRoundTower(ctx,r,-33,0,17);pRoundTower(ctx,r,33,0,17)}},                                     // porte entre deux tours
   {box:[100,106],draw(ctx,r){pWall(ctx,r,pArc(-40,46,80,-Math.PI/2,0,20),17,-1)}},                 // mur courbe (quart de cercle)
   {box:[154,50],draw(ctx,r){pWall(ctx,r,pArc(0,158,170,-Math.PI/2-.42,-Math.PI/2+.42,22),17,-1)}},// mur courbe (arc)
-  {box:[154,60],draw(ctx,r){pWall(ctx,r,pArc(0,160,170,-Math.PI/2-.43,-Math.PI/2+.43,22),16,-1);pRoundTower(ctx,r,0,-10,18)}}, // mur courbe avec tour
-  {box:[172,90],draw(ctx,r){pWall(ctx,r,[[-84,-18],[-24,-18]],15);pWall(ctx,r,[[24,-18],[84,-18]],15);
-    const b=pRect(0,22,16,36);pShadow(ctx,b);pFill(ctx,b,.06);sketch(ctx,[[-8,4],[-8,40]],r,.9,.3,1);sketch(ctx,[[8,4],[8,40]],r,.9,.3,1);for(let y=6;y<40;y+=3)sketch(ctx,[[-8,y],[8,y]],r,.55,.2,1);
+  {box:[154,60],draw(ctx,r){pWall(ctx,r,pArc(0,160,170,-Math.PI/2-.43,-Math.PI/2+.43,22),16,-1,true,[holeRound(0,-10,18)]);pRoundTower(ctx,r,0,-10,18)}}, // mur courbe avec tour
+  {box:[172,90],draw(ctx,r){const h=[holeSquare(0,-18,42)];pWall(ctx,r,[[-84,-18],[0,-18]],15,-1,true,h);pWall(ctx,r,[[0,-18],[84,-18]],15,-1,true,h);
+    pExcept(ctx,[holeSquare(0,-18,42)],()=>{const b=pRect(0,22,16,36);pShadow(ctx,b);pFill(ctx,b,.06);sketch(ctx,[[-8,4],[-8,40]],r,.9,.3,1);sketch(ctx,[[8,4],[8,40]],r,.9,.3,1);for(let y=6;y<40;y+=3)sketch(ctx,[[-8,y],[8,y]],r,.55,.2,1)});
     pSquareTower(ctx,r,0,-18,42,.5,true)}},                                                       // porte à pont-levis
   {box:[168,22],draw(ctx,r){pStakes(ctx,[[-82,0],[-24,0]],r);pStakes(ctx,[[24,0],[82,0]],r);
     for(const x of [-18,18]){const q=pRect(x,0,11,11);pShadow(ctx,q,2,2);pFill(ctx,q,.1);pHatch(ctx,q,r,-.95,2,.4);pOutline(ctx,q,r,.9)}
