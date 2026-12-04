@@ -1,6 +1,7 @@
 {
  "_info": "Textes affichés par l’éditeur. À gauche : l’identifiant (le texte tel qu’il est écrit dans le code, ne pas le modifier). À droite : le texte affiché, à réécrire librement. {1}, {2} : nombres ou noms insérés par l’éditeur (à garder). Les rubriques indiquent le fichier où le texte apparaît en premier.",
  "index.html": {
+  "Cartographie à l’ancienne": "Cartographie à l’ancienne",
   "Générer": "Générer",
   "Générer un nouveau domaine avec les réglages du panneau Générateur": "Générer un nouveau domaine avec les réglages du panneau Générateur",
   "Générer (G)": "Générer (G)",

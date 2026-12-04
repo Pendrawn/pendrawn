@@ -1,6 +1,7 @@
 {
  "_info": "Texts displayed by the editor, in English. Left: the identifier (the French text written in the code; do not change it). Right: the English text. {1}, {2}: numbers or names inserted by the editor (keep them).",
  "index.html": {
+  "Cartographie à l’ancienne": "Engraved Estate Maps",
   "Générer": "Generate",
   "Générer un nouveau domaine avec les réglages du panneau Générateur": "Generate a new estate with the Generator panel settings",
   "Générer (G)": "Generate (G)",
