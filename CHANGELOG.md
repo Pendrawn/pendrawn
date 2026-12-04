@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.0 (in progress)
+- Link to support Pendrawn on Ko-fi in the help.
+
 ## 0.4.0
 - Editor code split into separate files (`editor/js/`, `editor/css/`); see `editor/README.md`.
 - All displayed texts moved out of the code: `editor/lang/fr.json`, `editor/lang/en.json`, user guide in `editor/lang/help.*.html`, generator place names in `editor/data/names.json`.
