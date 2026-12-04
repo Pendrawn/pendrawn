@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Import a selection of K. M. Alexander's Müller set (CC0, .abr only) into sprites/muller/.
 Usage: python3 -I abr-extract.py "Muller Cartography Brushes.abr" <dir>; python3 -I import-muller.py <dir> <sprites>
-After import, 6 misnamed brushes were removed by hand: a town among the hills; a crown, a mill and three ferries among the woods."""
+After import, misnamed brushes were removed by hand: a town among the hills; a crown, a mill and ferries among the woods."""
 import sys, os, re, json, statistics
 import numpy as np
 from PIL import Image

@@ -10,7 +10,7 @@ const PACK_IDS=Object.keys(NAME_PACKS);
 // Symbols of the sets Pendrawn started with come first in each category; by default the generator draws
 // only among those, so later additions (Donia, Hogenburg…) neither mix styles nor change existing maps.
 const BASE_SETS=new Set(["vischer","blaeu","braun","gomboust","lisle","pendrawn"]);
-const baseN=c=>(manifest[c]||[]).filter(e=>!e.set||BASE_SETS.has(e.set)).length||1;
+const baseN=c=>(manifest[c]||[]).filter(e=>!e.set||BASE_SETS.has(e.set)).length||(manifest[c]||[]).length||1;
 function pickI(r,c,n){const J=gen.jeu;if(J){const L=[];(manifest[c]||[]).forEach((e,i)=>{if(e.set===J)L.push(i)});if(L.length)return L[Math.floor(r()*L.length)]}return Math.floor(r()*n)}
 const PK=()=>NAME_PACKS[gen.names]||NAME_PACKS[PACK_IDS[0]];
 function settleLabels(d,pend,riverLine){

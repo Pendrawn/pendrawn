@@ -119,3 +119,59 @@ const CHURCHES_PLAN=[
 // a drawn category made of variants with their own boxes
 function planProc(list){return {n:list.length,box:list[0].box,boxes:list.map(v=>v.box),draw(ctx,r,i){const v=list[i],[,h]=v.box;ctx.save();ctx.translate(0,-h/2);v.draw(ctx,r);ctx.restore()}}}
 Object.assign(PROC,{enceinte:planProc(WALLS_PLAN),maison_plan:planProc(HOUSES_PLAN),eglise_plan:planProc(CHURCHES_PLAN)});
+
+// --- manors, ruins, water mills, trees and marshes seen from above ---
+// enclosure wall: a thick sketchy line with a few gaps
+function pEnclosure(ctx,r,q){for(let k=0;k<4;k++){const a=q[k],b=q[(k+1)%4],n=1+Math.floor(r()*2.2);let t=0;
+  for(let m=0;m<n;m++){const t1=Math.min(1,t+(1/n)*(.92+r()*.1));sketch(ctx,[[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t],[a[0]+(b[0]-a[0])*t1,a[1]+(b[1]-a[1])*t1]],r,2.6,.3,2);t=t1+.03}}}
+function pManor(ctx,r,o){const rot=o.rot||0,c=Math.cos(rot),s=Math.sin(rot),P=(x,y)=>[x*c-y*s,x*s+y*c];
+  const q=pRect(0,0,104,82,rot);pEnclosure(ctx,r,q);
+  pRoof(ctx,r,...P(o.short?0:4,-31),o.short?60:66,10,rot,!!o.hip);
+  if(o.left)pRoof(ctx,r,...P(-45,-6),8,40,rot);
+  if(o.right)pRoof(ctx,r,...P(45,-2),8,34,rot,true);
+  pRoof(ctx,r,...P(18,14),16,8,rot);
+  ctx.save();ctx.strokeStyle=C.ink;ctx.lineWidth=.8;ctx.globalAlpha=.8;for(const x of [-12,-5,2]){const [px,py]=P(x,11);ctx.beginPath();ctx.arc(px,py,1.7,0,6.283);ctx.stroke()}ctx.restore();
+  pPyramid(ctx,r,...P(0,41),10,rot);if(o.tower)pPyramid(ctx,r,...P(52,-41),10,rot)}
+const MANORS_PLAN=[
+  {box:[114,96],draw(ctx,r){pManor(ctx,r,{left:true})}},
+  {box:[120,100],draw(ctx,r){pManor(ctx,r,{left:true,right:true,hip:true,rot:.02})}},
+  {box:[120,98],draw(ctx,r){pManor(ctx,r,{short:true})}},
+  {box:[120,100],draw(ctx,r){pManor(ctx,r,{left:true,tower:true,hip:true,rot:-.05})}},
+  {box:[120,100],draw(ctx,r){pManor(ctx,r,{left:true,right:true,tower:true,rot:.05})}},
+  {box:[116,100],draw(ctx,r){pManor(ctx,r,{tower:true,hip:true,short:true,rot:.07})}},
+];
+// ruins: broken wall stretches of two rooms, fallen stones
+function pRuin(ctx,r,rot,rooms){const c=Math.cos(rot),s=Math.sin(rot),P=(x,y)=>[x*c-y*s,x*s+y*c];
+  for(const [x0,y0,w,h] of rooms){const pts=[[x0,y0],[x0+w,y0],[x0+w,y0+h],[x0,y0+h]];
+    for(let k=0;k<4;k++){const a=pts[k],b=pts[(k+1)%4];let t=r()*.15;
+      while(t<1){const t1=Math.min(1,t+.3+r()*.45);if(r()<.85)sketch(ctx,[P(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t),P(a[0]+(b[0]-a[0])*t1,a[1]+(b[1]-a[1])*t1)],r,3.2,.4,2);t=t1+.06+r()*.1}}}
+  ctx.save();ctx.fillStyle=C.ink;for(let k=0;k<26;k++){ctx.globalAlpha=.5+r()*.4;const [x,y]=P((r()-.5)*66,(r()-.5)*46);ctx.fillRect(x,y,1+r()*1.2,1+r()*1.2)}ctx.restore()}
+const RUINS_PLAN=[
+  {box:[70,52],draw(ctx,r){pRuin(ctx,r,.08,[[-30,-20,24,34],[-6,-18,34,36]])}},
+  {box:[68,52],draw(ctx,r){pRuin(ctx,r,.12,[[-30,-22,26,40],[-4,-20,32,24]])}},
+  {box:[70,50],draw(ctx,r){pRuin(ctx,r,.1,[[-32,-18,20,30],[-12,-20,40,38]])}},
+];
+// water mill: the race (water band), the mill above, the wheel on the bank
+function pMill(ctx,r,hip){const band=[[-35,2],[35,2],[35,14],[-35,14]];
+  ctx.save();ctx.fillStyle=C.water;pPath(ctx,band);ctx.fill();ctx.restore();
+  sketch(ctx,[[-35,2],[35,2]],r,.9,.3,1);sketch(ctx,[[-35,14],[35,14]],r,.9,.3,1);
+  for(let k=0;k<6;k++){const x=-31+k*11+r()*3;sketch(ctx,[[x,8+r()],[x+5,8+r()]],r,.6,.3,1)}
+  pRoof(ctx,r,0,-10,25,17,0,hip);const w=pRect(9,6,9,8);pFill(ctx,w,.18);pOutline(ctx,w,r,1.1);for(let x=6;x<13;x+=2)sketch(ctx,[[x,2.5],[x,9.5]],r,.45,.2,1)}
+const MILLS_PLAN=[{box:[70,40],draw(ctx,r){pMill(ctx,r,false)}},{box:[70,40],draw(ctx,r){pMill(ctx,r,true)}},{box:[70,38],draw(ctx,r){pMill(ctx,r,false)}}];
+// a tree seen from above: scalloped crown, shade on the lower right, soft cast shadow, a few leaf marks
+function pCrown(ctx,r,cx,cy,R){const n=11,pts=[];for(let k=0;k<n;k++){const a=k/n*6.283;
+    for(let m=0;m<=4;m++){const t=a+m/4*6.283/n,bump=Math.sin(m/4*Math.PI)*R*.13;pts.push([cx+Math.cos(t)*(R+bump+(r()-.5)*.8),cy+Math.sin(t)*(R+bump+(r()-.5)*.8)])}}
+  ctx.save();ctx.globalAlpha=.16;ctx.fillStyle=C.ink;ctx.beginPath();ctx.ellipse(cx+R*.35,cy+R*.45,R*1.05,R*.98,0,0,6.283);ctx.fill();ctx.restore();
+  texFill(ctx,pts);pFill(ctx,pts,.1);
+  ctx.save();pPath(ctx,pts);ctx.clip();ctx.beginPath();ctx.arc(cx-R*.25,cy-R*.3,R*1.05,0,6.283);ctx.rect(cx+R*3,cy-R*3,-R*6,R*6);ctx.clip('evenodd');
+  pFill(ctx,pts,.12);pHatch(ctx,pts,r,-.8,1.9,.45);ctx.restore();
+  pOutline(ctx,pts,r,.9);
+  for(let k=0;k<1+Math.floor(r()*2);k++){const x=cx+(r()-.6)*R*.8,y=cy-R*.2+(r()-.5)*R*.6;sketch(ctx,[[x-R*.16,y+R*.06],[x,y-R*.06],[x+R*.16,y+R*.06]],r,.6,.15,1)}}
+const TREES_PLAN=[[35,35,[[0,0,12]]],[35,35,[[0,0,12]]],[29,29,[[0,0,9.5]]],[38,32,[[-6,-3,9],[5,3,9.5]]],[30,30,[[0,0,10]]],
+  [38,37,[[0,0,13.5]]],[36,37,[[0,0,13]]],[40,38,[[-6,-4,11],[6,4,11.5]]],[37,37,[[0,0,13.5]]],[37,37,[[0,0,13]]]].map(([w,h,cr])=>({box:[w,h],draw(ctx,r){for(const [x,y,R] of cr)pCrown(ctx,r,x-2,y-2,R)}}));
+// a marsh seen from above: tufts of rushes and short strokes of water
+function pTuft(ctx,r,x,y,sz){for(const a of [-.9,-.45,0,.45,.9].slice(0,3+Math.floor(r()*3))){sketch(ctx,[[x,y],[x+Math.sin(a)*sz,y-Math.cos(a)*sz*(.8+r()*.4)]],r,.75,.15,1)}}
+function pMarsh(ctx,r,w,h,n){for(let k=0;k<n;k++){const a=r()*6.283,d=Math.sqrt(r()),x=Math.cos(a)*d*w/2,y=Math.sin(a)*d*h/2;
+    if(r()<.55)pTuft(ctx,r,x,y,3.4+r()*1.6);else sketch(ctx,[[x-3-r()*3,y],[x+3+r()*3,y+(r()-.5)*.6]],r,.7,.2,1)}}
+const MARSHES_PLAN=[[97,59,34],[94,55,38],[98,55,36],[97,57,40],[91,59,42]].map(([w,h,n])=>({box:[w,h],draw(ctx,r){pMarsh(ctx,r,w-8,h-8,n)}}));
+Object.assign(PROC,{manoir_plan:planProc(MANORS_PLAN),ruine_plan:planProc(RUINS_PLAN),moulin_plan:planProc(MILLS_PLAN),arbre_plan:planProc(TREES_PLAN),marais_plan:planProc(MARSHES_PLAN)});
