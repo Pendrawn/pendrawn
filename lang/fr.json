@@ -1,7 +1,7 @@
 {
   "EEM": {
-    "Title": "Carte du domaine - Pendrawn",
-    "Button": "Carte du domaine",
+    "Title": "Cartographie - Pendrawn",
+    "Button": "Cartographie - Pendrawn",
     "Warn": {
       "NoScene": "Aucune scène à cartographier.",
       "NoEstate": "Aucun domaine ne vous appartient pour l'instant."
