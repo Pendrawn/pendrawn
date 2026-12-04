@@ -17,6 +17,7 @@ Generate and draw the map of a manor, fief or village estate in the style of an 
 ## Use
 - Open a scene and click **Estate map — Pendrawn** in the token controls, or right-click a scene in the Scenes directory.
 - Macro: `game.modules.get("pendrawn").api.open("<scene id>")`.
+- Without Foundry, the editor also runs on its own in any browser: https://pendrawn.github.io/pendrawn/ (maps are kept in your browser; export the image or the .json to use them elsewhere).
 
 ## Settings
 - **Image folder**: where applied images are stored (default `assets/pendrawn`).
@@ -28,9 +29,6 @@ Generate and draw the map of a manor, fief or village estate in the style of an 
 Pendrawn is free. If it is useful at your table and you would like to support its development, you can buy me a coffee on Ko-fi: https://ko-fi.com/tontione
 
 [![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/tontione)
-
-## Try it online
-The editor also runs on its own in any browser, without Foundry: https://pendrawn.github.io/pendrawn/ (maps are kept in your browser; export the image or the .json to use them elsewhere).
 
 ## Install
 In Foundry, Add-on Modules › Install Module, search for “Pendrawn”, or paste this manifest URL:
@@ -65,8 +63,9 @@ Générez et dessinez la carte d'un manoir, d'un fief ou d'un village dans le st
 - Interface en français et en anglais (suit la langue de Foundry).
 
 ## Utilisation
-- Ouvrir une scène et cliquer sur **Carte du domaine** dans les outils des jetons, ou faire un clic droit sur une scène dans le répertoire des scènes.
+- Ouvrir une scène et cliquer sur **Cartographie - Pendrawn** dans les outils des jetons, ou faire un clic droit sur une scène dans le répertoire des scènes.
 - Macro : `game.modules.get("pendrawn").api.open("<id de scène>")`.
+- Sans Foundry, l'éditeur fonctionne aussi seul, dans n'importe quel navigateur : https://pendrawn.github.io/pendrawn/ (les cartes restent dans votre navigateur ; exportez l'image ou le .json pour les utiliser ailleurs).
 
 ## Réglages
 - **Dossier des images**, **Pages de blason**, **Champ de blason des acteurs** (par exemple `system.heraldry` pour Pendragon), **Redimensionner la scène**.
@@ -75,9 +74,6 @@ Générez et dessinez la carte d'un manoir, d'un fief ou d'un village dans le st
 Pendrawn est gratuit. S'il vous rend service et que vous souhaitez soutenir son développement, vous pouvez m'offrir un café sur Ko-fi : https://ko-fi.com/tontione
 
 [![Soutenir sur Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/tontione)
-
-## Essayer en ligne
-L'éditeur fonctionne aussi seul, dans n'importe quel navigateur, sans Foundry : https://pendrawn.github.io/pendrawn/ (les cartes restent dans votre navigateur ; exportez l'image ou le .json pour les utiliser ailleurs).
 
 ## Installation
 Dans Foundry, Modules › Installer un module, cherchez « Pendrawn », ou collez l'URL du manifeste :
