@@ -36,7 +36,7 @@ const isProc=(c,i)=>!!PROC[c]&&i<PROC[c].n;
 const procBox=(c,i)=>PROC[c].boxes?PROC[c].boxes[i%PROC[c].n]:PROC[c].box;
 function spriteEntry(c,i){const l=manifest[c];return l&&l.length?l[i%l.length]:null}
 function spriteImg(c,i){const s=spriteEntry(c,i);if(!s||!s.f)return null;let im=IMG_CACHE[s.f];
-  if(!im){im=new Image();IMG_CACHE[s.f]=im;im.onload=()=>{if(!imgRaf)imgRaf=requestAnimationFrame(()=>{imgRaf=0;if(doc)render()})};im.src="sprites/"+s.f}
+  if(!im){im=new Image();im.crossOrigin="anonymous";/* images may come from another address (CDN): ask for CORS so the map can be read back for export */IMG_CACHE[s.f]=im;im.onload=()=>{if(!imgRaf)imgRaf=requestAnimationFrame(()=>{imgRaf=0;if(doc)render()})};im.src="sprites/"+s.f}
   return im.complete&&im.naturalWidth?im:null}
 function spriteSize(c,i){const s=spriteEntry(c,i);return s&&s.w?[s.w,s.h]:[60,60]}
 // wait until the given symbols ({c,i}) have their images (used before exporting an image)

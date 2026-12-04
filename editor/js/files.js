@@ -13,7 +13,7 @@ async function exportDialog(onBlob,title,forScene){
   await loadSprites(doc.syms);
   document.getElementById("pdrExp")?.remove();const prev=sel;sel=null;render();
   const st=(()=>{try{return JSON.parse(localStorage.getItem("pdr-export"))||{}}catch(e){return {}}})(),cfg=Object.assign({sc:100,crop:false,m:60,fr:true,deco:true,fmt:"webp"},st);
-  const boxes={1:contentBox(false),0:contentBox(true)};let box=boxes[cfg.deco?1:0]||boxes[1];
+  let boxes;try{boxes={1:contentBox(false),0:contentBox(true)}}catch(e){console.error(e);toast("Impossible de lire la carte pour l’exporter : une image vient d’un autre site qui ne l’autorise pas.");return}let box=boxes[cfg.deco?1:0]||boxes[1];
   const d=document.createElement("div");d.id="pdrExp";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");
   d.style.cssText="position:fixed;inset:0;background:rgba(40,26,16,.35);display:flex;align-items:center;justify-content:center;z-index:50";
   d.innerHTML=`<div style="background:var(--panel,#f3ead6);color:var(--ink,#2e1f14);border:1px solid var(--line,#b9a47e);border-radius:8px;padding:16px 20px;width:360px;box-shadow:0 8px 30px rgba(0,0,0,.3)">
@@ -34,7 +34,7 @@ async function exportDialog(onBlob,title,forScene){
     const g=geom(),fmt=forScene?"webp":q("xFmt").value;try{localStorage.setItem("pdr-export",JSON.stringify({sc:+q("xSc").value,crop:q("xCrop").checked,m:+q("xM").value,fr:q("xFr").checked,deco:q("xDeco").checked,fmt}))}catch(err){}
     const o=g.crop?Object.assign({noDeco:!q("xDeco").checked},q("xFr").checked?{frame:true,fx:g.x0,fy:g.y0,fw:g.w,fh:g.h}:{}):(doc.frame?{frame:true,fx:0,fy:0,fw:W,fh:H}:{});
     const cv=renderTo(g.s,g.x0,g.y0,g.w,g.h,o);close();toast("Préparation de l’image…");
-    cv.toBlob(b=>onBlob(b,fmt==="jpeg"?"jpg":fmt),"image/"+fmt,fmt==="png"?undefined:0.9)}}
+    try{cv.toBlob(b=>onBlob(b,fmt==="jpeg"?"jpg":fmt),"image/"+fmt,fmt==="png"?undefined:0.9)}catch(e){console.error(e);toast("Impossible de lire la carte pour l’exporter : une image vient d’un autre site qui ne l’autorise pas.")}}}
 async function save(filename,data){
   if(downloads){try{await downloads.save({filename,data});toast("Fichier proposé : "+filename);return}catch(e){if(e&&e.code==="declined"){toast("Enregistrement annulé.");return}}}
   try{let W=window;try{if(window.parent&&window.parent!==window&&window.parent.document)W=window.parent}catch(e){}

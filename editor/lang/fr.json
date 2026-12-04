@@ -377,6 +377,7 @@
  },
  "files.js": {
   "Exporter l’image": "Exporter l’image",
+  "Impossible de lire la carte pour l’exporter : une image vient d’un autre site qui ne l’autorise pas.": "Impossible de lire la carte pour l’exporter : une image vient d’un autre site qui ne l’autorise pas.",
   "Recadrer sur la partie dessinée": "Recadrer sur la partie dessinée",
   "Marge autour": "Marge autour",
   "Marge autour :": "Marge autour :",

@@ -391,5 +391,6 @@
  "Étang (plan)": "Étang (plan)",
  "Collection": "Collection",
  "Lieu, Décor et Pinceau : ne proposer que les symboles d’une collection": "Lieu, Décor et Pinceau : ne proposer que les symboles d’une collection",
- "Collection de symboles": "Collection de symboles"
+ "Collection de symboles": "Collection de symboles",
+ "Impossible de lire la carte pour l’exporter : une image vient d’un autre site qui ne l’autorise pas.": "Impossible de lire la carte pour l’exporter : une image vient d’un autre site qui ne l’autorise pas."
 }
