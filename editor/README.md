@@ -13,6 +13,7 @@ js/parchment.js       parchment background, decorative frames
 js/render.js          map rendering (water, roads, symbols, labels, cartouche, compass, scale, relief)
 js/draw-places.js     hand-drawn places and decor (menhir, dolmen…)
 js/draw-justice.js    gallows and pillory
+js/draw-rocks.js      rocks, in perspective and in plan
 js/draw-sketches.js   animals, riders, lakes and other sketches
 js/view.js            zoom and pan, selection, help window
 js/actions.js         colour picker, confirmation dialog, duplicate / clear all / delete

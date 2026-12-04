@@ -42,7 +42,7 @@ var PD_VERSION = new URL(document.currentScript.src, location.href).searchParams
   PD_TEXTS.help = help || "";
   PD_TEXTS.names = names || {};
 
-  const FILES = ["i18n", "core", "parchment", "render", "draw-places", "draw-justice", "draw-sketches",
+  const FILES = ["i18n", "core", "parchment", "render", "draw-places", "draw-rocks", "draw-justice", "draw-sketches",
     "view", "actions", "interaction", "panel", "generator", "files", "main"];
   for (const f of FILES) {
     const s = document.createElement("script");

@@ -6,6 +6,8 @@
 - Domain boundaries: as many as wanted (each with its own markers and colour), and they can be duplicated (Ctrl+D). Maps saved with the single boundary of earlier versions open unchanged.
 - Generating a new estate keeps the Map panel settings (cartouche, coat of arms, compass rose, scale, frame, parchment tint and grain, subdivision, region, date) instead of resetting them.
 - Generator: each family of elements (villages, forest, hills, marsh, fields, ponds…) has its own random sequence, so changing one setting with the same seed no longer reshuffles the whole map. A given seed gives a different map than in 0.3.0 (saved maps are not affected).
+- Rocks: 9 variants in perspective (boulder, slab, pairs, clusters, crag, scree, granite chaos, mossy rock, split rock) and 8 in plan, drawn by the editor; in the Place tool and the Brush.
+- Single trees (perspective and plan) can also be placed one by one with the Place tool.
 - Plurals in the multiple-selection panel (“2 washes”, “2 coats of arms”).
 - Files carry the version in their address, so an update is never mixed with files cached from the previous one.
 - `tools/textes.mjs`: progress of the rewriting of the French texts (`docs/TEXTES.md`).
