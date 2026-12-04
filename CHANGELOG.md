@@ -1,6 +1,7 @@
 # Changelog
 
 ## 0.5.0 (in progress)
+- New symbols from K. M. Alexander's Donia set (CC0): 4 churches, 2 small towns (Village), 2 manors with their park (Manor).
 - Curved texts: a Curve setting (−100 to 100) bends a text along an arc, arched or hollow.
 - Left / right arrow keys rotate the selected item(s) by 5° (15° with Shift); texts can now be rotated with Shift + wheel too.
 
