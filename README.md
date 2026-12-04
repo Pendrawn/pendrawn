@@ -24,12 +24,10 @@ Generate and draw the map of a manor, fief or village estate in the style of an 
 - **Actor coat of arms field**: actor field holding a coat of arms image, if your system has one (for example `system.heraldry` with Pendragon).
 - **Resize the scene**: give the scene the size of the image when applying.
 
-<!-- KOFI
 ## Support the project
-Pendrawn is free. If it is useful at your table and you would like to support its development, you can buy me a coffee on Ko-fi: https://ko-fi.com/KOFI_USERNAME
+Pendrawn is free. If it is useful at your table and you would like to support its development, you can buy me a coffee on Ko-fi: https://ko-fi.com/tontione
 
-[![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/KOFI_USERNAME)
-KOFI -->
+[![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/tontione)
 
 ## Try it online
 The editor also runs on its own in any browser, without Foundry: https://pendrawn.github.io/pendrawn/ (maps are kept in your browser; export the image or the .json to use them elsewhere).
@@ -73,10 +71,10 @@ Générez et dessinez la carte d'un manoir, d'un fief ou d'un village dans le st
 ## Réglages
 - **Dossier des images**, **Pages de blason**, **Champ de blason des acteurs** (par exemple `system.heraldry` pour Pendragon), **Redimensionner la scène**.
 
-<!-- KOFI
 ## Soutenir le projet
-Pendrawn est gratuit. S'il vous rend service et que vous souhaitez soutenir son développement, vous pouvez m'offrir un café sur Ko-fi : https://ko-fi.com/KOFI_USERNAME
-KOFI -->
+Pendrawn est gratuit. S'il vous rend service et que vous souhaitez soutenir son développement, vous pouvez m'offrir un café sur Ko-fi : https://ko-fi.com/tontione
+
+[![Soutenir sur Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/tontione)
 
 ## Essayer en ligne
 L'éditeur fonctionne aussi seul, dans n'importe quel navigateur, sans Foundry : https://pendrawn.github.io/pendrawn/ (les cartes restent dans votre navigateur ; exportez l'image ou le .json pour les utiliser ailleurs).
