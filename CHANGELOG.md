@@ -3,6 +3,8 @@
 ## 0.5.0 (in progress)
 - New symbols from K. M. Alexander's Donia set (CC0): 4 churches, 2 small towns (Village), 2 manors with their park (Manor).
 - Curved texts: a Curve setting (−100 to 100) bends a text along an arc, arched or hollow.
+- Symbols are stored by source set (`editor/sprites/vischer/`, `blaeu/`, `braun/`, `gomboust/`, `lisle/`, `donia/`, `pendrawn/` for those drawn by Pendrawn's code), with a `set` field in the manifest. A Set menu under View limits the Place, Decor and Brush tools to one set; the generator has a Symbol set option. With "All", maps are unchanged.
+- Symbol images are loaded when first needed instead of all at startup.
 - Left / right arrow keys rotate the selected item(s) by 5° (15° with Shift); texts can now be rotated with Shift + wheel too.
 
 ## 0.4.1

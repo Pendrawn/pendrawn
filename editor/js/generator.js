@@ -5,6 +5,9 @@ const de=n=>(/^[aeiouyhâéèêîô]/i.test(n)?"d’":"de ")+n;
 const NAME_PACKS=(()=>{const tpl=s=>typeof s==="string"&&s.includes("{")?(n=>s.split("{de n}").join(de(n)).split("{n}").join(n)):s,out={};
   for(const [k,p] of Object.entries(PD_TEXTS.names||{})){if(k.startsWith("_"))continue;out[k]={};for(const [f,v] of Object.entries(p))out[k][f]=tpl(v)}return out})();
 const PACK_IDS=Object.keys(NAME_PACKS);
+// Index of a symbol of category c: among the first n by default, or among those of the chosen symbol set
+// (gen.jeu) when that set has any in this category. One draw from r either way, so "all sets" keeps old maps.
+function pickI(r,c,n){const J=gen.jeu;if(J){const L=[];(manifest[c]||[]).forEach((e,i)=>{if(e.set===J)L.push(i)});if(L.length)return L[Math.floor(r()*L.length)]}return Math.floor(r()*n)}
 const PK=()=>NAME_PACKS[gen.names]||NAME_PACKS[PACK_IDS[0]];
 function settleLabels(d,pend,riverLine){
   const placed=[];const ink=d.syms.filter(s=>LAYER(s.c)===1).map(spriteBox);
@@ -49,7 +52,7 @@ function generate(){
   reseed("manor");
   let manor=[W/2+rnd(-200,200),H/2+rnd(-120,160)];
   for(let k=0;k<60&&riverLine.length&&(nearRiver(manor,110)||!nearRiver(manor,260));k++)manor=[W/2+rnd(-380,380),H/2+rnd(-280,300)];
-  d.syms.push({c:"manoir",i:Math.floor(R()*8),x:Math.round(manor[0]),y:Math.round(manor[1]),s:1.5,f:false});taken.push(manor);
+  d.syms.push({c:"manoir",i:pickI(R,"manoir",8),x:Math.round(manor[0]),y:Math.round(manor[1]),s:1.5,f:false});taken.push(manor);
   L(d.syms[d.syms.length-1],{t:P.house(manorName),x:Math.round(manor[0]),y:Math.round(manor[1])+30,size:40,f:"sc",a:0,red:false});
   // limites
   reseed("border");
@@ -58,7 +61,7 @@ function generate(){
   const inside=p=>{let c=false;for(let i=0,j=bp.length-1;i<bp.length;j=i++){const a=bp[i],b=bp[j];if((a[1]>p[1])!==(b[1]>p[1])&&p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0])c=!c}return c};
   // chapelle et moulin
   reseed("chapel");
-  const ch=[manor[0]+rnd(-210,-140),manor[1]+rnd(-40,10)];d.syms.push({c:"eglise",i:Math.floor(R()*4),x:Math.round(ch[0]),y:Math.round(ch[1]),s:1.1,f:false});taken.push(ch);
+  const ch=[manor[0]+rnd(-210,-140),manor[1]+rnd(-40,10)];d.syms.push({c:"eglise",i:pickI(R,"eglise",4),x:Math.round(ch[0]),y:Math.round(ch[1]),s:1.1,f:false});taken.push(ch);
   L(d.syms[d.syms.length-1],{t:P.chapel(pick(P.saints)),x:Math.round(ch[0]),y:Math.round(ch[1])+24,size:26,f:"it",a:0,red:false});
   if(riverLine.length){let bi=0;riverLine.forEach((q,i)=>{if(dist(q,manor)<dist(riverLine[bi],manor))bi=i});const best=riverLine[bi],dx=manor[0]-best[0],dy=manor[1]-best[1],n=Math.hypot(dx,dy)||1;const rv=d.rivers[0],hwm=rv.w0+(rv.w1-rv.w0)*bi/(riverLine.length-1),ta=riverLine[Math.max(0,bi-2)],tb=riverLine[Math.min(riverLine.length-1,bi+2)],tl=Math.hypot(tb[0]-ta[0],tb[1]-ta[1])||1;let nN=[-(tb[1]-ta[1])/tl,(tb[0]-ta[0])/tl];if(nN[1]>0)nN=[-nN[0],-nN[1]];let nM=[-(tb[1]-ta[1])/tl,(tb[0]-ta[0])/tl];if(nM[0]*dx+nM[1]*dy<0)nM=[-nM[0],-nM[1]];const mp=[best[0]+nN[0]*(hwm+3),best[1]+nN[1]*(hwm+3)];
     d.syms.push({c:"moulin_eau",i:0,x:Math.round(mp[0]),y:Math.round(mp[1]),s:1.1,f:false});taken.push(mp);d.__mill={q:best,u:nM,hw:hwm,sym:d.syms[d.syms.length-1]};L(d.syms[d.syms.length-1],{t:P.mill,x:Math.round(mp[0]),y:Math.round(mp[1])+22,size:26,f:"it",a:0,red:false});
@@ -68,7 +71,7 @@ function generate(){
   const vnames=[...P.village].sort(()=>R()-.5),vill=[];
   for(let v=0;v<gen.villages;v++){let p=null;for(let k=0;k<200;k++){const q=[rnd(180,W-180),rnd(200,H-160)];if(inside(q)&&free(q,330)&&!nearRiver(q,90)&&!(q[0]>1800&&q[1]>1300)){p=q;break}}
     if(!p)continue;vill.push(p);taken.push(p);const small=R()<.3;
-    d.syms.push({c:small?"maison":"village",i:Math.floor(R()*(small?4:10)),x:Math.round(p[0]),y:Math.round(p[1]),s:small?1.0:1.05,f:R()<.5});
+    d.syms.push({c:small?"maison":"village",i:pickI(R,small?"maison":"village",small?4:10),x:Math.round(p[0]),y:Math.round(p[1]),s:small?1.0:1.05,f:R()<.5});
     L(d.syms[d.syms.length-1],{t:(small?P.hamlet(vnames[v]):vnames[v]),x:Math.round(p[0]),y:Math.round(p[1])+24,size:30,f:"it",a:0,red:false});
     const mid=[(p[0]+manor[0])/2+rnd(-90,90),(p[1]+manor[1])/2+rnd(-90,90)];d.roads.push({pts:[[Math.round(manor[0]),Math.round(manor[1]+10)],mid.map(Math.round),[Math.round(p[0]),Math.round(p[1])]],k:"chemin"})}
   // grand chemin vers l'extérieur
@@ -82,7 +85,7 @@ function generate(){
   const occupied=(q,m)=>!free(q,m+60)||(riverLine.length&&nearRiver(q,75))||reserved(q);
   const scatterZone=(c,center,rx,ry,count,minD,sc)=>{let n=0,placed=[];for(let k=0;k<count*10&&n<count;k++){const a=rnd(0,6.283),r=Math.sqrt(R());const q=[center[0]+Math.cos(a)*rx*r,center[1]+Math.sin(a)*ry*r];
       if(q[0]<50||q[0]>W-50||q[1]<70||q[1]>H-40)continue;if(occupied(q,150))continue;if(placed.some(p=>dist(p,q)<minD))continue;placed.push(q);n++;
-      d.syms.push({c,i:Math.floor(R()*(manifest[c]||[1]).length),x:Math.round(q[0]),y:Math.round(q[1]),s:+(sc*rnd(.85,1.15)).toFixed(2),f:R()<.5})}return placed};
+      d.syms.push({c,i:pickI(R,c,(manifest[c]||[1]).length),x:Math.round(q[0]),y:Math.round(q[1]),s:+(sc*rnd(.85,1.15)).toFixed(2),f:R()<.5})}return placed};
   reseed("forest");if(gen.forest>0){const k=gen.forest;const pl=scatterZone("foret",fc,520*k+200,330*k+140,Math.round(34*k)+6,95,1.05);
     pl.filter((_,i)=>i%2===0).forEach(p=>d.washes.push({x:Math.round(p[0]),y:Math.round(p[1]),r:150}));
     scatterZone("arbre",fc,620*k+260,420*k+180,Math.round(26*k)+4,60,1.0);
@@ -98,13 +101,13 @@ function generate(){
     if(pl.length){const top=pl.reduce((a,b)=>a[1]-a[2]<b[1]-b[2]?a:b);L(null,{t:pick(P.hills),x:Math.round(Math.max(200,Math.min(W-200,top[0]))),y:Math.round(Math.max(70,top[1]-top[2]*.8-30)),size:38,f:"it",a:0,red:false})}}
   reseed("marsh");if(gen.marsh>0&&riverLine.length){const seg=riverLine.length;for(let z=0;z<1+Math.round(gen.marsh*2);z++){const c0=riverLine[Math.floor(rnd(.1,.9)*seg)];let n=0;
       for(let k=0;k<90&&n<Math.round(5+8*gen.marsh);k++){const q=[c0[0]+rnd(-260,260),c0[1]+rnd(-170,170)];if(!nearRiver(q,140)||nearRiver(q,38)||!free(q,140)||reserved(q))continue;if(d.syms.some(s=>s.c==="marais"&&dist([s.x,s.y],q)<70))continue;
-        d.syms.push({c:"marais",i:Math.floor(R()*8),x:Math.round(q[0]),y:Math.round(q[1]),s:1,f:R()<.5});n++}
+        d.syms.push({c:"marais",i:pickI(R,"marais",8),x:Math.round(q[0]),y:Math.round(q[1]),s:1,f:R()<.5});n++}
       if(z===0&&n>2)L(null,{t:pick(P.marsh),x:Math.round(c0[0]),y:Math.round(c0[1]-110),size:34,f:"it",a:Math.round(rnd(-12,12)),red:false})}}
   // champs autour du manoir et des villages
   reseed("fields");
   [manor,...vill].forEach((c,ix)=>{const cnt=ix?3:5;let n=0;for(let k=0;k<80&&n<cnt;k++){const a=rnd(0,6.283),r=rnd(140,300);const q=[c[0]+Math.cos(a)*r,c[1]+Math.sin(a)*r*0.8+40];
     if(q[0]<80||q[0]>W-80||q[1]<120||q[1]>H-60||reserved(q))continue;if(riverLine.length&&nearRiver(q,90))continue;if(d.syms.some(s=>LAYER(s.c)===0&&dist([s.x,s.y],q)<170))continue;if(!free(q,90))continue;
-    const fc2=pick(["champ_laboure","champ_laboure","champ_ouvert","champ_haies"]);d.syms.push({c:fc2,i:Math.floor(R()*6),x:Math.round(q[0]),y:Math.round(q[1]),s:+rnd(.8,1).toFixed(2),f:R()<.5});n++}});
+    const fc2=pick(["champ_laboure","champ_laboure","champ_ouvert","champ_haies"]);d.syms.push({c:fc2,i:pickI(R,fc2,6),x:Math.round(q[0]),y:Math.round(q[1]),s:+rnd(.8,1).toFixed(2),f:R()<.5});n++}});
   // mares et étangs
   reseed("ponds");
   d.lakes=[];{const nL=Math.floor(R()*3);for(let n=0,k=0;n<nL&&k<120;k++){const c=[rnd(180,W-180),rnd(200,H-160)];if(!inside(c)||occupied(c,170)||d.syms.some(s=>dist([s.x,s.y],c)<110))continue;
@@ -113,17 +116,17 @@ function generate(){
     L(null,{t:big?pick(P.pond):pick(P.pool),x:Math.round(c[0]),y:Math.round(c[1]-rr*.8-26),size:big?30:24,f:"it",a:0,red:false});n++}}
   // broussailles et curiosité
   reseed("scrub");
-  for(let k=0,n=0;k<60&&n<6;k++){const q=[rnd(100,W-100),rnd(150,H-80)];if(occupied(q,130)||d.syms.some(s=>dist([s.x,s.y],q)<120))continue;d.syms.push({c:"broussaille",i:Math.floor(R()*6),x:Math.round(q[0]),y:Math.round(q[1]),s:.95,f:R()<.5});n++}
+  for(let k=0,n=0;k<60&&n<6;k++){const q=[rnd(100,W-100),rnd(150,H-80)];if(occupied(q,130)||d.syms.some(s=>dist([s.x,s.y],q)<120))continue;d.syms.push({c:"broussaille",i:pickI(R,"broussaille",6),x:Math.round(q[0]),y:Math.round(q[1]),s:.95,f:R()<.5});n++}
   for(let k=0;k<80;k++){const q=[rnd(200,W-200),rnd(200,H-200)];if(!inside(q)||occupied(q,220)||d.syms.some(s=>dist([s.x,s.y],q)<120))continue;
-    d.syms.push({c:"ruine",i:Math.floor(R()*4),x:Math.round(q[0]),y:Math.round(q[1]),s:1,f:false});L(d.syms[d.syms.length-1],{t:pick(P.ruin),x:Math.round(q[0]),y:Math.round(q[1])+22,size:24,f:"it",a:0,red:false});break}
+    d.syms.push({c:"ruine",i:pickI(R,"ruine",4),x:Math.round(q[0]),y:Math.round(q[1]),s:1,f:false});L(d.syms[d.syms.length-1],{t:pick(P.ruin),x:Math.round(q[0]),y:Math.round(q[1])+22,size:24,f:"it",a:0,red:false});break}
   // calvaire au bord d'un chemin, pierres levées, grotte dans les collines
   reseed("calvary");
   {const rd=d.roads.find(x=>x.k==="chemin")||d.roads[0];if(rd&&R()<.85){const ln=spline(rd.pts,false,20),q=ln[Math.floor(ln.length*rnd(.35,.65))],o=[q[0]+rnd(18,30)*(R()<.5?-1:1),q[1]+rnd(-6,6)];
-    if(!occupied(o,60)&&!d.syms.some(s=>dist([s.x,s.y],o)<70)){d.syms.push({c:"calvaire",i:Math.floor(R()*5),x:Math.round(o[0]),y:Math.round(o[1]),s:1,f:false});L(d.syms[d.syms.length-1],{t:P.calvary,x:Math.round(o[0]),y:Math.round(o[1])+20,size:22,f:"it",a:0,red:false})}}}
+    if(!occupied(o,60)&&!d.syms.some(s=>dist([s.x,s.y],o)<70)){d.syms.push({c:"calvaire",i:pickI(R,"calvaire",5),x:Math.round(o[0]),y:Math.round(o[1]),s:1,f:false});L(d.syms[d.syms.length-1],{t:P.calvary,x:Math.round(o[0]),y:Math.round(o[1])+20,size:22,f:"it",a:0,red:false})}}}
   reseed("stones");if(R()<.75){const c=R()<.5?"menhir":"dolmen";for(let k=0;k<80;k++){const q=[rnd(200,W-200),rnd(200,H-200)];if(!inside(q)||occupied(q,200)||d.syms.some(s=>dist([s.x,s.y],q)<120))continue;
     d.syms.push({c,i:Math.floor(R()*PROC[c].n),x:Math.round(q[0]),y:Math.round(q[1]),s:1,f:R()<.5});L(d.syms[d.syms.length-1],{t:c==="menhir"?pick(P.menhir):pick(P.dolmen),x:Math.round(q[0]),y:Math.round(q[1])+20,size:22,f:"it",a:0,red:false});break}}
   reseed("cave");if(gen.hills>0&&R()<.6){const hs=d.syms.filter(s=>s.c==="colline");if(hs.length){const h0=pick(hs),q=[h0.x+rnd(-40,40),h0.y+rnd(10,30)];if(!reserved(q)&&!d.syms.some(s=>!/colline/.test(s.c)&&dist([s.x,s.y],q)<90)){
-    d.syms.push({c:"grotte",i:Math.floor(R()*3),x:Math.round(q[0]),y:Math.round(q[1]),s:.85,f:R()<.5});L(d.syms[d.syms.length-1],{t:pick(P.cave),x:Math.round(q[0]),y:Math.round(q[1])+20,size:22,f:"it",a:0,red:false})}}}
+    d.syms.push({c:"grotte",i:pickI(R,"grotte",3),x:Math.round(q[0]),y:Math.round(q[1]),s:.85,f:R()<.5});L(d.syms[d.syms.length-1],{t:pick(P.cave),x:Math.round(q[0]),y:Math.round(q[1])+20,size:22,f:"it",a:0,red:false})}}}
   // nom de la rivière
   reseed("rivername");
   if(riverLine.length){const i=Math.floor(riverLine.length*rnd(.25,.75)),a=riverLine[i],b=riverLine[Math.min(i+8,riverLine.length-1)];let ang=Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI;if(ang>90)ang-=180;if(ang<-90)ang+=180;
@@ -135,7 +138,7 @@ function generate(){
   if(d.bridges.length){const terr=/^(marais|arbre|broussaille|foret|colline)/;d.syms=d.syms.filter(sy=>!terr.test(sy.c)||!d.bridges.some(b=>dist([sy.x,sy.y],[b.x,b.y])<b.len*0.6+60))}
   reseed("plan");if(MODE==="plan"){// tout en plan : équivalents vus de dessus, le reste est retiré
     const MAP={manoir:"manoir_plan",eglise:"eglise_plan",moulin_eau:"moulin_plan",maison:"maison_plan",village:"village_plan",foret:"foret_plan",arbre:"arbre_plan",broussaille:"arbre_plan",champ_laboure:"champ_plan",champ_ouvert:"champ_plan",champ_haies:"champ_plan",marais:"marais_plan",ruine:"ruine_plan",enceinte:"enceinte"};
-    const kept=[];for(const sy of d.syms){const c=MAP[sy.c];if(!c)continue;sy.c=c;if(c!=="enceinte"){const n=(manifest[c]||[1]).length;sy.i=Math.floor(R2()*n);sy.f=false;sy.r=/^(champ|maison)/.test(c)?Math.round(rnd2(-25,25)):0}kept.push(sy)}d.syms=kept;
+    const kept=[];for(const sy of d.syms){const c=MAP[sy.c];if(!c)continue;sy.c=c;if(c!=="enceinte"){sy.i=pickI(R2,c,(manifest[c]||[1]).length);sy.f=false;sy.r=/^(champ|maison)/.test(c)?Math.round(rnd2(-25,25)):0}kept.push(sy)}d.syms=kept;
     for(let i=pend.length-1;i>=0;i--)if(pend[i].sym&&!d.syms.includes(pend[i].sym))pend.splice(i,1);
     (d.bridges||[]).forEach(b=>b.st=R2()<.5?"pierre_plan":"bois_plan");
     {const M=d.__mill;if(M&&d.syms.includes(M.sym)){M.sym.s=1.5;const sy=M.sym,h=spriteSize(sy.c,sy.i)[1]*sy.s,u=M.u,cx=M.q[0]+u[0]*(M.hw+8+h/2-6),cy=M.q[1]+u[1]*(M.hw+8+h/2-6);sy.r=Math.round(Math.atan2(u[0],-u[1])*180/Math.PI);sy.x=Math.round(cx);sy.y=Math.round(cy+h/2);if(M.road){const e=M.road.pts[M.road.pts.length-1];e[0]=Math.round(cx-u[0]*h*.1);e[1]=Math.round(cy-u[1]*h*.1)}}}}

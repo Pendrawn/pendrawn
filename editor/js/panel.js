@@ -13,13 +13,15 @@ const HINTS={select:"Cliquer pour choisir un élément, le faire glisser pour le
  label:"Cliquer pour poser un texte, puis le saisir dans le panneau.",gen:"Régler le générateur dans le panneau, puis « Générer »."};
 function setTool(id){if(drawing&&id!==tool)finishLine();tool=id;$("tools").querySelectorAll("button[data-t]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===id));
   setText($("hint"),T(HINTS[id])+"   ·   "+T("Molette : zoom · Espace ou clic droit + glisser : déplacer la vue"));view.style.cursor=id==="select"?"default":"crosshair";panel();paint()}
-$("tools").innerHTML=`<div id="vueBar" role="group" aria-label="Vue des éléments proposés" title="Lieu et Décor : ne proposer que les éléments en perspective ou en plan"><span class="vLab">Vue</span><button data-v="tout">Tout</button><button data-v="perspective" title="Éléments dessinés en perspective">Persp.</button><button data-v="plan" title="Éléments vus de dessus">Plan</button></div>`+TOOLS.map(t=>`<button data-t="${t.id}" aria-pressed="false" title="${t.n} (${t.key.toUpperCase()})"><svg viewBox="0 0 24 24">${ICO[t.id]}</svg>${t.n}</button>`).join("");
+$("tools").innerHTML=`<div id="vueBar" role="group" aria-label="Vue des éléments proposés" title="Lieu et Décor : ne proposer que les éléments en perspective ou en plan"><span class="vLab">Vue</span><button data-v="tout">Tout</button><button data-v="perspective" title="Éléments dessinés en perspective">Persp.</button><button data-v="plan" title="Éléments vus de dessus">Plan</button><span class="vLab">Jeu</span><select id="jeuSel"${opt.jeu?' class="jOn"':""} title="Lieu, Décor et Pinceau : ne proposer que les symboles d’un jeu d’origine"><option value="">Tous</option>${Object.entries(SETS).map(([k,n])=>`<option value="${k}" data-notr${k===opt.jeu?" selected":""}>${n}</option>`).join("")}</select></div>`+TOOLS.map(t=>`<button data-t="${t.id}" aria-pressed="false" title="${t.n} (${t.key.toUpperCase()})"><svg viewBox="0 0 24 24">${ICO[t.id]}</svg>${t.n}</button>`).join("");
+$("jeuSel").addEventListener("change",e=>{opt.jeu=e.target.value;e.target.classList.toggle("jOn",!!opt.jeu);try{localStorage.setItem("pdr-jeu",opt.jeu)}catch(_){}document.querySelectorAll("#tools button[data-t]").forEach(b=>b.hidden=!toolShown(b.dataset.t));if(typeof tool!=="undefined"&&!toolShown(tool))setTool("select");if(doc)panel()});
 $("tools").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.v){setVue(b.dataset.v);return}setTool(b.dataset.t)});setVue(opt.vue);
 
 /* vue : perspective ou plan (vu de dessus) ; les symboles neutres apparaissent dans les deux */
 const VIEW_PLAN={enceinte:[12,13,14,15,16,17,18,19,20,21,22,23,24]},VIEW_BOTH=new Set(["enlumine","figure","drolerie","ornement","lettrine","bataille","repere"]);
 const viewOf=(c,i)=>VIEW_BOTH.has(c)?"both":/_plan$/.test(c)?"plan":(VIEW_PLAN[c]||[]).includes(i)?"plan":"perspective";
-const viewOk=(c,i)=>{const v=opt.vue||"tout",w=viewOf(c,i);return v==="tout"||w==="both"||w===v};
+const setOk=(c,i)=>{const e=(manifest[c]||[])[i];return !opt.jeu||!e||e.set===opt.jeu};
+const viewOk=(c,i)=>{const v=opt.vue||"tout",w=viewOf(c,i);return (v==="tout"||w==="both"||w===v)&&setOk(c,i)};
 const catsFor=list=>list.filter(c=>(manifest[c]||[]).some((_,i)=>viewOk(c,i)));
 function fixView(){{const cs=catsFor(BRUSH_CATS);if(cs.length&&!cs.includes(opt.brushCat))opt.brushCat=cs[0]}for(const [k,ik,L] of [["symCat","symIdx",SYM_CATS],["decCat","decIdx",DECOR_CATS]]){const cs=catsFor(L);if(!cs.length)continue;if(!cs.includes(opt[k])){opt[k]=cs[0];opt[ik]=0}if(!viewOk(opt[k],opt[ik]))opt[ik]=(manifest[opt[k]]||[]).findIndex((_,i)=>viewOk(opt[k],i))}}
 function toolShown(id){return !(["earth","relief"].includes(id)&&opt.vue==="perspective")}
@@ -73,6 +75,7 @@ function genPanel(){return `<h2>Générateur</h2>
   <label for="gFor">Forêts : ${Math.round(gen.forest*100)} %</label><input id="gFor" type="range" min="0" max="100" value="${gen.forest*100}">
   <label for="gHil">Collines : ${Math.round(gen.hills*100)} %</label><input id="gHil" type="range" min="0" max="100" value="${gen.hills*100}">
   <label for="gMar">Marais : ${Math.round(gen.marsh*100)} %</label><input id="gMar" type="range" min="0" max="100" value="${gen.marsh*100}">
+  <label for="gJeu">Jeu de symboles</label><select id="gJeu"><option value="">Tous</option>${Object.entries(SETS).filter(([k])=>k!=="pendrawn").map(([k,n])=>`<option value="${k}" data-notr${k===gen.jeu?" selected":""}>${n}</option>`).join("")}</select>
   <label class="chk"><input id="gRiv" type="checkbox"${gen.river?" checked":""}> Rivière</label>
   <div class="row"><div><label for="gSeed">Graine</label><input id="gSeed" type="number" value="${gen.seed}"></div><button id="gDice" style="flex:none;margin-top:26px" title="Nouvelle graine au hasard">Au hasard</button></div>
   <p class="note">La même graine redonne la même carte. Tout reste modifiable ensuite.</p><button id="gGo" class="primary" style="width:100%;margin-top:6px">Générer ce domaine</button>`}
@@ -126,7 +129,7 @@ $("panel").addEventListener("input",e=>{
    case"oLF":opt.labelFont=v;break;case"oLS":opt.labelSize=+v;lab("Taille : "+v);break;
    case"gNames":gen.names=v;break;case"gManor":gen.manor=v;break;case"gHund":gen.hundred=v;break;case"gCounty":gen.county=v;break;case"gYear":gen.year=v;break;
    case"gVil":gen.villages=+v;lab("Villages : "+v);break;case"gFor":gen.forest=v/100;lab("Forêts : "+v+" %");break;case"gHil":gen.hills=v/100;lab("Collines : "+v+" %");break;case"gMar":gen.marsh=v/100;lab("Marais : "+v+" %");break;
-   case"gRiv":gen.river=v;break;case"gSeed":gen.seed=+v||1;break;
+   case"gRiv":gen.river=v;break;case"gJeu":gen.jeu=v;break;case"gSeed":gen.seed=+v||1;break;
    case"sScale":sel.ref.s=+v;lab("Taille : "+v);re=true;break;case"sFlip":sel.ref.f=v;re=true;break;case"sRot":sel.ref.r=+v;lab("Rotation : "+v+"°");re=true;break;
    case"lblText":sel.ref.t=v;re=true;break;case"lStyle":sel.ref.f=v;re=true;break;case"lSize":sel.ref.size=+v;lab("Taille : "+v);re=true;break;
    case"lAng":sel.ref.a=+v;lab("Inclinaison : "+v+"°");re=true;break;case"lCurve":if(+v)sel.ref.cv=+v;else delete sel.ref.cv;lab("Courbure : "+v);re=true;break;case"lRed":sel.ref.red=v;re=true;break;

@@ -26,6 +26,8 @@ const map = document.createElement("canvas"); map.width = W; map.height = H;
 const mctx = map.getContext("2d");
 let parchment = null, parchSeed = null;
 let manifest = {};
+// Symbol sets, by origin (folder under sprites/ and "set" field of the manifest). Names are proper nouns.
+const SETS={vischer:"Vischer",blaeu:"Blaeu",braun:"Braun",gomboust:"Gomboust",lisle:"L’Isle",donia:"Donia",pendrawn:"Pendrawn"};
 // Sprite images are loaded on demand: spriteImg() returns the image once it has loaded, otherwise starts
 // loading it and returns null; the map is redrawn as images arrive. Sizes come from the manifest.
 const IMG_CACHE = {};let imgRaf = 0;
@@ -40,8 +42,8 @@ function loadSprites(syms){return Promise.all(syms.filter(s=>!PROC[s.c]).map(s=>
 let doc = null, undo = [], redo = [], hoverLine = null;
 let tool = "select", sel = null, drawing = null, hover = null;
 let viewT = {s:0.4, x:0, y:0};
-let opt = {decCat:"personnage",decIdx:0,lakeKind:"etang",lakeReeds:null,bridgeSt:"arches",bridgeW:10,borderMk:"drapeau",borderEv:12,borderCol:"#96281C",washColor:"vert",washErase:false,vue:(()=>{try{return localStorage.getItem("pdr-vue")||"tout"}catch(e){return "tout"}})(),roadKind:"chemin",earthKind:"talus",earthW:34,earthSide:1,earthCl:false,earthDen:5,relN:5,relIrr:4,relT:true,relSl:100,symCat:"manoir", symIdx:0, brushCat:"foret", radius:90, density:5, lineWidth0:14, lineWidth1:30, labelSize:30, labelFont:"it"};
-let gen = {seed:Math.floor(Math.random()*9000)+1000, names:LANG==="fr"?"fr_france":"en_england", manor:"", hundred:"", county:"", year:"", villages:3, forest:0.5, hills:0.5, marsh:0.5, river:true};
+let opt = {decCat:"personnage",decIdx:0,lakeKind:"etang",lakeReeds:null,bridgeSt:"arches",bridgeW:10,borderMk:"drapeau",borderEv:12,borderCol:"#96281C",washColor:"vert",washErase:false,vue:(()=>{try{return localStorage.getItem("pdr-vue")||"tout"}catch(e){return "tout"}})(),jeu:(()=>{try{return localStorage.getItem("pdr-jeu")||""}catch(e){return ""}})(),roadKind:"chemin",earthKind:"talus",earthW:34,earthSide:1,earthCl:false,earthDen:5,relN:5,relIrr:4,relT:true,relSl:100,symCat:"manoir", symIdx:0, brushCat:"foret", radius:90, density:5, lineWidth0:14, lineWidth1:30, labelSize:30, labelFont:"it"};
+let gen = {seed:Math.floor(Math.random()*9000)+1000, names:LANG==="fr"?"fr_france":"en_england", manor:"", hundred:"", county:"", year:"", villages:3, forest:0.5, hills:0.5, marsh:0.5, river:true, jeu:""};
 
 /* ---------- utilitaires ---------- */
 function rng(seed){let a = seed>>>0; return ()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
