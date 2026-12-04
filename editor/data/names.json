@@ -1,4 +1,5 @@
 {
+ "_valide": "Noms validés par Tontione le 4 décembre 2026.",
  "_info": "Noms de lieux du générateur par construction. {n} = nom tiré au sort ; {de n} = « de » ou « d’ » + nom (élision automatique). « label » est le nom du jeu affiché dans le panneau Générateur (il passe aussi par lang/*.json).",
  "en_england": {
   "label": "Campagne anglaise",
@@ -138,7 +139,7 @@
   "motte": [
    "La Motte",
    "Motte du Vieux Château",
-   "Motte aux Corbeaux"
+   "Motte aux Corbeaux",
    "Motte aux Risées"
   ],
   "saints": [

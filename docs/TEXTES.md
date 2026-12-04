@@ -66,5 +66,6 @@ dans Foundry, ou lancer l’éditeur sur son ordinateur (voir `editor/README.md`
 ## État au 4 décembre 2026
 
 - Textes français de l’éditeur : réécrits ou relus et validés par Tontione (`tools/fr-valide.json`).
+- Noms de lieux du générateur (`editor/data/names.json`) : complétés et validés par Tontione.
 - Traduction anglaise (`editor/lang/en.json`, `editor/lang/help.en.html`, `lang/en.json`) : **pas encore relue** ; à faire relire par une personne anglophone.
 - Tout texte ajouté ensuite par l’IA apparaîtra de nouveau dans `node tools/textes.mjs` (absent de `fr-valide.json`).
