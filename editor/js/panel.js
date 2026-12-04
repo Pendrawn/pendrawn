@@ -18,7 +18,7 @@ $("jeuSel").addEventListener("change",e=>{opt.jeu=e.target.value;e.target.classL
 $("tools").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.v){setVue(b.dataset.v);return}setTool(b.dataset.t)});setVue(opt.vue);
 
 /* vue : perspective ou plan (vu de dessus) ; les symboles neutres apparaissent dans les deux */
-const VIEW_PLAN={enceinte:[12,13,14,15,16,17,18,19,20,21,22,23,24]},VIEW_BOTH=new Set(["mare","enlumine","figure","drolerie","ornement","lettrine","bataille","repere"]);
+const VIEW_PLAN={enceinte:[12,13,14,15,16,17,18,19,20,21,22,23,24]},VIEW_BOTH=new Set(["enlumine","figure","drolerie","ornement","lettrine","bataille","repere"]);
 const viewOf=(c,i)=>VIEW_BOTH.has(c)?"both":/_plan$/.test(c)?"plan":(VIEW_PLAN[c]||[]).includes(i)?"plan":"perspective";
 const setOk=(c,i)=>{const e=(manifest[c]||[])[i];return !opt.jeu||!e||e.set===opt.jeu};
 const viewOk=(c,i)=>{const v=opt.vue||"tout",w=viewOf(c,i);return (v==="tout"||w==="both"||w===v)&&setOk(c,i)};
