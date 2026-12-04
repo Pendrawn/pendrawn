@@ -1,7 +1,12 @@
 /* Pendrawn editor — Hand-drawn places and decor (menhir, dolmen, etc.). */
 /* ---------- lieux dessinés à la main (menhir, dolmen) ---------- */
-function texFill(ctx,pts){ctx.save();ctx.beginPath();pts.forEach((q,i)=>i?ctx.lineTo(...q):ctx.moveTo(...q));ctx.closePath();ctx.clip();
-  if((ctx.canvas===map||ctx.canvas===EXP.cv)&&parchment){if(ctx.canvas===map)ctx.setTransform(1,0,0,1,0,0);else ctx.setTransform(EXP.s,0,0,EXP.s,EXP.ox,EXP.oy);ctx.drawImage(parchment,0,0)}else{ctx.fillStyle=C.parch;ctx.fill()}ctx.restore()}
+// fill a shape with the parchment itself (so it hides what lies under it), through a pattern: much cheaper than clipping and copying the whole sheet
+const PARCH_PAT=new WeakMap();
+function texFill(ctx,pts){ctx.save();ctx.beginPath();pts.forEach((q,i)=>i?ctx.lineTo(...q):ctx.moveTo(...q));ctx.closePath();
+  if((ctx.canvas===map||ctx.canvas===EXP.cv)&&parchment){let pp=PARCH_PAT.get(ctx);if(!pp||pp.src!==parchment){pp={src:parchment,pat:ctx.createPattern(parchment,"no-repeat")};PARCH_PAT.set(ctx,pp)}
+    const sheet=ctx.canvas===map?new DOMMatrix():new DOMMatrix([EXP.s,0,0,EXP.s,EXP.ox,EXP.oy]);pp.pat.setTransform(ctx.getTransform().invertSelf().multiply(sheet));ctx.fillStyle=pp.pat}
+  else ctx.fillStyle=C.parch;
+  ctx.fill();ctx.restore()}
 function rough(cx,cy,pts,r,j){return pts.map(([x,y])=>[cx+x+(r()-.5)*j,cy+y+(r()-.5)*j])}
 function grass(ctx,r,x0,x1){sketch(ctx,[[x0-3,.8],[x1+3,.3]],r,.8,.5,1);for(let k=0;k<5;k++){const gx=x0-2+r()*(x1-x0+4);sketch(ctx,[[gx,.6],[gx+(r()-.5)*2.5,-2.5-r()*2.5]],r,.6,.2,1)}}
 function drawMenhirStone(ctx,r,cx,h,w,lean){
