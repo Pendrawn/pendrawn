@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.0 (in progress)
+- Left / right arrow keys rotate the selected item(s) by 5° (15° with Shift); texts can now be rotated with Shift + wheel too.
+
 ## 0.4.1
 - Link to support Pendrawn on Ko-fi at the top of the help window, next to the version number; Ko-fi links in the README.
 - README: wording of the description and of the origin of the name.

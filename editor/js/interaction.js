@@ -49,7 +49,17 @@ view.addEventListener("pointermove",e=>{
 view.addEventListener("pointerup",()=>{if(drag&&drag.rect){const d=drag;drag=null;if(dist(d.p0,d.p1)>4/viewT.s)sel=rectSelect(d.p0,d.p1);panel();paint();return}if(drag&&(drag.sel||drag.brush||drag.erase||drag.wash))updUndo();drag=null});
 view.addEventListener("pointerleave",()=>{hover=null;paint()});
 view.addEventListener("contextmenu",e=>e.preventDefault());
-let rotT=0;view.addEventListener("wheel",e=>{e.preventDefault();if(e.shiftKey&&sel&&sel.kind==="compass"){if(Date.now()-rotT>600)commit();rotT=Date.now();doc.compass.r=((doc.compass.r||0)+((e.deltaY||e.deltaX)>0?5:-5)+540)%360-180;render();panel();updUndo();return}if(e.shiftKey&&sel&&(sel.kind==="sym"||sel.kind==="multi")){const its=sel.kind==="multi"?sel.items.filter(i=>i.kind==="sym"):[sel];if(its.length){if(Date.now()-rotT>600)commit();rotT=Date.now();const d=((e.deltaY||e.deltaX)>0?5:-5);its.forEach(i=>{let r=((i.ref.r||0)+d+540)%360-180;i.ref.r=r});render();panel();updUndo();return}}const r=view.getBoundingClientRect();zoomAt(e.deltaY<0?1.15:1/1.15,e.clientX-r.left,e.clientY-r.top)},{passive:false});
+// rotate the selection by d degrees: symbols, compass rose, texts (texts are limited to ±90°).
+// Successive small turns (wheel, arrow keys) make a single undo step.
+let rotT=0;
+function rotateSel(d){
+  if(!sel)return false;
+  const its=(sel.kind==="multi"?sel.items:[sel]).filter(i=>i.kind==="sym"||i.kind==="compass"||i.kind==="label");if(!its.length)return false;
+  if(Date.now()-rotT>600)commit();rotT=Date.now();
+  const turn=v=>((v||0)+d+540)%360-180;
+  its.forEach(i=>{if(i.kind==="compass")doc.compass.r=turn(doc.compass.r);else if(i.kind==="label")i.ref.a=Math.max(-90,Math.min(90,(i.ref.a||0)+d));else i.ref.r=turn(i.ref.r)});
+  render();panel();updUndo();return true}
+view.addEventListener("wheel",e=>{e.preventDefault();if(e.shiftKey&&rotateSel((e.deltaY||e.deltaX)>0?5:-5))return;const r=view.getBoundingClientRect();zoomAt(e.deltaY<0?1.15:1/1.15,e.clientX-r.left,e.clientY-r.top)},{passive:false});
 function selPos(s){if(s.kind==="multi")return s.items.map(selPos);if(s.kind==="wash")return [s.ref.x,s.ref.y];if(s.kind==="sym"||s.kind==="label"||s.kind==="bridge")return [s.ref.x,s.ref.y];if(s.kind==="blason")return [doc.blason.x,doc.blason.y];if(s.kind==="cartouche")return [doc.cartouche.x,doc.cartouche.y];if(s.kind==="compass")return [doc.compass.x,doc.compass.y];if(s.kind==="echelle")return [doc.echelle.x,doc.echelle.y];
   if(s.kind==="line")return s.v>=0?[...s.ref.pts[s.v]]:s.ref.pts.map(q=>[...q])}
 function moveSel(s,o,dx,dy){
@@ -75,6 +85,7 @@ addEventListener("keydown",e=>{
   else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="y"){e.preventDefault();doRedo()}
   else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="d"){e.preventDefault();duplicateSel()}
   else if((e.key==="PageUp"||e.key==="PageDown")&&sel){e.preventDefault();restack(e.key==="PageUp"?(e.shiftKey?"top":"up"):(e.shiftKey?"bottom":"down"))}
+  else if((e.key==="ArrowLeft"||e.key==="ArrowRight")&&sel&&!e.target.matches("input[type=range]")){if(rotateSel((e.key==="ArrowRight"?1:-1)*(e.shiftKey?15:5)))e.preventDefault()}
   else if(e.key==="Enter")finishLine();
   else if(e.key==="Escape"){drawing=null;sel=null;panel();paint()}
   else if(e.key==="Delete"||e.key==="Backspace")deleteSel();
