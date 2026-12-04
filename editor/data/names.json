@@ -1,5 +1,5 @@
 {
- "_info": "Noms de lieux du générateur, par jeu de noms. {n} = nom tiré au sort ; {de n} = « de » ou « d’ » + nom (élision automatique). « label » est le nom du jeu affiché dans le panneau Générateur (il passe aussi par lang/*.json).",
+ "_info": "Noms de lieux du générateur par construction. {n} = nom tiré au sort ; {de n} = « de » ou « d’ » + nom (élision automatique). « label » est le nom du jeu affiché dans le panneau Générateur (il passe aussi par lang/*.json).",
  "en_england": {
   "label": "Campagne anglaise",
   "title": "The Manor of {n}",
@@ -139,6 +139,7 @@
    "La Motte",
    "Motte du Vieux Château",
    "Motte aux Corbeaux"
+   "Motte aux Risées"
   ],
   "saints": [
    "Aldhelm",
@@ -239,13 +240,15 @@
    "Mont Gaunt",
    "Colline du Gibet",
    "Les Dunes Blanches",
-   "Haut-Pâtis"
+   "Haut-Pâtis",
+   "Le Dos du Géant"
   ],
   "ruin": [
    "Tumulus",
    "Pierres levées",
    "Vieux camp",
-   "Tertre des Anciens"
+   "Tertre des Anciens",
+   "Ruines maudites"
   ]
  },
  "fr_france": {
@@ -284,7 +287,8 @@
   "pool": [
    "Mare",
    "La Mare aux Canes",
-   "Mare du Gué"
+   "Mare du Gué",
+   "Mare aux Grenouilles"
   ],
   "menhir": [
    "Pierre levée",
@@ -294,12 +298,14 @@
   "dolmen": [
    "Dolmen",
    "La Table du Géant",
-   "Pierre couverte"
+   "Pierre couverte",
+   "La Pierre couchée"
   ],
   "cave": [
    "Grotte",
    "Grotte aux Fées",
-   "Trou du Loup"
+   "Trou du Loup",
+   "Puits du Diable"
   ],
   "manor": [
    "Montfort",
@@ -317,7 +323,8 @@
    "Valmont",
    "Mortemer",
    "Pierrefonds",
-   "Briançon"
+   "Briançon",
+   "ClocheMerle"
   ],
   "village": [
    "Beaumont",
@@ -339,7 +346,9 @@
    "Varennes",
    "Ruffey",
    "Thiais",
-   "Sermaise"
+   "Sermaise",
+   "Troufignac",
+   "Vilevieil"
   ],
   "river": [
    "la Vesle",
@@ -348,7 +357,8 @@
    "le Loing",
    "l’Yonne",
    "la Vanne",
-   "l’Ource"
+   "l’Ource",
+   "l'Ecole"
   ],
   "forest": [
    "Bois de la Garenne",
@@ -356,7 +366,8 @@
    "Bois des Loups",
    "Forêt d’Othe",
    "Bois Brûlé",
-   "Bois du Roi"
+   "Bois du Roi",
+   "Forêt de SombreChêne"
   ],
   "hills": [
    "Mont Vaudois",
@@ -367,9 +378,10 @@
   ],
   "ruin": [
    "Tumulus",
-   "Menhirs",
+   "Ruines maudites",
    "Vieux camp romain",
-   "Butte aux Fées"
+   "Butte aux Fées",
+   "Ancienne bergerie"
   ]
  },
  "de_land": {
