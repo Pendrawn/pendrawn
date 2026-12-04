@@ -1,12 +1,14 @@
 /* Pendrawn editor — Brush, mouse and keyboard interaction. */
 /* ---------- pinceau ---------- */
 function spacing(c){const im=IMG[c]&&IMG[c][0];return ((PROC[c]?PROC[c].box[0]:im?im.naturalWidth:80)*DEF_SCALE[c])*0.55*(1.6-opt.density/10)}
+// variants left out of the brush (still available one by one in the Place tool): small stones in a row
+const BRUSH_SKIP={rocher:[5],rocher_plan:[7]};
 function brushAt(p){
-  const c=opt.brushCat,sp=spacing(c),n=PROC[c]?PROC[c].n:IMG[c].length,tries=Math.ceil(opt.density*0.8)+1;let added=false;
+  const c=opt.brushCat,sp=spacing(c),n=PROC[c]?PROC[c].n:IMG[c].length,ok=[...Array(n).keys()].filter(i=>!(BRUSH_SKIP[c]||[]).includes(i)),tries=Math.ceil(opt.density*0.8)+1;let added=false;
   for(let k=0;k<tries;k++){const a=Math.random()*6.283,r=Math.sqrt(Math.random())*opt.radius,q=[p[0]+Math.cos(a)*r,p[1]+Math.sin(a)*r];
     if(q[0]<30||q[0]>W-30||q[1]<40||q[1]>H-30)continue;
     if(doc.syms.some(s=>LAYER(s.c)===LAYER(c)&&dist([s.x,s.y],q)<sp*(s.c===c?1:0.8)))continue;
-    doc.syms.push({c,i:Math.floor(Math.random()*n),x:Math.round(q[0]),y:Math.round(q[1]),s:+(DEF_SCALE[c]*(0.85+Math.random()*0.3)).toFixed(2),f:Math.random()<0.5});added=true}
+    doc.syms.push({c,i:ok[Math.floor(Math.random()*ok.length)],x:Math.round(q[0]),y:Math.round(q[1]),s:+(DEF_SCALE[c]*(0.85+Math.random()*0.3)).toFixed(2),f:Math.random()<0.5});added=true}
   return added;
 }
 function washAt(p){const c=opt.washColor;if(opt.washErase){const n=doc.washes.length;doc.washes=doc.washes.filter(w=>dist([w.x,w.y],p)>opt.radius*.8);return n!==doc.washes.length}
