@@ -4,7 +4,8 @@
 //   node tools/textes.mjs --tout     liste aussi les textes déjà réécrits
 //
 // Un texte de editor/lang/fr.json est « pas encore réécrit » quand le texte affiché (à droite)
-// est encore identique au texte d'origine, écrit avec l'IA et conservé dans tools/fr-origine.json.
+// est encore identique au texte d'origine, écrit avec l'IA et conservé dans tools/fr-origine.json,
+// sauf s'il a été relu et validé tel quel (tools/fr-valide.json).
 // Le script signale aussi : les identifiants présents en anglais mais absents en français (et l'inverse),
 // et les {1}, {2}… perdus ou ajoutés lors d'une réécriture.
 
@@ -25,12 +26,13 @@ const flat = (d) => {
 const fr = flat(load("editor/lang/fr.json"));
 const en = flat(load("editor/lang/en.json"));
 const origin = load("tools/fr-origine.json");
+const valid = load("tools/fr-valide.json");   // textes relus et validés tels quels
 const all = process.argv.includes("--tout");
 const holes = (s) => (s.match(/\{\d\}/g) || []).sort().join(" ");
 
 const todo = [], done = [], problems = [];
 for (const [k, { sec, v }] of fr) {
-  (v === (origin[k] ?? k) ? todo : done).push([sec, k, v]);
+  (v === (origin[k] ?? k) && valid[k] !== v ? todo : done).push([sec, k, v]);
   if (!(k in origin)) problems.push(`absent de tools/fr-origine.json (nouveau texte ?) : « ${k} »`);
   if (holes(k) !== holes(v)) problems.push(`marqueurs {n} différents : « ${k} » → « ${v} »`);
   if (!v.trim()) problems.push(`texte vide : « ${k} »`);
@@ -39,7 +41,7 @@ for (const k of en.keys()) if (!fr.has(k)) problems.push(`absent de fr.json (pr�
 for (const k of fr.keys()) if (!en.has(k)) problems.push(`absent de en.json (présent dans fr.json) : « ${k} »`);
 
 const pct = Math.round((100 * done.length) / (fr.size || 1));
-console.log(`Textes français : ${fr.size} — réécrits : ${done.length} (${pct} %) — pas encore réécrits : ${todo.length}`);
+console.log(`Textes français : ${fr.size} — réécrits ou validés : ${done.length} (${pct} %) — pas encore réécrits : ${todo.length}`);
 if (problems.length) { console.log(`\nÀ vérifier (${problems.length}) :`); problems.forEach((p) => console.log("  ! " + p)); }
 const show = (title, list) => {
   if (!list.length) return;
