@@ -92,6 +92,6 @@ Bugs et idées : https://github.com/Pendrawn/pendrawn/issues
 
 ## Crédits et licences
 - Code : licence MIT (voir `LICENSE` ; les éléments tiers sont listés dans `NOTICE.md`).
-- Symboles : jeux de pinceaux gratuits de K. M. Alexander (Vischer, Blaeu, Braun, L'Isle, Gomboust, Donia, Hogenburg, de Fer, Mercator, Zatta, Müller), sous licence **CC0** (domaine public), conversions PNG de Richard Moyer.
+- Symboles : jeux de pinceaux gratuits de K. M. Alexander (Vischer, Blaeu, Braun, L'Isle, Gomboust, Donia, Hogenburg, de Fer, Mercator, Zatta, Müller), sous licence **CC0** (domaine public) — https://kmalexander.com/free-stuff/fantasy-map-brushes/ — conversions PNG de Richard Moyer.
 - Police : IM Fell English et IM Fell English SC d'Igino Marini, SIL Open Font License 1.1.
 - Conception et direction : Tontione. Code écrit avec l'aide de **Claude** (Anthropic), un assistant d'intelligence artificielle ; les symboles et la police sont les œuvres humaines créditées ci-dessus.
