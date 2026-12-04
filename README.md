@@ -86,7 +86,10 @@ Depuis une macro : `game.modules.get("pendrawn").api.open("<id de scène>")` ; p
 Ouvrir https://pendrawn.github.io/pendrawn/ : rien à installer, pas besoin de Foundry. Les cartes restent dans votre navigateur ; **Enregistrer (.json)** en garde une copie modifiable, que le bouton **Ouvrir…** recharge dans l'éditeur (dans le navigateur comme dans Foundry), et **Exporter l'image** permet d'utiliser la carte ailleurs.
 
 ## Réglages
-- **Dossier des images**, **Pages de blason**, **Champ de blason des acteurs** (par exemple `system.heraldry` pour Pendragon), **Redimensionner la scène**.
+- **Dossier des images** : où sont déposées les images appliquées aux scènes (par défaut `assets/pendrawn`).
+- **Pages des blasons** : noms de pages de journal contenant une image de blason (par défaut : Heraldry, Coat of arms, Blason, Armoiries, Wappen).
+- **Champ de blason des acteurs** : champ d'acteur contenant une image de blason, si votre système en a un (par exemple `system.heraldry` avec Pendragon).
+- **Redimensionner la scène** : donne à la scène la taille de l'image quand la carte est appliquée.
 
 ## Soutenir le projet
 Pendrawn est gratuit. S'il vous rend service et que vous souhaitez soutenir son développement, vous pouvez m'offrir un café sur Ko-fi : https://ko-fi.com/tontione
