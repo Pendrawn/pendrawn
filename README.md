@@ -26,7 +26,7 @@ To let a player draw the map of their own estate: as GM, right-click the scene i
 From a macro: `game.modules.get("pendrawn").api.open("<scene id>")`; to set the owner: `api.setOwner("<scene id>", "<user id>", true)` (the last value lets the other players see the scene).
 
 ### In your browser (standalone)
-Open https://pendrawn.github.io/pendrawn/: nothing to install, no Foundry needed. Maps are kept in your browser; use **Save (.json)** to keep a copy and **Export image** to use the map elsewhere.
+Open https://pendrawn.github.io/pendrawn/: nothing to install, no Foundry needed. Maps are kept in your browser; use **Save (.json)** to keep an editable copy, which **Open…** loads back into the editor (in the browser or in Foundry), and **Export image** to use the map elsewhere.
 
 ## Settings
 - **Image folder**: where applied images are stored (default `assets/pendrawn`).
@@ -83,7 +83,7 @@ Pour qu'un joueur dessine la carte de son propre domaine : en tant que MJ, faire
 Depuis une macro : `game.modules.get("pendrawn").api.open("<id de scène>")` ; pour désigner le propriétaire : `api.setOwner("<id de scène>", "<id du joueur>", true)` (la dernière valeur laisse les autres joueurs voir la scène).
 
 ### Dans le navigateur (version autonome)
-Ouvrir https://pendrawn.github.io/pendrawn/ : rien à installer, pas besoin de Foundry. Les cartes restent dans votre navigateur ; **Enregistrer (.json)** en garde une copie et **Exporter l'image** permet d'utiliser la carte ailleurs.
+Ouvrir https://pendrawn.github.io/pendrawn/ : rien à installer, pas besoin de Foundry. Les cartes restent dans votre navigateur ; **Enregistrer (.json)** en garde une copie modifiable, que le bouton **Ouvrir…** recharge dans l'éditeur (dans le navigateur comme dans Foundry), et **Exporter l'image** permet d'utiliser la carte ailleurs.
 
 ## Réglages
 - **Dossier des images**, **Pages de blason**, **Champ de blason des acteurs** (par exemple `system.heraldry` pour Pendragon), **Redimensionner la scène**.
