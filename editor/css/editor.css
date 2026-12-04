@@ -57,3 +57,7 @@ input[type=range]{width:100%;accent-color:var(--red)}
 @media(max-width:900px){body{overflow:auto}main{grid-template-columns:1fr;grid-template-rows:auto 62vh auto}
 #tools{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line)}#tools button{flex:none;min-width:64px}
 aside{border-left:0;border-top:1px solid var(--line)}}
+
+/* help: support link */
+.support{margin:2px 0 10px}
+.support a{color:var(--red)}
