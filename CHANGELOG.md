@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.4.0 (in progress)
+## 0.4.0
 - Editor code split into separate files (`editor/js/`, `editor/css/`); see `editor/README.md`.
 - All displayed texts moved out of the code: `editor/lang/fr.json`, `editor/lang/en.json`, user guide in `editor/lang/help.*.html`, generator place names in `editor/data/names.json`.
 - Domain boundaries: as many as wanted (each with its own markers and colour), and they can be duplicated (Ctrl+D). Maps saved with the single boundary of earlier versions open unchanged.
@@ -8,6 +8,8 @@
 - Generator: each family of elements (villages, forest, hills, marsh, fields, ponds…) has its own random sequence, so changing one setting with the same seed no longer reshuffles the whole map. A given seed gives a different map than in 0.3.0 (saved maps are not affected).
 - Rocks: 8 variants in perspective (boulder, slab, pairs, clusters, crag, scree, granite chaos, mossy rock) and 8 in plan, drawn by the editor; in the Place tool and the Brush.
 - Single trees (perspective and plan) can also be placed one by one with the Place tool.
+- New seal icon; shown with the tagline next to the name in the editor header.
+- French: the module button and window are now “Cartographie - Pendrawn”; French texts and place names revised.
 - Plurals in the multiple-selection panel (“2 washes”, “2 coats of arms”).
 - Files carry the version in their address, so an update is never mixed with files cached from the previous one.
 - `tools/textes.mjs`: progress of the rewriting of the French texts (`docs/TEXTES.md`).
