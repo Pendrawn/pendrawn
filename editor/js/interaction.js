@@ -1,10 +1,10 @@
 /* Pendrawn editor — Brush, mouse and keyboard interaction. */
 /* ---------- pinceau ---------- */
-function spacing(c){const im=IMG[c]&&IMG[c][0];return ((PROC[c]?PROC[c].box[0]:im?im.naturalWidth:80)*DEF_SCALE[c])*0.55*(1.6-opt.density/10)}
+function spacing(c){return ((PROC[c]?PROC[c].box[0]:spriteSize(c,0)[0])*DEF_SCALE[c])*0.55*(1.6-opt.density/10)}
 // variants left out of the brush (still available one by one in the Place tool): small stones in a row
 const BRUSH_SKIP={rocher:[5],rocher_plan:[7]};
 function brushAt(p){
-  const c=opt.brushCat,sp=spacing(c),n=PROC[c]?PROC[c].n:IMG[c].length,ok=[...Array(n).keys()].filter(i=>!(BRUSH_SKIP[c]||[]).includes(i)),tries=Math.ceil(opt.density*0.8)+1;let added=false;
+  const c=opt.brushCat,sp=spacing(c),n=PROC[c]?PROC[c].n:(manifest[c]||[]).length,ok=[...Array(n).keys()].filter(i=>!(BRUSH_SKIP[c]||[]).includes(i)),tries=Math.ceil(opt.density*0.8)+1;let added=false;
   for(let k=0;k<tries;k++){const a=Math.random()*6.283,r=Math.sqrt(Math.random())*opt.radius,q=[p[0]+Math.cos(a)*r,p[1]+Math.sin(a)*r];
     if(q[0]<30||q[0]>W-30||q[1]<40||q[1]>H-30)continue;
     if(doc.syms.some(s=>LAYER(s.c)===LAYER(c)&&dist([s.x,s.y],q)<sp*(s.c===c?1:0.8)))continue;

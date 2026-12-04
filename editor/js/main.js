@@ -2,7 +2,6 @@
 /* ---------- démarrage ---------- */
 (async()=>{
   try{manifest=await (await fetch("sprites/manifest.json")).json()}catch(e){toast("Impossible de charger les symboles.")}
-  await Promise.all(Object.entries(manifest).flatMap(([c,list])=>list.map((s,i)=>new Promise(res=>{const im=new Image();im.onload=im.onerror=res;im.src="sprites/"+s.f;(IMG[c]=IMG[c]||[])[i]=im}))));
   for(const c of Object.keys(PROC)){manifest[c]=Array.from({length:PROC[c].n},(_,i)=>({f:"",src:procThumb(c,i)}))}
   try{await Promise.all(['40px "Fell"','italic 40px "Fell"','40px "Fell SC"'].map(f=>document.fonts.load(f)))}catch(e){}
   let saved=null;

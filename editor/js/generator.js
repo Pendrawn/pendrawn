@@ -138,7 +138,7 @@ function generate(){
     const kept=[];for(const sy of d.syms){const c=MAP[sy.c];if(!c)continue;sy.c=c;if(c!=="enceinte"){const n=(manifest[c]||[1]).length;sy.i=Math.floor(R2()*n);sy.f=false;sy.r=/^(champ|maison)/.test(c)?Math.round(rnd2(-25,25)):0}kept.push(sy)}d.syms=kept;
     for(let i=pend.length-1;i>=0;i--)if(pend[i].sym&&!d.syms.includes(pend[i].sym))pend.splice(i,1);
     (d.bridges||[]).forEach(b=>b.st=R2()<.5?"pierre_plan":"bois_plan");
-    {const M=d.__mill;if(M&&d.syms.includes(M.sym)){M.sym.s=1.5;const sy=M.sym,im=IMG[sy.c]&&IMG[sy.c][sy.i%IMG[sy.c].length],h=(im?im.naturalHeight:39)*sy.s,u=M.u,cx=M.q[0]+u[0]*(M.hw+8+h/2-6),cy=M.q[1]+u[1]*(M.hw+8+h/2-6);sy.r=Math.round(Math.atan2(u[0],-u[1])*180/Math.PI);sy.x=Math.round(cx);sy.y=Math.round(cy+h/2);if(M.road){const e=M.road.pts[M.road.pts.length-1];e[0]=Math.round(cx-u[0]*h*.1);e[1]=Math.round(cy-u[1]*h*.1)}}}}
+    {const M=d.__mill;if(M&&d.syms.includes(M.sym)){M.sym.s=1.5;const sy=M.sym,h=spriteSize(sy.c,sy.i)[1]*sy.s,u=M.u,cx=M.q[0]+u[0]*(M.hw+8+h/2-6),cy=M.q[1]+u[1]*(M.hw+8+h/2-6);sy.r=Math.round(Math.atan2(u[0],-u[1])*180/Math.PI);sy.x=Math.round(cx);sy.y=Math.round(cy+h/2);if(M.road){const e=M.road.pts[M.road.pts.length-1];e[0]=Math.round(cx-u[0]*h*.1);e[1]=Math.round(cy-u[1]*h*.1)}}}}
   if(MODE!=="perspective"&&d.relief.length){const polys=d.relief.map(a=>spline(a.pts,true,6));d.syms=d.syms.filter(s=>!(/^(champ|marais|village|maison)/.test(s.c)&&polys.some(p=>[[0,0],[-45,-30],[45,-30],[-45,30],[45,30]].some(o=>inPoly([s.x+o[0],s.y+o[1]],p)))))}
   if(MODE!=="perspective"){
     // douves autour du manoir

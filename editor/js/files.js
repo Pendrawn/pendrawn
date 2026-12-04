@@ -9,7 +9,8 @@ function contentBox(noDeco){// compare la carte sans cadre au parchemin seul, en
   const A=a.getContext("2d").getImageData(0,0,a.width,a.height).data,B=bx.getImageData(0,0,b.width,b.height).data;let x0=1e9,y0=1e9,x1=-1,y1=-1;
   for(let y=0;y<a.height;y++)for(let x=0;x<a.width;x++){const i=(y*a.width+x)*4;if(Math.abs(A[i]-B[i])+Math.abs(A[i+1]-B[i+1])+Math.abs(A[i+2]-B[i+2])>30){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}}
   return x1<0?null:[x0/s,y0/s,(x1+1)/s,(y1+1)/s]}
-function exportDialog(onBlob,title,forScene){
+async function exportDialog(onBlob,title,forScene){
+  await loadSprites(doc.syms);
   document.getElementById("pdrExp")?.remove();const prev=sel;sel=null;render();
   const st=(()=>{try{return JSON.parse(localStorage.getItem("pdr-export"))||{}}catch(e){return {}}})(),cfg=Object.assign({sc:100,crop:false,m:60,fr:true,deco:true,fmt:"webp"},st);
   const boxes={1:contentBox(false),0:contentBox(true)};let box=boxes[cfg.deco?1:0]||boxes[1];

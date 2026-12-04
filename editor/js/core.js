@@ -25,7 +25,18 @@ const view = $("view"), vctx = view.getContext("2d");
 const map = document.createElement("canvas"); map.width = W; map.height = H;
 const mctx = map.getContext("2d");
 let parchment = null, parchSeed = null;
-let manifest = {}, IMG = {};
+let manifest = {};
+// Sprite images are loaded on demand: spriteImg() returns the image once it has loaded, otherwise starts
+// loading it and returns null; the map is redrawn as images arrive. Sizes come from the manifest.
+const IMG_CACHE = {};let imgRaf = 0;
+function spriteEntry(c,i){const l=manifest[c];return l&&l.length?l[i%l.length]:null}
+function spriteImg(c,i){const s=spriteEntry(c,i);if(!s||!s.f)return null;let im=IMG_CACHE[s.f];
+  if(!im){im=new Image();IMG_CACHE[s.f]=im;im.onload=()=>{if(!imgRaf)imgRaf=requestAnimationFrame(()=>{imgRaf=0;if(doc)render()})};im.src="sprites/"+s.f}
+  return im.complete&&im.naturalWidth?im:null}
+function spriteSize(c,i){const s=spriteEntry(c,i);return s&&s.w?[s.w,s.h]:[60,60]}
+// wait until the given symbols ({c,i}) have their images (used before exporting an image)
+function loadSprites(syms){return Promise.all(syms.filter(s=>!PROC[s.c]).map(s=>new Promise(res=>{if(spriteImg(s.c,s.i))return res();const e=spriteEntry(s.c,s.i),im=e&&IMG_CACHE[e.f];if(!im)return res();
+  im.addEventListener("load",res,{once:true});im.addEventListener("error",res,{once:true})})))}
 let doc = null, undo = [], redo = [], hoverLine = null;
 let tool = "select", sel = null, drawing = null, hover = null;
 let viewT = {s:0.4, x:0, y:0};
