@@ -54,7 +54,7 @@ function showHelp(){
   <button data-a="ok" title="Fermer (Échap)" aria-label="Fermer" style="position:absolute;top:8px;right:8px;min-width:32px;height:32px;padding:0;font-size:20px;line-height:1;z-index:1">×</button>
   <div style="overflow:auto;padding:6px 24px 18px">
   <style>#pdrHelp h3{margin:14px 0 4px;font-size:16px;color:var(--red,#96281c)}#pdrHelp ul{margin:0;padding-left:20px}#pdrHelp li{margin:2px 0}</style>
-  <p class="note" style="margin:2px 0 6px;opacity:.7">${esc(TF("Pendrawn — version {1}",ED_VER))}</p><div data-notr>${HELP_HTML}</div></div></div>`;
+  <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:2px 0 6px;padding-right:34px"><p class="note" style="margin:0;opacity:.7">${esc(TF("Pendrawn — version {1}",ED_VER))}</p><a href="https://ko-fi.com/tontione" target="_blank" rel="noopener" style="color:var(--red,#96281c)">Soutenir Pendrawn</a></div><div data-notr>${HELP_HTML}</div></div></div>`;
   const close=()=>{d.remove();removeEventListener("keydown",key,true)},key=e=>{if(e.key==="Escape"){e.stopPropagation();close()}};
   d.onclick=e=>{if(e.target===d||e.target.closest("[data-a=ok]"))close()};addEventListener("keydown",key,true);document.body.appendChild(d);d.querySelector("[data-a=ok]").focus({preventScroll:true});
 }
