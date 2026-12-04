@@ -1,11 +1,11 @@
-// Pendrawn — état des textes de l'éditeur (relecture / réécriture).
+// Pendrawn — état des textes de l'éditeur (réécriture / validation).
 //
 //   node tools/textes.mjs            résumé + liste des textes français pas encore réécrits
 //   node tools/textes.mjs --tout     liste aussi les textes déjà réécrits
 //
 // Un texte de editor/lang/fr.json est « pas encore réécrit » quand le texte affiché (à droite)
 // est encore identique au texte d'origine, écrit avec l'IA et conservé dans tools/fr-origine.json,
-// sauf s'il a été relu et validé tel quel (tools/fr-valide.json).
+// sauf s'il a été validé (tools/fr-valide.json).
 // Le script signale aussi : les identifiants présents en anglais mais absents en français (et l'inverse),
 // et les {1}, {2}… perdus ou ajoutés lors d'une réécriture.
 
@@ -26,7 +26,7 @@ const flat = (d) => {
 const fr = flat(load("editor/lang/fr.json"));
 const en = flat(load("editor/lang/en.json"));
 const origin = load("tools/fr-origine.json");
-const valid = load("tools/fr-valide.json");   // textes relus et validés tels quels
+const valid = load("tools/fr-valide.json");   // textes validés par Tontione
 const all = process.argv.includes("--tout");
 const holes = (s) => (s.match(/\{\d\}/g) || []).sort().join(" ");
 
@@ -54,5 +54,5 @@ const show = (title, list) => {
 };
 show("Pas encore réécrits", todo);
 if (all) show("Déjà réécrits", done);
-console.log("\nÀ relire aussi à la main : editor/lang/help.fr.html (mode d’emploi), editor/data/names.json (noms de lieux),");
+console.log("\nÀ valider aussi : editor/lang/help.fr.html (mode d’emploi), editor/data/names.json (noms de lieux),");
 console.log("lang/fr.json (textes du module dans Foundry : bouton, réglages, messages).");

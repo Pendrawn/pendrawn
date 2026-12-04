@@ -54,7 +54,7 @@ affiche combien de textes sont réécrits, liste ceux qui ne le sont pas encore,
 `node tools/textes.mjs --tout` montre aussi les textes déjà réécrits.
 
 Le script compare `fr.json` à `tools/fr-origine.json`, qui garde les textes d’origine écrits avec l’IA,
-et à `tools/fr-valide.json`, qui liste les textes relus et validés tels quels.
+et à `tools/fr-valide.json`, qui liste les textes validés par Tontione.
 Un texte qu’on décide de garder tel quel (un mot simple comme « Pont ») restera dans la liste
 « pas encore réécrits » : c’est normal.
 
@@ -65,7 +65,7 @@ dans Foundry, ou lancer l’éditeur sur son ordinateur (voir `editor/README.md`
 
 ## État au 4 décembre 2026
 
-- Textes français de l’éditeur : réécrits ou relus et validés par Tontione (`tools/fr-valide.json`).
+- Textes français de l’éditeur : réécrits ou validés par Tontione (`tools/fr-valide.json`).
 - Noms de lieux du générateur (`editor/data/names.json`) : complétés et validés par Tontione.
 - Traduction anglaise (`editor/lang/en.json`, `editor/lang/help.en.html`, `lang/en.json`) : **pas encore relue** ; à faire relire par une personne anglophone.
 - Tout texte ajouté ensuite par l’IA apparaîtra de nouveau dans `node tools/textes.mjs` (absent de `fr-valide.json`).
