@@ -39,17 +39,9 @@ function drawSlab(ctx,r,cx,cy,rw,rh,o={}){
 function mossTop(ctx,r,cx,cy,w,h,n){ctx.save();ctx.fillStyle=C.ink;
   for(let k=0;k<n*4;k++){const x=cx+(r()-.5)*w,y=cy+(r()-.5)*h*(1-Math.abs((x-cx)/w));ctx.globalAlpha=.35+r()*.35;ctx.fillRect(x,y,.75,.75)}
   ctx.globalAlpha=1;for(let k=0;k<Math.round(n/3);k++){const x=cx+(r()-.5)*w*.9,y=cy+(r()-.5)*h*.6;sketch(ctx,[[x-1,y+.6],[x,y-1.2],[x+1,y+.6]],r,.5,.15,1)}ctx.restore()}
-// fente dans un bloc, avec une pousse qui en sort
-function cleft(ctx,r,cx,by,h){const J=a=>(r()-.5)*a,p=[[cx+J(2),by-h*.98]];for(let k=1;k<=4;k++)p.push([cx+J(3),by-h*(.98-k*.245)]);
-  ctx.save();ctx.fillStyle=C.ink;ctx.globalAlpha=.75;ctx.beginPath();p.forEach(([x,y],k)=>k?ctx.lineTo(x+.9,y):ctx.moveTo(x+1.6,y));p.slice().reverse().forEach(([x,y])=>ctx.lineTo(x-.9,y));ctx.closePath();ctx.fill();ctx.restore();
-  sketch(ctx,p,r,.7,.3,1);const t=p[0];
-  // petit arbuste qui pousse dans la fente : tige et houppier festonné
-  sketch(ctx,[[t[0],t[1]],[t[0]-.5+J(1),t[1]-4],[t[0]+.5,t[1]-7]],r,.75,.2,1);
-  const hx=t[0]+.5,hy=t[1]-10,cr=[];for(let k=0;k<9;k++){const a=k/9*6.283,f=k%2?.8:1.05;cr.push([hx+Math.cos(a)*5*f+J(.8),hy+Math.sin(a)*3.8*f+J(.8)])}
-  blob(ctx,r,cr,.8,true);for(let k=0;k<4;k++){const y=hy+.5+k*1.1;sketch(ctx,[[hx+.5,y],[hx+3.5,y-.4]],r,.45,.15,1)}}
 function grassTufts(ctx,r,x0,x1,by){for(let k=0;k<6;k++){const gx=x0+r()*(x1-x0),gy=by-.3;sketch(ctx,[[gx,gy],[gx+(r()-.5)*2.5,gy-1.5-r()*2.5]],r,.55,.2,1)}}
 Object.assign(PROC,{
-  rocher:{n:9,box:[60,50],draw(ctx,r,i){const J=a=>(r()-.5)*a;
+  rocher:{n:8,box:[60,50],draw(ctx,r,i){const J=a=>(r()-.5)*a;
     if(i===0){drawBoulder(ctx,r,0,0,30,20);grassTufts(ctx,r,-18,18,0)}
     else if(i===1){drawBoulder(ctx,r,0,0,42,13);grassTufts(ctx,r,-24,24,0)}
     else if(i===2){drawBoulder(ctx,r,-6,0,28,20);drawBoulder(ctx,r,15,1,14,9);grassTufts(ctx,r,-22,24,0)}
@@ -57,7 +49,6 @@ Object.assign(PROC,{
     else if(i===4){drawBoulder(ctx,r,4,-2,26,30,{rough:true,peak:true});drawBoulder(ctx,r,-10,0,24,22,{rough:true});drawBoulder(ctx,r,15,1,13,9,{rough:true});grassTufts(ctx,r,-24,24,0)}
     else if(i===6){drawBoulder(ctx,r,-11,0,26,18);drawBoulder(ctx,r,12,0,24,16);drawBoulder(ctx,r,0,-14,24,15,{noGround:true});drawBoulder(ctx,r,21,1,10,7,{noGround:true});grassTufts(ctx,r,-26,28,0)}
     else if(i===7){drawBoulder(ctx,r,0,0,34,22);mossTop(ctx,r,-3,-17,26,7,18);mossTop(ctx,r,-13,-8,7,8,5);grassTufts(ctx,r,-22,22,0);grassTufts(ctx,r,-20,20,0)}
-    else if(i===8){drawBoulder(ctx,r,0,0,36,24);cleft(ctx,r,-1,0,24);grassTufts(ctx,r,-22,22,0)}
     else{const st=[];for(let k=0;k<7;k++){const w=5+r()*7;st.push([-22+k*7.3+J(3),-7+r()*9,w])}st.sort((a,b)=>a[1]-b[1]).forEach(([x,y,w])=>drawBoulder(ctx,r,x,y,w,w*(.5+r()*.25),{rough:true,noGround:true}));grassTufts(ctx,r,-24,24,2)}}},
   rocher_plan:{n:8,box:[50,42],draw(ctx,r,i){const J=a=>(r()-.5)*a;
     if(i===0)drawSlab(ctx,r,0,-18,13,11);
