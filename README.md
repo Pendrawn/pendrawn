@@ -4,7 +4,7 @@
 
 *Français plus bas.*
 
-Generate and draw the map of a manor, fief or village estate in the style of an old engraved map — brown ink on parchment, period symbols, red boundary dots, cartouche and compass rose — without leaving Foundry VTT. Works with any game system.
+Generate and draw the map of a manor, fief or village estate in the style of an old engraved map — brown ink on parchment, period symbols, red boundary dots, cartouche and compass rose — without leaving Foundry VTT or in your browser for the standalone version. Works with any game system.
 
 ## Features
 - **Generator**: one click gives a complete estate (manor house, villages, fields, woods, hills, river with bridges, roads, chapel, mill, boundary). Same seed, same map. Place-name sets: English, French, German, and English landscape with French-style names.
@@ -39,7 +39,7 @@ In Foundry, Add-on Modules › Install Module, search for “Pendrawn”, or pas
 Bugs and ideas: https://github.com/Pendrawn/pendrawn/issues
 
 ## Where it comes from
-Pendrawn was born from a *Pendragon* campaign: we wanted every player-knight's manor to have its own map, in the spirit of the engraved maps of the *Pendragon* 6th edition books, and to watch the estate change from one Winter Phase to the next. The tool grew from there, then became system agnostic so that any medieval or fantasy game can use it. *Pendragon* players get a small extra: the coat of arms is read straight from the character sheet (setting “Actor coat of arms field” = `system.heraldry`).
+*Pendrawn* was born from a *Pendragon* roleplaying campaign (hence its name, a nod to both *Pendr…agon* and *pen-drawn*, drawn with a quill): we wanted every player-knight's manor to have its own map, in the spirit of the old medieval maps, and to watch the estate change from one Winter Phase to the next. The tool grew from there, then became system agnostic so that any medieval or fantasy game can use it. *Pendragon* players get a small extra: the coat of arms is read straight from the character sheet (setting “Actor coat of arms field” = `system.heraldry`).
 
 *Pendragon* is a trademark of Chaosium Inc. Pendrawn is an independent project; it is not affiliated with, nor endorsed by, Chaosium, and it contains no Chaosium content.
 
@@ -54,11 +54,11 @@ Pendrawn was born from a *Pendragon* campaign: we wanted every player-knight's m
 
 # Pendrawn — Cartographie à l'ancienne
 
-Générez et dessinez la carte d'un manoir, d'un fief ou d'un village dans le style d'une carte gravée ancienne (encre brune sur parchemin, symboles d'époque, limites en points rouges, cartouche, rose des vents) sans quitter Foundry VTT. Fonctionne avec tous les systèmes de jeu.
+Générez et dessinez la carte d'un manoir, d'un fief ou d'un village dans le style d'une carte ancienne manuscrite (encre brune sur parchemin, symboles d'époque, limites en points rouges, cartouche, rose des vents) sans quitter Foundry VTT, ou directement dans votre navigateur pour la version autonome. Fonctionne dans Foundry VTT avec tous les systèmes de jeu.
 
 ## Fonctions
 - **Générateur** : un clic donne un domaine complet (demeure, villages, champs, bois, collines, rivière et ponts, chemins, chapelle, moulin, limites). Même graine, même carte. Jeux de noms : anglais, français, allemands, et campagne anglaise avec des noms francisés.
-- **Perspective ou plan** : un filtre Vue bascule entre les symboles gravés en perspective et les éléments vus de dessus (bâtiments, champs, forêts, murs et enceintes, collines en courbes de niveau, talus et fossés, ponts en plan) ; le générateur le suit.
+- **Perspective ou plan** : un filtre Vue bascule entre les symboles en perspective et les éléments vus de dessus (bâtiments, champs, forêts, murs et enceintes, collines en courbes de niveau, talus et fossés, ponts en plan) ; le générateur le suit.
 - **Éditeur** : lieux et décors, pinceau de terrain, rivières, chemins (trois types), étendues d'eau, limites, lavis de couleur, textes, ponts (trois styles), cartouche, rose des vents (6 styles), échelle, cadre, teinte du fond, blason, ordre de superposition.
 - **Rangée dans la scène** : la carte modifiable est enregistrée dans la scène elle-même. **Appliquer à la scène** exporte l’image (taille, recadrage et format dans la fenêtre d’export) et la met en fond de la scène.
 - **Joueurs** : un joueur propriétaire d'une scène peut ouvrir l'éditeur pour cette scène. S'il n'a pas le droit de téléverser, l'image passe par le navigateur du MJ.
@@ -86,12 +86,12 @@ Dans Foundry, Modules › Installer un module, cherchez « Pendrawn », ou colle
 Bugs et idées : https://github.com/Pendrawn/pendrawn/issues
 
 ## D'où ça vient
-Pendrawn est né d'une campagne de *Pendragon* : nous voulions que le manoir de chaque chevalier ait sa propre carte, dans l'esprit des cartes gravées des livres de *Pendragon* 6ᵉ édition, et voir le domaine évoluer d'une Phase d'hiver à l'autre. L'outil a grandi à partir de là, puis il est devenu indépendant de tout système pour servir à n'importe quel jeu médiéval ou de fantasy. Les joueurs de *Pendragon* ont un petit bonus : le blason est lu directement sur la fiche du personnage (réglage « Champ de blason des acteurs » = `system.heraldry`).
+*Pendrawn* est né d'une campagne du jeu de rôle *Pendragon* (d'où son nom, un clin d'œil : *Pendr…agon* et *pen-drawn*, dessiné à la plume)&nbsp;: nous voulions que le manoir de chaque chevalier ait sa propre carte, dans le style des cartes médiévales manuscrites, et voir le domaine évoluer d'une Phase d'hiver à l'autre. L'outil a grandi à partir de là, puis il est devenu indépendant de tout système pour servir à n'importe quel jeu médiéval ou de fantasy. Les joueurs de *Pendragon* ont un petit bonus : le blason est lu directement sur la fiche du personnage (réglage « Champ de blason des acteurs » = `system.heraldry`).
 
 *Pendragon* est une marque de Chaosium Inc. Pendrawn est un projet indépendant, sans lien avec Chaosium ni approuvé par elle, et ne contient aucun contenu de Chaosium.
 
 ## Crédits et licences
 - Code : licence MIT (voir `LICENSE` ; les éléments tiers sont listés dans `NOTICE.md`).
-- Symboles gravés : jeux de pinceaux gratuits de K. M. Alexander (Vischer, Blaeu, Braun, L'Isle, Gomboust), sous licence **CC0** (domaine public), conversions PNG de Richard Moyer.
+- Symboles : jeux de pinceaux gratuits de K. M. Alexander (Vischer, Blaeu, Braun, L'Isle, Gomboust), sous licence **CC0** (domaine public), conversions PNG de Richard Moyer.
 - Police : IM Fell English et IM Fell English SC d'Igino Marini, SIL Open Font License 1.1.
 - Conception et direction : Tontione. Code écrit avec l'aide de **Claude** (Anthropic), un assistant d'intelligence artificielle ; les symboles gravés et la police sont les œuvres humaines créditées ci-dessus.
