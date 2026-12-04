@@ -176,3 +176,20 @@ function pMarsh(ctx,r,w,h,n){for(let k=0;k<n;k++){const a=r()*6.283,d=Math.sqrt(
     if(r()<.55)pTuft(ctx,r,x,y,3.4+r()*1.6);else sketch(ctx,[[x-3-r()*3,y],[x+3+r()*3,y+(r()-.5)*.6]],r,.7,.2,1)}}
 const MARSHES_PLAN=[[97,59,34],[94,55,38],[98,55,36],[97,57,40],[91,59,42]].map(([w,h,n])=>({box:[w,h],draw(ctx,r){pMarsh(ctx,r,w-8,h-8,n)}}));
 Object.assign(PROC,{manoir_plan:planProc(MANORS_PLAN),ruine_plan:planProc(RUINS_PLAN),moulin_plan:planProc(MILLS_PLAN),arbre_plan:planProc(TREES_PLAN),marais_plan:planProc(MARSHES_PLAN)});
+
+// village seen from above: a road (two dashed lines) across, houses on both sides along it
+function pVillage(ctx,r,w,h,n){
+  const y0=(r()-.5)*h*.35,a=(r()-.5)*h*.5,road=spline([[-w/2,y0-a],[-w/6,y0+(r()-.5)*h*.3],[w/6,y0+(r()-.5)*h*.3],[w/2,y0+a]],false,10);
+  ctx.save();ctx.setLineDash([3,2.6]);ctx.strokeStyle=C.ink;ctx.lineWidth=.9;
+  for(const off of [-4.5,4.5]){ctx.globalAlpha=.75;ctx.beginPath();pOffset(road,off).forEach((q,i)=>i?ctx.lineTo(...q):ctx.moveTo(...q));ctx.stroke()}ctx.restore();
+  const placed=[],at=t=>{const k=Math.min(road.length-2,Math.floor(t*(road.length-1))),p=road[k],q=road[k+1];return [p,Math.atan2(q[1]-p[1],q[0]-p[0])]};
+  for(let tries=0;tries<n*12&&placed.length<n;tries++){
+    const t=.06+r()*.88,[p,ang]=at(t),side=r()<.5?-1:1,d=10+r()*Math.min(18,h/2-12),x=p[0]-Math.sin(ang)*d*side,y=p[1]+Math.cos(ang)*d*side;
+    const big=r()<.15,bw=big?18+r()*6:9+r()*7,bh=big?7:5.5+r()*2.5,rot=ang+(r()-.5)*.35+(r()<.15?Math.PI/2:0);
+    if(Math.abs(x)>w/2-bw/2-1||Math.abs(y)>h/2-6)continue;
+    if(placed.some(([px,py,pr])=>Math.hypot(px-x,py-y)<pr+Math.max(bw,bh)/2+2))continue;
+    placed.push([x,y,Math.max(bw,bh)/2]);
+    if(big){pRoof(ctx,r,x,y,bw,bh,rot);const c=Math.cos(rot),s=Math.sin(rot);pPyramid(ctx,r,x-c*(bw/2+3),y-s*(bw/2+3),7,rot)}
+    else pRoof(ctx,r,x,y,bw,bh,rot,r()<.2)}}
+const VILLAGES_PLAN=[[142,96,10],[134,66,10],[139,76,11],[134,76,9],[140,83,10],[139,87,10]].map(([w,h,n])=>({box:[w,h],draw(ctx,r){pVillage(ctx,r,w-6,h-6,n)}}));
+Object.assign(PROC,{village_plan:planProc(VILLAGES_PLAN)});
