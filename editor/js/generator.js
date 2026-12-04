@@ -161,7 +161,7 @@ function generate(){
     if(R2()<.55){for(let t=0;t<80;t++){const q=[rnd2(220,W-220),rnd2(220,H-200)];if(!inside(q)||occupied(q,170)||d.syms.some(s=>dist([s.x,s.y],q)<140)||d.roads.some(rd=>spline(rd.pts,false,20).some(p=>dist(p,q)<100))||d.relief.some(a=>inPoly(q,spline(a.pts,true,6))))continue;
         const ring=(rad)=>{const pts=[];for(let j=0;j<8;j++){const an=j/8*6.283;pts.push([Math.round(q[0]+Math.cos(an)*rad),Math.round(q[1]+Math.sin(an)*rad*.92)])}return pts};
         d.earth.push({pts:ring(62),k:"fosse",w:22,cl:true,dn:5});d.earth.push({pts:ring(30),k:"talus",w:26,sd:1,cl:true,dn:6});
-        const tw=MODE==="plan"?{c:"enceinte",i:13,s:.55}:{c:"chateau",i:4+Math.floor(R2()*4),s:.7};d.syms.push({c:tw.c,i:tw.i,x:Math.round(q[0]),y:Math.round(q[1]+(MODE==="plan"?0:10)),s:tw.s,f:false});
+        const tw=MODE==="plan"?{c:"enceinte",i:1,s:.55}:{c:"chateau",i:4+Math.floor(R2()*4),s:.7};d.syms.push({c:tw.c,i:tw.i,x:Math.round(q[0]),y:Math.round(q[1]+(MODE==="plan"?0:10)),s:tw.s,f:false});
         L(null,{t:pick(P.motte),x:Math.round(q[0]),y:Math.round(q[1])+88,size:24,f:"it",a:0,red:false});break}}}
   reseed("labels");settleLabels(d,pend,riverLine);delete d.__river;delete d.__mill;
   doc=d;sel=null;render();panel();updUndo();toast(TF("Carte générée : {1} (graine {2}).",d.title,gen.seed));

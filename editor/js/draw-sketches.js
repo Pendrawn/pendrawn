@@ -118,7 +118,7 @@ function sketchRider(ctx,r,v){
   groundTick(ctx,r,-14,14);
 }
 Object.assign(PROC,{animal:{n:ANIMAL_VARIANTS.length,box:[34,42],draw(ctx,r,i){const [k,v]=ANIMAL_VARIANTS[i];ANIMALS[k](ctx,r,v)}}});
-function procThumb(c,i){const cv=document.createElement("canvas");cv.width=90;cv.height=70;const x=cv.getContext("2d");const [bw,bh]=PROC[c].box,s=Math.min(80/bw,60/bh)*.9;
+function procThumb(c,i){const cv=document.createElement("canvas");cv.width=90;cv.height=70;const x=cv.getContext("2d");const [bw,bh]=procBox(c,i),s=Math.min(80/bw,60/bh)*.9;
   x.translate(45,64);x.scale(s,s);x.strokeStyle=C.ink;x.lineCap="round";x.lineJoin="round";PROC[c].draw(x,rng(1000+i*7919+c.length*131),i);return cv.toDataURL()}
 const LAKE_FR={mare:"Mare",etang:"Étang",lac:"Lac"};
 function inPoly(p,poly){let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const a=poly[i],b=poly[j];if((a[1]>p[1])!==(b[1]>p[1])&&p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0])c=!c}return c}

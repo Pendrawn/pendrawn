@@ -33,6 +33,7 @@ const SETS={vischer:"Vischer",blaeu:"Blaeu",braun:"Braun",gomboust:"Gomboust",li
 const IMG_CACHE = {};let imgRaf = 0;
 // A category drawn by code (PROC) can also hold images after its drawn variants.
 const isProc=(c,i)=>!!PROC[c]&&i<PROC[c].n;
+const procBox=(c,i)=>PROC[c].boxes?PROC[c].boxes[i%PROC[c].n]:PROC[c].box;
 function spriteEntry(c,i){const l=manifest[c];return l&&l.length?l[i%l.length]:null}
 function spriteImg(c,i){const s=spriteEntry(c,i);if(!s||!s.f)return null;let im=IMG_CACHE[s.f];
   if(!im){im=new Image();IMG_CACHE[s.f]=im;im.onload=()=>{if(!imgRaf)imgRaf=requestAnimationFrame(()=>{imgRaf=0;if(doc)render()})};im.src="sprites/"+s.f}
@@ -86,8 +87,10 @@ const ECH_DEF=()=>({on:false,x:430,y:1490,val:1,unit:ECH_UNITS[0],len:420,div:4}
 function fixDoc(d){if(!(d.v>=2)){for(const s of d.syms||[]){
     if(s.c==="gens"){s.c="personnage";s.i+=3}          // engraved passers-by follow the 3 drawn figures
     else if(s.c==="figure"){if(s.i===0){s.c="animal";s.i=60;s.s=+(s.s*103/34).toFixed(3)}else s.i-=1}}  // the sheep moves to Animals
-  d.v=2}if(d.border){d.borders=[...(d.borders||[]),d.border]}delete d.border;if(!Array.isArray(d.borders))d.borders=[];if(d.frameStyle&&!FRAME_FR[d.frameStyle])d.frameStyle="simple";if(!Array.isArray(d.earth))d.earth=[];if(!Array.isArray(d.relief))d.relief=[];if(!d.echelle)d.echelle=ECH_DEF();if(typeof d.hundred!=="string")d.hundred="";{const m=(d.subtitle||"").match(/^(.*?)\s*[—–-]\s*l['’]an\s+(.+)$/i);if(m){d.subtitle=m[1];d.year=m[2]}else if(typeof d.year!=="string")d.year=""}if(!d.blason)d.blason={x:190,y:230,h:170,on:false,src:""};return d}
-function emptyDoc(){return {v:2,echelle:ECH_DEF(),seed:gen.seed,title:T("Domaine de …"),hundred:"",subtitle:gen.county,year:gen.year,rivers:[],lakes:[],roads:[],earth:[],relief:[],bridges:[],borders:[],syms:[],labels:[],washes:[],cartouche:{x:2080,y:1450,on:true},blason:{x:190,y:230,h:170,on:false,src:""},compass:{x:2230,y:170,on:true},frame:true}}
+  d.v=2}
+  if(d.v<3){for(const s of d.syms||[])if(s.c==="enceinte"&&s.i<=25)s.i=s.i>=12&&s.i<=24?s.i-12:s.i<12?s.i+13:25;  // walls seen from above are now drawn (0-12), perspective images follow
+  d.v=3}if(d.border){d.borders=[...(d.borders||[]),d.border]}delete d.border;if(!Array.isArray(d.borders))d.borders=[];if(d.frameStyle&&!FRAME_FR[d.frameStyle])d.frameStyle="simple";if(!Array.isArray(d.earth))d.earth=[];if(!Array.isArray(d.relief))d.relief=[];if(!d.echelle)d.echelle=ECH_DEF();if(typeof d.hundred!=="string")d.hundred="";{const m=(d.subtitle||"").match(/^(.*?)\s*[—–-]\s*l['’]an\s+(.+)$/i);if(m){d.subtitle=m[1];d.year=m[2]}else if(typeof d.year!=="string")d.year=""}if(!d.blason)d.blason={x:190,y:230,h:170,on:false,src:""};return d}
+function emptyDoc(){return {v:3,echelle:ECH_DEF(),seed:gen.seed,title:T("Domaine de …"),hundred:"",subtitle:gen.county,year:gen.year,rivers:[],lakes:[],roads:[],earth:[],relief:[],bridges:[],borders:[],syms:[],labels:[],washes:[],cartouche:{x:2080,y:1450,on:true},blason:{x:190,y:230,h:170,on:false,src:""},compass:{x:2230,y:170,on:true},frame:true}}
 function commit(){undo.push(JSON.stringify(doc));if(undo.length>80)undo.shift();redo=[];updUndo()}
 function updUndo(){$("bUndo").disabled=!undo.length;$("bRedo").disabled=!redo.length;try{localStorage.setItem(LSKEY,JSON.stringify(doc))}catch(e){}}
 function doUndo(){if(!undo.length)return;redo.push(JSON.stringify(doc));doc=JSON.parse(undo.pop());sel=null;render();panel();updUndo()}
