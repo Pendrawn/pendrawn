@@ -15,9 +15,16 @@ Generate and draw the map of a manor, fief or village estate in the style of an 
 - Interface in English and French (follows Foundry's language).
 
 ## Use
-- Open a scene and click **Estate map — Pendrawn** in the token controls, or right-click a scene in the Scenes directory.
-- Macro: `game.modules.get("pendrawn").api.open("<scene id>")`.
-- Without Foundry, the editor also runs on its own in any browser: https://pendrawn.github.io/pendrawn/ (maps are kept in your browser; export the image or the .json to use them elsewhere).
+### In Foundry VTT (module)
+1. Install the module (see **Install** below) and enable it in your world (Game Settings › Manage Modules).
+2. Open the scene that will receive the map.
+3. Click the **Estate map** button in the token controls (left toolbar), or right-click the scene in the Scenes directory and choose **Estate map**.
+4. Generate or draw the map, then click **Apply to scene**: the image becomes the scene background, and the editable map is kept in the scene, ready to be reopened and changed.
+
+From a macro: `game.modules.get("pendrawn").api.open("<scene id>")`.
+
+### In your browser (standalone)
+Open https://pendrawn.github.io/pendrawn/: nothing to install, no Foundry needed. Maps are kept in your browser; use **Save (.json)** to keep a copy and **Export image** to use the map elsewhere.
 
 ## Settings
 - **Image folder**: where applied images are stored (default `assets/pendrawn`).
@@ -63,9 +70,16 @@ Générez et dessinez la carte d'un manoir, d'un fief ou d'un village dans le st
 - Interface en français et en anglais (suit la langue de Foundry).
 
 ## Utilisation
-- Ouvrir une scène et cliquer sur **Cartographie - Pendrawn** dans les outils des jetons, ou faire un clic droit sur une scène dans le répertoire des scènes.
-- Macro : `game.modules.get("pendrawn").api.open("<id de scène>")`.
-- Sans Foundry, l'éditeur fonctionne aussi seul, dans n'importe quel navigateur : https://pendrawn.github.io/pendrawn/ (les cartes restent dans votre navigateur ; exportez l'image ou le .json pour les utiliser ailleurs).
+### Dans Foundry VTT (module)
+1. Installer le module (voir **Installation** plus bas) et l'activer dans votre monde (Paramètres › Gérer les modules).
+2. Ouvrir la scène qui recevra la carte.
+3. Cliquer sur le bouton **Cartographie - Pendrawn** dans les outils des jetons (barre de gauche), ou faire un clic droit sur la scène dans le répertoire des scènes et choisir **Cartographie - Pendrawn**.
+4. Générer ou dessiner la carte, puis cliquer sur **Appliquer à la scène** : l'image devient le fond de la scène, et la carte modifiable reste enregistrée dans la scène, prête à être rouverte et retouchée.
+
+Depuis une macro : `game.modules.get("pendrawn").api.open("<id de scène>")`.
+
+### Dans le navigateur (version autonome)
+Ouvrir https://pendrawn.github.io/pendrawn/ : rien à installer, pas besoin de Foundry. Les cartes restent dans votre navigateur ; **Enregistrer (.json)** en garde une copie et **Exporter l'image** permet d'utiliser la carte ailleurs.
 
 ## Réglages
 - **Dossier des images**, **Pages de blason**, **Champ de blason des acteurs** (par exemple `system.heraldry` pour Pendragon), **Redimensionner la scène**.
