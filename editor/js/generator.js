@@ -142,7 +142,7 @@ function generate(){
   if(d.bridges.length){const terr=/^(marais|arbre|broussaille|foret|colline)/;d.syms=d.syms.filter(sy=>!terr.test(sy.c)||!d.bridges.some(b=>dist([sy.x,sy.y],[b.x,b.y])<b.len*0.6+60))}
   reseed("plan");if(MODE==="plan"){// tout en plan : équivalents vus de dessus, le reste est retiré
     const MAP={manoir:"manoir_plan",eglise:"eglise_plan",moulin_eau:"moulin_plan",maison:"maison_plan",village:"village_plan",foret:"foret_plan",arbre:"arbre_plan",broussaille:"arbre_plan",champ_laboure:"champ_plan",champ_ouvert:"champ_plan",champ_haies:"champ_plan",marais:"marais_plan",ruine:"ruine_plan",enceinte:"enceinte"};
-    const kept=[];for(const sy of d.syms){const c=MAP[sy.c];if(!c)continue;sy.c=c;if(c!=="enceinte"){sy.i=pickI(R2,c,(manifest[c]||[1]).length);sy.f=false;sy.r=/^(champ|maison)/.test(c)?Math.round(rnd2(-25,25)):0}kept.push(sy)}d.syms=kept;
+    const kept=[];for(const sy of d.syms){const c=MAP[sy.c];if(!c)continue;sy.c=c;if(c!=="enceinte"){sy.i=pickI(R2,c,baseN(c));sy.f=false;sy.r=/^(champ|maison)/.test(c)?Math.round(rnd2(-25,25)):0}kept.push(sy)}d.syms=kept;
     for(let i=pend.length-1;i>=0;i--)if(pend[i].sym&&!d.syms.includes(pend[i].sym))pend.splice(i,1);
     (d.bridges||[]).forEach(b=>b.st=R2()<.5?"pierre_plan":"bois_plan");
     {const M=d.__mill;if(M&&d.syms.includes(M.sym)){M.sym.s=1.5;const sy=M.sym,h=spriteSize(sy.c,sy.i)[1]*sy.s,u=M.u,cx=M.q[0]+u[0]*(M.hw+8+h/2-6),cy=M.q[1]+u[1]*(M.hw+8+h/2-6);sy.r=Math.round(Math.atan2(u[0],-u[1])*180/Math.PI);sy.x=Math.round(cx);sy.y=Math.round(cy+h/2);if(M.road){const e=M.road.pts[M.road.pts.length-1];e[0]=Math.round(cx-u[0]*h*.1);e[1]=Math.round(cy-u[1]*h*.1)}}}}
