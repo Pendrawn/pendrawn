@@ -1,9 +1,7 @@
 # Changelog
 
-## 0.6.0 (in progress)
+## 0.6.0
 - Packs: a Foundry module can add symbols, categories, frames and an illuminated initial for the cartouche title to Pendrawn. It declares `"flags": {"pendrawn": {"pack": "pack.json"}}` in its module.json; when it is active, the editor reads its pack.json (categories, images, collection) and loads its scripts, which use the `Pendrawn` object (`registerFrame`, `setLettrine`, `image`). Its collection appears in the Collection menu. Outside Foundry, packs can be given in the address: `index.html?packs=path/pack.json`. A map that uses a pack keeps its symbols and frame when the pack is not active (the frame is then drawn as a plain one).
-
-## 0.5.1 (in progress)
 - Standalone editor: on a screen smaller than 1000 × 600, a notice says Pendrawn is designed for a computer or a large tablet in landscape (1280 × 800 recommended); “Continue anyway” closes it for the session.
 - Faster parchment fill for the opaque parts of drawn symbols (towers, merlons, trees seen from above).
 - Online editor: shows the version of the latest release (plus the commit when it is ahead), and refreshes the browser cache at each update; working copies show “dev”.
