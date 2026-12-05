@@ -1,5 +1,5 @@
 {
- "_info": "Textes français validés par Tontione le 4 décembre 2026. Un texte validé n’est plus compté comme « pas encore réécrit » tant qu’il n’est pas modifié.",
+ "_info": "Textes français validés par Tontione le 4 décembre 2026 (complétés le 5 décembre 2026). Un texte validé n’est plus compté comme « pas encore réécrit » tant qu’il n’est pas modifié.",
  "Cartographie à l’ancienne": "Cartographie à l’ancienne",
  "Générer": "Générer",
  "Générer un nouveau domaine avec les réglages du panneau Générateur": "Générer un nouveau domaine avec les réglages du panneau Générateur",
@@ -391,5 +391,11 @@
  "Collection": "Collection",
  "Tous": "Tous",
  "Collection de symboles": "Collection de symboles",
- "Lieu, Décor et Pinceau : ne proposer que les symboles d’une collection": "Lieu, Décor et Pinceau : ne proposer que les symboles d’une collection"
+ "Lieu, Décor et Pinceau : ne proposer que les symboles d’une collection": "Lieu, Décor et Pinceau : ne proposer que les symboles d’une collection",
+ "Lettrine enluminée": "Lettrine enluminée",
+ "Écran trop petit": "Écran trop petit",
+ "Cet écran : {1} pixels.": "Cet écran : {1} pixels.",
+ "Continuer quand même": "Continuer quand même",
+ "Impossible de lire la carte pour l’exporter : une image vient d’un autre site qui ne l’autorise pas.": "Impossible de lire la carte pour l’exporter : une image vient d’un autre site qui ne l’autorise pas.",
+ "Pendrawn est conçu pour un ordinateur ou une grande tablette tenue à l’horizontale. Écran conseillé : au moins 1280 × 800 pixels.": "Pendrawn est conçu pour un ordinateur ou une grande tablette en mode paysage. Écran conseillé : au moins 1280 × 800 pixels."
 }

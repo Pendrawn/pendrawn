@@ -22,7 +22,8 @@ function trText(t) {
   const wrap = v => t.replace(k, v);
   if (TEXTS[k] != null) return wrap(TEXTS[k]);
   let m = k.match(/^(.+?)\s*:\s*(.*)$/s);
-  if (m && TEXTS[m[1]] != null) return wrap(TEXTS[m[1]] + (LANG === "fr" ? " : " : ": ") + m[2]);
+  if (m && TEXTS[m[1]] != null) return wrap(TEXTS[m[1]] + (LANG === "fr" ? " : " : ": ") + (LANG === "fr" ? m[2] : m[2].replace(/(\d) %/g, "$1%")));
+  if (LANG !== "fr" && /^\d+ %$/.test(k)) return wrap(k.replace(" %", "%"));   // 25 % → 25%
   m = k.match(/^(.+?)\s+(\d+)$/);
   if (m && TEXTS[m[1]] != null) return wrap(TEXTS[m[1]] + " " + m[2]);
   return t;
