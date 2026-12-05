@@ -62,7 +62,7 @@ Bugs and ideas: https://github.com/Pendrawn/pendrawn/issues
 
 # Pendrawn — Cartographie à l'ancienne
 
-Générez et dessinez la carte d'un manoir, d'un fief ou d'un village dans le style d'une carte ancienne manuscrite dans Foundry VTT (avec n'importe quel système de jeu) ou directement dans votre navigateur pour la version autonome. Utilisez-les comme image de fond de vos scènes, ou exportez les sous forme d'images.
+Générez et dessinez des cartes de manoirs, fiefs ou villages dans le style d'une carte ancienne manuscrite dans Foundry VTT (avec n'importe quel système de jeu) ou directement dans votre navigateur pour la version autonome. Utilisez-les comme image de fond de vos scènes, ou exportez les sous forme d'images.
 ## Fonctions
 - **Générateur** : un clic donne un domaine complet (demeure, villages, champs, bois, collines, rivière et ponts, chemins, chapelle, moulin, limites). Même graine, même carte. Jeux de noms : anglais, français, allemands, et campagne anglaise avec des noms francisés.
 - **Perspective ou plan** : un filtre Vue bascule entre les symboles en perspective et les éléments vus de dessus (bâtiments, champs, forêts, murs et enceintes, collines en courbes de niveau, talus et fossés, ponts en plan) ; le générateur le suit.
