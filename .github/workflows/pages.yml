@@ -1,5 +1,6 @@
 # Publishes the standalone editor (editor/ folder) on GitHub Pages
-# at every push to main and at every published release.
+# at every push to main that changes the editor, and when started by the Release workflow
+# (a run triggered by the release itself would run on the tag, which the github-pages environment refuses).
 # The editor version (the "?v=" of index.html, shown in the help and used against stale caches)
 # is the latest release tag, followed by the number of commits and the commit when main is ahead of it.
 # One-time setup: Settings > Pages > Source: "GitHub Actions".
@@ -8,9 +9,7 @@ name: Standalone editor
 on:
   push:
     branches: [main]
-    paths: ["editor/**", ".github/workflows/pages.yml"]
-  release:
-    types: [published]
+    paths: ["editor/**"]
   workflow_dispatch:
 
 permissions:
