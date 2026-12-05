@@ -4,7 +4,8 @@
 
 *Français plus bas.*
 
-Generate and draw the map of a manor, fief or village estate in the style of an old engraved map — brown ink on parchment, period symbols, red boundary dots, cartouche and compass rose — inside Foundry VTT, or in your browser with the standalone version. Works with any game system.
+Generate and draw maps of manors, fief or village estates in the style of an old engraved map inside Foundry VTT (works with any game system) or in your browser with the standalone version. .
+Use them as background on FoundryVTT scenes, or export them as images.
 
 ## Features
 - **Generator**: one click gives a complete estate (manor house, villages, fields, woods, hills, river with bridges, roads, chapel, mill, boundary). Same seed, same map. Place-name sets: English, French, German, and English landscape with French-style names.
@@ -61,8 +62,7 @@ Bugs and ideas: https://github.com/Pendrawn/pendrawn/issues
 
 # Pendrawn — Cartographie à l'ancienne
 
-Générez et dessinez la carte d'un manoir, d'un fief ou d'un village dans le style d'une carte ancienne manuscrite (encre brune sur parchemin, symboles d'époque, limites en points rouges, cartouche, rose des vents) sans quitter Foundry VTT, ou directement dans votre navigateur pour la version autonome. Fonctionne dans Foundry VTT avec tous les systèmes de jeu.
-
+Générez et dessinez la carte d'un manoir, d'un fief ou d'un village dans le style d'une carte ancienne manuscrite dans Foundry VTT (avec n'importe quel système de jeu) ou directement dans votre navigateur pour la version autonome. Utilisez-les comme image de fond de vos scènes, ou exportez les sous forme d'images.
 ## Fonctions
 - **Générateur** : un clic donne un domaine complet (demeure, villages, champs, bois, collines, rivière et ponts, chemins, chapelle, moulin, limites). Même graine, même carte. Jeux de noms : anglais, français, allemands, et campagne anglaise avec des noms francisés.
 - **Perspective ou plan** : un filtre Vue bascule entre les symboles en perspective et les éléments vus de dessus (bâtiments, champs, forêts, murs et enceintes, collines en courbes de niveau, talus et fossés, ponts en plan) ; le générateur le suit.
