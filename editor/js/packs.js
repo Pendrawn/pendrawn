@@ -40,7 +40,7 @@ async function loadPacks(){
         const L=d.tool==="decor"?DECOR_CATS:d.tool==="brush"?BRUSH_CATS:SYM_CATS;if(!L.includes(c))L.push(c);
         DEF_SCALE[c]=d.scale||1;if(d.view==="both")VIEW_BOTH.add(c)}
       for(const [c,l] of Object.entries(p.sprites||{}))
-        manifest[c]=[...(manifest[c]||[]),...l.map(e=>({...e,url:new URL(e.f,new URL(src.base,location.href)).href,set:id}))];
+        manifest[c]=[...(manifest[c]||[]),...l.map(e=>({...e,url:new URL(e.f,new URL(src.base,document.baseURI)).href,set:id}))];
       for(const s of p.scripts||[])await new Promise(r=>{const el=document.createElement("script");el.src=src.base+s;el.onload=el.onerror=r;document.head.appendChild(el)});
       PACKS.list.push(id)}
     catch(e){console.error("Pendrawn: pack",src.base+src.file,e)}}}
