@@ -1,6 +1,7 @@
 # Changelog
 
 ## 0.6.3 (in progress)
+- Colour picker (boundaries, wash, background tint…): a saturation × brightness square and a hue slider, instead of three sliders.
 - Wash: new blue-green tint, for marshes, and an Other colour chosen with the colour picker (as for boundaries); this browser remembers it.
 - English texts proofread: percentages without a space, clearer eraser hint, export error and download message.
 

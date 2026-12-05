@@ -63,3 +63,7 @@ aside{border-left:0;border-top:1px solid var(--line)}}
 #smallScreen h2{margin:0 0 8px;color:var(--red);font-variant:small-caps;font-size:20px}
 #smallScreen p{margin:0 0 10px}
 #smallScreen .ssOk{margin-top:6px;font-size:16px;padding:8px 14px}
+/* colour picker: hue slider thumb */
+#cpPop .hue::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:#fff;border:1px solid rgba(0,0,0,.6);box-shadow:0 1px 3px rgba(0,0,0,.4);cursor:pointer}
+#cpPop .hue::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:1px solid rgba(0,0,0,.6);box-shadow:0 1px 3px rgba(0,0,0,.4);cursor:pointer}
+#cpPop .hue::-moz-range-track{background:transparent}

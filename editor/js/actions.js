@@ -4,22 +4,28 @@ const CP_SETS={tinct:["#96281C","#C0392B","#2B4C7E","#3E6FA8","#2F6B3A","#4E8A4A
  lavis:["#788458","#2E4222","#745030","#C4923E","#30766F","#4E7096","#5E7F6A","#3F6B5A","#8A9A5B","#6B8E7F","#9C6B3C","#A0522D","#7D5BA6","#8C2F2F","#5A5A5A"],
  fond:["#ECE0C4","#F4EEDC","#E2CFA4","#D9BF8E","#DAD6CC","#DCE3CF","#F2E6CC","#E8D9B5","#D8C39A","#CDB38A","#E6E1D3","#D3DCE0","#E4D3C8","#D6D9C2","#C9C2B0"]};
 function cpField(id,val,set,title){return `<input type="hidden" id="${id}" value="${val}"><button type="button" class="cpBtn" data-cp="${id}" data-set="${set}" title="${title||"Choisir la couleur"}" aria-label="${title||"Choisir la couleur"}" style="flex:none;width:44px;min-height:30px;background:${val};border:1px solid var(--line)"></button>`}
-const hex2hsl=h=>{const n=parseInt(h.slice(1),16),r=(n>>16&255)/255,g=(n>>8&255)/255,b=(n&255)/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2;let hh=0,ss=0;if(mx!==mn){const d=mx-mn;ss=l>.5?d/(2-mx-mn):d/(mx+mn);hh=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;hh*=60}return [Math.round(hh),Math.round(ss*100),Math.round(l*100)]};
-const hsl2hex=(h,s2,l)=>{s2/=100;l/=100;const k=n=>(n+h/30)%12,a=s2*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,9-k(n),1));return "#"+[f(0),f(8),f(4)].map(x=>Math.round(x*255).toString(16).padStart(2,"0")).join("").toUpperCase()};
+const hex2hsv=h=>{const n=parseInt(h.slice(1),16),r=(n>>16&255)/255,g=(n>>8&255)/255,b=(n&255)/255,mx=Math.max(r,g,b),d=mx-Math.min(r,g,b);let hh=0;if(d){hh=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;hh*=60}return [hh,mx?d/mx:0,mx]};
+const hsv2hex=(h,s2,v)=>{const f=n=>{const k=(n+h/60)%6;return v-v*s2*Math.max(0,Math.min(k,4-k,1))};return "#"+[f(5),f(3),f(1)].map(x=>Math.round(x*255).toString(16).padStart(2,"0")).join("").toUpperCase()};
+// colour picker: swatches, a saturation × brightness square, a hue slider, the hex code
 function openPicker(btn){document.getElementById("cpPop")?.remove();const id=btn.dataset.cp,inp=()=>document.getElementById(id),cur=(inp()?.value||"#ECE0C4").toUpperCase();
-  const set=(v,live)=>{v=v.toUpperCase();const i=inp();if(!i)return;i.value=v;document.querySelectorAll(`.cpBtn[data-cp="${id}"]`).forEach(b=>b.style.background=v);sw.style.background=v;hx.value=v;if(!live)i.dispatchEvent(new Event("input",{bubbles:true}))};
+  let [H,S,V]=hex2hsv(cur);
   const p=document.createElement("div");p.id="cpPop";p.setAttribute("role","dialog");p.setAttribute("aria-label","Choisir une couleur");
   p.style.cssText="position:fixed;z-index:9999;width:232px;padding:10px;background:var(--panel,#f3ead6);border:1px solid var(--line,#b9a37c);border-radius:6px;box-shadow:0 6px 22px rgba(0,0,0,.3);font-size:13px";
-  const [h0,s0,l0]=hex2hsl(cur);
   p.innerHTML=`<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:8px">${(CP_SETS[btn.dataset.set]||CP_SETS.tinct).map(c=>`<button type="button" data-c="${c}" title="${c}" style="height:26px;min-height:0;padding:0;background:${c};border:1px solid rgba(0,0,0,.25)"></button>`).join("")}</div>
-   <label style="display:block">Teinte<input data-k="h" type="range" min="0" max="359" value="${h0}" style="width:100%"></label><label style="display:block">Saturation<input data-k="s" type="range" min="0" max="100" value="${s0}" style="width:100%"></label><label style="display:block">Luminosité<input data-k="l" type="range" min="0" max="100" value="${l0}" style="width:100%"></label>
-   <div style="display:flex;gap:6px;align-items:center;margin-top:6px"><span class="sw" style="width:28px;height:28px;border:1px solid var(--line,#b9a37c);border-radius:3px;flex:none"></span><input class="hx" type="text" maxlength="7" style="flex:1;min-width:0;font-family:monospace"><button type="button" class="ok" style="flex:none">OK</button></div>`;
-  document.body.appendChild(p);const sw=p.querySelector(".sw"),hx=p.querySelector(".hx");sw.style.background=cur;hx.value=cur;
+   <div class="sq" style="position:relative;height:130px;border-radius:3px;cursor:crosshair;touch-action:none;background:linear-gradient(to top,#000,transparent),linear-gradient(to right,#fff,transparent)"><span class="dot" style="position:absolute;width:12px;height:12px;margin:-7px 0 0 -7px;border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 1px rgba(0,0,0,.6);pointer-events:none"></span></div>
+   <input class="hue" type="range" min="0" max="359" aria-label="Teinte" title="Teinte" style="width:100%;margin-top:8px;appearance:none;-webkit-appearance:none;height:12px;border-radius:6px;background:linear-gradient(to right,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)">
+   <div style="display:flex;gap:6px;align-items:center;margin-top:8px"><span class="sw" style="width:28px;height:28px;border:1px solid var(--line,#b9a37c);border-radius:3px;flex:none"></span><input class="hx" type="text" maxlength="7" style="flex:1;min-width:0;font-family:monospace"><button type="button" class="ok" style="flex:none">OK</button></div>`;
+  document.body.appendChild(p);const sw=p.querySelector(".sw"),hx=p.querySelector(".hx"),sq=p.querySelector(".sq"),dot=p.querySelector(".dot"),hue=p.querySelector(".hue");
+  const show=()=>{sq.style.backgroundColor=hsv2hex(H,1,1);dot.style.left=S*100+"%";dot.style.top=(1-V)*100+"%";hue.value=Math.round(H)};
+  const set=(v,live)=>{v=v.toUpperCase();const i=inp();if(!i)return;i.value=v;document.querySelectorAll(`.cpBtn[data-cp="${id}"]`).forEach(b=>b.style.background=v);sw.style.background=v;hx.value=v;if(!live)i.dispatchEvent(new Event("input",{bubbles:true}))};
+  const fromHsv=live=>{show();set(hsv2hex(H,S,V),live)},fromHex=v=>{[H,S,V]=hex2hsv(v);show();set(v)};
+  sw.style.background=cur;hx.value=cur;show();
   const b=btn.getBoundingClientRect(),ph=p.offsetHeight;p.style.left=Math.max(6,b.left-p.offsetWidth-8)+"px";p.style.top=Math.max(6,Math.min(innerHeight-ph-6,b.top+b.height/2-ph/2))+"px";
-  const fromSl=live=>{const g=k=>+p.querySelector(`[data-k="${k}"]`).value;set(hsl2hex(g("h"),g("s"),g("l")),live)};
-  p.querySelectorAll("[data-k]").forEach(r=>{r.oninput=()=>fromSl(true);r.onchange=()=>fromSl(false)});
-  p.querySelectorAll("[data-c]").forEach(c=>c.onclick=()=>{set(c.dataset.c);const [h,s2,l]=hex2hsl(c.dataset.c);p.querySelector('[data-k="h"]').value=h;p.querySelector('[data-k="s"]').value=s2;p.querySelector('[data-k="l"]').value=l});
-  hx.onchange=()=>{if(/^#[0-9a-f]{6}$/i.test(hx.value))set(hx.value)};
+  const pick=e=>{const r=sq.getBoundingClientRect();S=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));V=Math.max(0,Math.min(1,1-(e.clientY-r.top)/r.height))};
+  sq.onpointerdown=e=>{sq.setPointerCapture(e.pointerId);pick(e);fromHsv(true);sq.onpointermove=ev=>{pick(ev);fromHsv(true)};sq.onpointerup=()=>{sq.onpointermove=sq.onpointerup=null;fromHsv(false)}};
+  hue.oninput=()=>{H=+hue.value;fromHsv(true)};hue.onchange=()=>{H=+hue.value;fromHsv(false)};
+  p.querySelectorAll("[data-c]").forEach(c=>c.onclick=()=>fromHex(c.dataset.c));
+  hx.onchange=()=>{if(/^#[0-9a-f]{6}$/i.test(hx.value))fromHex(hx.value)};
   const close=()=>{p.remove();removeEventListener("pointerdown",out,true);removeEventListener("keydown",esc,true)},out=e=>{if(!p.contains(e.target)&&!e.target.closest(".cpBtn"))close()},esc=e=>{if(e.key==="Escape"){e.stopPropagation();close()}};
   p.querySelector(".ok").onclick=close;setTimeout(()=>{addEventListener("pointerdown",out,true);addEventListener("keydown",esc,true)},0)}
 document.addEventListener("click",e=>{const b=e.target.closest(".cpBtn");if(b){e.preventDefault();e.stopPropagation();if(document.getElementById("cpPop")?.dataset.for===b.dataset.cp){document.getElementById("cpPop").remove();return}openPicker(b);document.getElementById("cpPop").dataset.for=b.dataset.cp}},true);
