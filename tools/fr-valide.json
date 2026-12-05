@@ -398,5 +398,7 @@
  "Continuer quand même": "Continuer quand même",
  "Impossible de lire la carte pour l’exporter : une image vient d’un autre site qui ne l’autorise pas.": "Impossible de lire la carte pour l’exporter : une image vient d’un autre site qui ne l’autorise pas.",
  "Pendrawn est conçu pour un ordinateur ou une grande tablette tenue à l’horizontale. Écran conseillé : au moins 1280 × 800 pixels.": "Pendrawn est conçu pour un ordinateur ou une grande tablette en mode paysage. Écran conseillé : au moins 1280 × 800 pixels.",
- "Vert-bleu": "Vert-bleu"
+ "Vert-bleu": "Vert-bleu",
+ "Autre couleur": "Autre couleur",
+ "Choisir l’autre couleur": "Choisir l’autre couleur"
 }
