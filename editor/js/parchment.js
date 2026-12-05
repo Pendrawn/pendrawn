@@ -22,7 +22,8 @@ function makeParchment(seed,tint){
 const FRAME_FR={simple:"Double filet",enluminure:"Enluminure",reglure:"Réglure de manuscrit",gradue:"Cartographe (bande graduée)"};
 const ILL={gold:"#C79A35",gold2:"#E6C064",goldD:"#7A5517",red:"#B3343C",green:"#4F8A3C",blue:"#3D6DB3",rose:"#C9677A",olive:"#7C8A3A",white:"#FBF3E2"};
 function drawFrame(x,W,H){
-  const st=doc.frameStyle||"simple";
+  let st=doc.frameStyle||"simple";if(!FRAME_FR[st])st="simple";  // a frame of a pack that is not active: drawn as the plain frame, kept in the map
+  if(PACKS.frames[st]){x.save();PACKS.frames[st](x,W,H);x.restore();return}
   if(st==="simple"){x.strokeStyle=C.ink;x.lineWidth=4;x.strokeRect(14,14,W-28,H-28);x.lineWidth=1;x.strokeRect(26,26,W-52,H-52);return}
   if(st==="reglure"){x.save();x.strokeStyle="rgba(150,40,28,.55)";x.lineWidth=1.4;
     for(const d of [30,40]){x.beginPath();x.moveTo(0,d);x.lineTo(W,d);x.moveTo(0,H-d);x.lineTo(W,H-d);x.moveTo(d,0);x.lineTo(d,H);x.moveTo(W-d,0);x.lineTo(W-d,H);x.stroke()}

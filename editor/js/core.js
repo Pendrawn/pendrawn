@@ -35,12 +35,12 @@ const IMG_CACHE = {};let imgRaf = 0;
 const isProc=(c,i)=>!!PROC[c]&&i<PROC[c].n;
 const procBox=(c,i)=>PROC[c].boxes?PROC[c].boxes[i%PROC[c].n]:PROC[c].box;
 function spriteEntry(c,i){const l=manifest[c];return l&&l.length?l[i%l.length]:null}
-function spriteImg(c,i){const s=spriteEntry(c,i);if(!s||!s.f)return null;let im=IMG_CACHE[s.f];
-  if(!im){im=new Image();im.crossOrigin="anonymous";/* images may come from another address (CDN): ask for CORS so the map can be read back for export */IMG_CACHE[s.f]=im;im.onload=()=>{if(!imgRaf)imgRaf=requestAnimationFrame(()=>{imgRaf=0;if(doc)render()})};im.src="sprites/"+s.f}
+function spriteImg(c,i){const s=spriteEntry(c,i);if(!s||!s.f)return null;const u=s.url||"sprites/"+s.f;let im=IMG_CACHE[u];
+  if(!im){im=new Image();im.crossOrigin="anonymous";/* images may come from another address (CDN): ask for CORS so the map can be read back for export */IMG_CACHE[u]=im;im.onload=()=>{if(!imgRaf)imgRaf=requestAnimationFrame(()=>{imgRaf=0;if(doc)render()})};im.src=u}
   return im.complete&&im.naturalWidth?im:null}
 function spriteSize(c,i){const s=spriteEntry(c,i);return s&&s.w?[s.w,s.h]:[60,60]}
 // wait until the given symbols ({c,i}) have their images (used before exporting an image)
-function loadSprites(syms){return Promise.all(syms.filter(s=>!isProc(s.c,s.i)).map(s=>new Promise(res=>{if(spriteImg(s.c,s.i))return res();const e=spriteEntry(s.c,s.i),im=e&&IMG_CACHE[e.f];if(!im)return res();
+function loadSprites(syms){return Promise.all(syms.filter(s=>!isProc(s.c,s.i)).map(s=>new Promise(res=>{if(spriteImg(s.c,s.i))return res();const e=spriteEntry(s.c,s.i),im=e&&IMG_CACHE[e.url||"sprites/"+e.f];if(!im)return res();
   im.addEventListener("load",res,{once:true});im.addEventListener("error",res,{once:true})})))}
 let doc = null, undo = [], redo = [], hoverLine = null;
 let tool = "select", sel = null, drawing = null, hover = null;
@@ -95,7 +95,7 @@ function fixDoc(d){const v0=d.v||1;if(!(d.v>=2)){for(const s of d.syms||[]){
   if(d.v<5){const N={chateau:[4,8],enceinte:[13,13]};  // perspective towers and walls left the module: the engravings now at their place stand in for them
     for(const s of d.syms||[]){const n=N[s.c];if(n&&s.i>=n[0]+n[1])s.i-=n[1]}d.v=5}
   if(d.v<6){if(v0>=4)for(const s of d.syms||[])if(s.c==="village_plan")s.i+=6;  // villages seen from above are drawn again (0-5), before Müller's towns
-    d.v=6}if(d.border){d.borders=[...(d.borders||[]),d.border]}delete d.border;if(!Array.isArray(d.borders))d.borders=[];if(d.frameStyle&&!FRAME_FR[d.frameStyle])d.frameStyle="simple";if(!Array.isArray(d.earth))d.earth=[];if(!Array.isArray(d.relief))d.relief=[];if(!d.echelle)d.echelle=ECH_DEF();if(typeof d.hundred!=="string")d.hundred="";{const m=(d.subtitle||"").match(/^(.*?)\s*[—–-]\s*l['’]an\s+(.+)$/i);if(m){d.subtitle=m[1];d.year=m[2]}else if(typeof d.year!=="string")d.year=""}if(!d.blason)d.blason={x:190,y:230,h:170,on:false,src:""};return d}
+    d.v=6}if(d.border){d.borders=[...(d.borders||[]),d.border]}delete d.border;if(!Array.isArray(d.borders))d.borders=[];if(!Array.isArray(d.earth))d.earth=[];if(!Array.isArray(d.relief))d.relief=[];if(!d.echelle)d.echelle=ECH_DEF();if(typeof d.hundred!=="string")d.hundred="";{const m=(d.subtitle||"").match(/^(.*?)\s*[—–-]\s*l['’]an\s+(.+)$/i);if(m){d.subtitle=m[1];d.year=m[2]}else if(typeof d.year!=="string")d.year=""}if(!d.blason)d.blason={x:190,y:230,h:170,on:false,src:""};return d}
 function emptyDoc(){return {v:6,echelle:ECH_DEF(),seed:gen.seed,title:T("Domaine de …"),hundred:"",subtitle:gen.county,year:gen.year,rivers:[],lakes:[],roads:[],earth:[],relief:[],bridges:[],borders:[],syms:[],labels:[],washes:[],cartouche:{x:2080,y:1450,on:true},blason:{x:190,y:230,h:170,on:false,src:""},compass:{x:2230,y:170,on:true},frame:true}}
 function commit(){undo.push(JSON.stringify(doc));if(undo.length>80)undo.shift();redo=[];updUndo()}
 function updUndo(){$("bUndo").disabled=!undo.length;$("bRedo").disabled=!redo.length;try{localStorage.setItem(LSKEY,JSON.stringify(doc))}catch(e){}}

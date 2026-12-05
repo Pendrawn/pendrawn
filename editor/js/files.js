@@ -11,6 +11,7 @@ function contentBox(noDeco){// compare la carte sans cadre au parchemin seul, en
   return x1<0?null:[x0/s,y0/s,(x1+1)/s,(y1+1)/s]}
 async function exportDialog(onBlob,title,forScene){
   await loadSprites(doc.syms);
+  await Promise.all(Object.values(PACK_IMG).filter(im=>!im.complete).map(im=>new Promise(r=>{im.addEventListener("load",r);im.addEventListener("error",r)})));  // frames and initials of packs
   document.getElementById("pdrExp")?.remove();const prev=sel;sel=null;render();
   const st=(()=>{try{return JSON.parse(localStorage.getItem("pdr-export"))||{}}catch(e){return {}}})(),cfg=Object.assign({sc:100,crop:false,m:60,fr:true,deco:true,fmt:"webp"},st);
   let boxes;try{boxes={1:contentBox(false),0:contentBox(true)}}catch(e){console.error(e);toast("Impossible de lire la carte pour l’exporter : une image vient d’un autre site qui ne l’autorise pas.");return}let box=boxes[cfg.deco?1:0]||boxes[1];

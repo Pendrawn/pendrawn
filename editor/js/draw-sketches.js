@@ -202,10 +202,10 @@ function drawBlason(ctx){const b=doc.blason;if(!b||!b.on){if(b)b._box=null;retur
   const h=b.h,w=h*im.naturalWidth/im.naturalHeight;ctx.drawImage(im,b.x-w/2,b.y-h/2,w,h);b._box=[b.x-w/2,b.y-h/2,b.x+w/2,b.y+h/2]}
 function drawCartouche(ctx){
   const k=doc.cartouche,hu=(doc.hundred||"").trim(),yr=(doc.year||"").trim(),sub=[(doc.subtitle||"").trim(),yr].filter(Boolean).join(" — ");
-  const first=(doc.title||"").trim().charAt(0),L=first.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase(),lt=null;
+  const first=(doc.title||"").trim().charAt(0),L=first.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase(),lt=k.lt&&PACKS.lettrine&&/^[A-Z]$/.test(L)?PACKS.lettrine(L):null;
   const title=lt?(doc.title||"").trim().slice(1):doc.title;
   ctx.font='52px "Fell SC"';const w1=ctx.measureText(title).width;ctx.font='italic 30px "Fell"';const w2=ctx.measureText(sub).width;ctx.font='34px "Fell"';const w3=hu?ctx.measureText(hu).width:0;
-  const h=hu?218:170,ls=lt?h-28:0,lw=lt?lt.naturalWidth*ls/lt.naturalHeight:0,tw=Math.max(w1,w2,w3),w=lt?14+lw+4+tw+40:tw+80,x0=lt?k.x+(tw+80)/2-w:k.x-w/2,x=Math.max(40,Math.min(W-40-w,x0)),dx=x-x0,y=k.y+85-h,tx=(lt?x0+14+lw+4+tw/2:k.x)+dx,t1x=(lt?x0+14+lw+4:k.x)+dx;
+  const h=hu?218:170,ls=lt?h-28:0,lw=lt?(lt.naturalWidth||lt.width)*ls/(lt.naturalHeight||lt.height):0,tw=Math.max(w1,w2,w3),w=lt?14+lw+4+tw+40:tw+80,x0=lt?k.x+(tw+80)/2-w:k.x-w/2,x=Math.max(40,Math.min(W-40-w,x0)),dx=x-x0,y=k.y+85-h,tx=(lt?x0+14+lw+4+tw/2:k.x)+dx,t1x=(lt?x0+14+lw+4:k.x)+dx;
   ctx.fillStyle="rgba(236,224,196,0.94)";ctx.fillRect(x,y,w,h);ctx.strokeStyle=C.ink;ctx.lineWidth=3;ctx.strokeRect(x,y,w,h);ctx.lineWidth=1;ctx.strokeRect(x+8,y+8,w-16,h-16);
   if(lt)ctx.drawImage(lt,x+14,y+14,lw,ls);
   ctx.textAlign=lt?"left":"center";ctx.textBaseline="alphabetic";ctx.fillStyle=C.red;ctx.font='52px "Fell SC"';ctx.fillText(title,t1x,y+80);ctx.textAlign="center";
