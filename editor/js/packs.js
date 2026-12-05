@@ -42,5 +42,8 @@ async function loadPacks(){
       for(const [c,l] of Object.entries(p.sprites||{}))
         manifest[c]=[...(manifest[c]||[]),...l.map(e=>({...e,url:new URL(e.f,new URL(src.base,document.baseURI)).href,set:id}))];
       for(const s of p.scripts||[])await new Promise(r=>{const el=document.createElement("script");el.src=src.base+s;el.onload=el.onerror=r;document.head.appendChild(el)});
-      PACKS.list.push(id)}
+      PACKS.list.push(id);
+      // the Collection menu is built before the packs are read
+      const sel=document.getElementById("jeuSel");
+      if(sel&&![...sel.options].some(o=>o.value===id)){const o=document.createElement("option");o.value=id;o.textContent=SETS[id];o.dataset.notr="";o.selected=opt.jeu===id;sel.appendChild(o)}}
     catch(e){console.error("Pendrawn: pack",src.base+src.file,e)}}}

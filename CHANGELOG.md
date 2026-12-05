@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.6.2
+- Packs: their collection now appears in the Collection menu (the menu was built before the packs were read).
+
 ## 0.6.1
 - Packs: their images now load in Foundry too (the editor runs there in an embedded frame, where image addresses were computed against the wrong base).
 
