@@ -377,6 +377,10 @@
  },
  "files.js": {
   "Exporter l’image": "Exporter l’image",
+  "Écran trop petit": "Écran trop petit",
+  "Pendrawn est conçu pour un ordinateur ou une grande tablette tenue à l’horizontale. Écran conseillé : au moins 1280 × 800 pixels.": "Pendrawn est conçu pour un ordinateur ou une grande tablette tenue à l’horizontale. Écran conseillé : au moins 1280 × 800 pixels.",
+  "Cet écran : {1} pixels.": "Cet écran : {1} pixels.",
+  "Continuer quand même": "Continuer quand même",
   "Impossible de lire la carte pour l’exporter : une image vient d’un autre site qui ne l’autorise pas.": "Impossible de lire la carte pour l’exporter : une image vient d’un autre site qui ne l’autorise pas.",
   "Recadrer sur la partie dessinée": "Recadrer sur la partie dessinée",
   "Marge autour": "Marge autour",

@@ -10,4 +10,14 @@
   doc=emptyDoc();setTool("select");
   if(saved&&Array.isArray(saved.syms)){doc=fixDoc(Object.assign(emptyDoc(),saved));render();panel();updUndo();toast(FAPI?"Carte de la scène rouverte.":"Dernière carte rouverte.")}else{doc=emptyDoc();generate();if(FAPI&&FAPI.heraldry){const hs=FAPI.heraldry(SCENE_ID);if(hs.length){doc.blason.src=hs[0].src;doc.blason.on=true;render();panel()}}undo=[];updUndo()}
   fit();
+  smallScreenNotice();
 })();
+
+/* Pendrawn needs a computer or a large tablet: say so once per session on a small screen (standalone editor only) */
+function smallScreenNotice(){
+  if(IN_FOUNDRY||(innerWidth>=1000&&innerHeight>=600))return;
+  try{if(sessionStorage.getItem("pdr-small-ok"))return}catch(e){}
+  const d=document.createElement("div");d.id="smallScreen";
+  d.innerHTML=`<div class="ssBox"><h2>${T("Écran trop petit")}</h2><p>${T("Pendrawn est conçu pour un ordinateur ou une grande tablette tenue à l’horizontale. Écran conseillé : au moins 1280 × 800 pixels.")}</p><p>${TF("Cet écran : {1} pixels.",innerWidth+" × "+innerHeight)}</p><button type="button" class="ssOk">${T("Continuer quand même")}</button></div>`;
+  d.querySelector(".ssOk").onclick=()=>{try{sessionStorage.setItem("pdr-small-ok","1")}catch(e){}d.remove()};
+  document.body.appendChild(d)}

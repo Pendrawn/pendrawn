@@ -1,6 +1,7 @@
 # Changelog
 
 ## 0.5.1 (in progress)
+- Standalone editor: on a screen smaller than 1000 × 600, a notice says Pendrawn is designed for a computer or a large tablet in landscape (1280 × 800 recommended); “Continue anyway” closes it for the session.
 - Faster parchment fill for the opaque parts of drawn symbols (towers, merlons, trees seen from above).
 - Online editor: shows the version of the latest release (plus the commit when it is ahead), and refreshes the browser cache at each update; working copies show “dev”.
 
