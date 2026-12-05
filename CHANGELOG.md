@@ -3,6 +3,7 @@
 ## 1.0.1 (in progress)
 - Generator: fields, woods, trees, hills and marshes no longer cover the river, ponds or roads; a symbol in the way is moved a little, or removed when there is no room. The same seed gives the same map as before apart from these symbols.
 - Scale bar: decimal point in English (0.25), comma in French (0,25).
+- Cover image, screenshots and icon declared in module.json (media), for the package page.
 
 ## 1.0.0
 First version submitted to the Foundry VTT package list. All French texts validated by the author; English texts proofread by an English speaker.
