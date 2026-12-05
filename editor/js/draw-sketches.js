@@ -214,7 +214,7 @@ function drawCartouche(ctx){
   k._box=[x,y,x+w,y+h];
 }
 function echUnit(e){const u=(e.unit||"").trim(),n=+e.val;return n>1&&u&&!/[sxz]$/i.test(u)&&!/^(km|m)$/i.test(u)?u+"s":u}
-function fmtNum(v){return (Math.round(v*100)/100).toString().replace(".",",")}
+function fmtNum(v){const s=(Math.round(v*100)/100).toString();return LANG==="fr"?s.replace(".",","):s}  // 0,25 in French, 0.25 in English
 function drawEchelle(ctx){const e=doc.echelle,L=e.len,x0=e.x-L/2,y=e.y,h=13,n=Math.max(1,e.div|0);
   ctx.save();ctx.strokeStyle=C.ink;ctx.fillStyle=C.ink;
   // titre
