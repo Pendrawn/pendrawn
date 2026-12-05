@@ -5,6 +5,8 @@ const SCENE_ID = new URLSearchParams(location.search).get("scene") || (()=>{try{
 const LSKEY = "pendrawn-map"+(SCENE_ID?"-"+SCENE_ID:"");
 const C = {parch:"#ECE0C4", ink:"#3A2618", water:"rgba(128,152,160,0.62)", red:"#96281C", wash:"rgba(120,132,88,0.30)"};
 const WASH = {vert:{n:"Vert pastel",rgb:"rgb(120,132,88)",a:.32},vert_sombre:{n:"Vert sombre",rgb:"rgb(46,66,34)",a:.42},marron:{n:"Marron",rgb:"rgb(116,80,48)",a:.30},ocre:{n:"Ocre",rgb:"rgb(196,146,62)",a:.32},vert_bleu:{n:"Vert-bleu",rgb:"rgb(48,118,116)",a:.34},bleu:{n:"Bleu",rgb:"rgb(78,112,150)",a:.34}};
+// a wash colour is a key of WASH or a free colour "#RRGGBB" (chosen with the colour picker)
+const washOf=c=>WASH[c||"vert"]||(/^#[0-9a-f]{6}$/i.test(c)?{n:c,rgb:c,a:.34}:WASH.vert);
 const LAYER = c => /^champ|^vigne/.test(c) ? 0 : 1;
 // ordre d'affichage : plan choisi (z), puis champs sous le reste, puis du haut vers le bas de la carte
 const zOrder=(a,b)=>(a.z||0)-(b.z||0)||LAYER(a.c)-LAYER(b.c)||a.y-b.y;
@@ -45,7 +47,7 @@ function loadSprites(syms){return Promise.all(syms.filter(s=>!isProc(s.c,s.i)).m
 let doc = null, undo = [], redo = [], hoverLine = null;
 let tool = "select", sel = null, drawing = null, hover = null;
 let viewT = {s:0.4, x:0, y:0};
-let opt = {decCat:"personnage",decIdx:0,lakeKind:"etang",lakeReeds:null,bridgeSt:"arches",bridgeW:10,borderMk:"drapeau",borderEv:12,borderCol:"#96281C",washColor:"vert",washErase:false,vue:(()=>{try{return localStorage.getItem("pdr-vue")||"tout"}catch(e){return "tout"}})(),jeu:(()=>{try{return localStorage.getItem("pdr-jeu")||""}catch(e){return ""}})(),roadKind:"chemin",earthKind:"talus",earthW:34,earthSide:1,earthCl:false,earthDen:5,relN:5,relIrr:4,relT:true,relSl:100,symCat:"manoir", symIdx:0, brushCat:"foret", radius:90, density:5, lineWidth0:14, lineWidth1:30, labelSize:30, labelFont:"it"};
+let opt = {decCat:"personnage",decIdx:0,lakeKind:"etang",lakeReeds:null,bridgeSt:"arches",bridgeW:10,borderMk:"drapeau",borderEv:12,borderCol:"#96281C",washColor:"vert",washCustom:(()=>{try{return localStorage.getItem("pdr-lavis")||"#5E7F6A"}catch(e){return "#5E7F6A"}})(),washErase:false,vue:(()=>{try{return localStorage.getItem("pdr-vue")||"tout"}catch(e){return "tout"}})(),jeu:(()=>{try{return localStorage.getItem("pdr-jeu")||""}catch(e){return ""}})(),roadKind:"chemin",earthKind:"talus",earthW:34,earthSide:1,earthCl:false,earthDen:5,relN:5,relIrr:4,relT:true,relSl:100,symCat:"manoir", symIdx:0, brushCat:"foret", radius:90, density:5, lineWidth0:14, lineWidth1:30, labelSize:30, labelFont:"it"};
 let gen = {seed:Math.floor(Math.random()*9000)+1000, names:LANG==="fr"?"fr_france":"en_england", manor:"", hundred:"", county:"", year:"", villages:3, forest:0.5, hills:0.5, marsh:0.5, river:true, jeu:""};
 
 /* ---------- utilitaires ---------- */

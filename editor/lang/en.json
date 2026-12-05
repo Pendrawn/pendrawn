@@ -245,6 +245,8 @@
   "Type de lieu": "Kind of place",
   "Type": "Type",
   "Couleur": "Colour",
+  "Autre couleur": "Other colour",
+  "Choisir l’autre couleur": "Choose the other colour",
   "Effacer le lavis (sans toucher aux symboles)": "Erase the wash (symbols are left untouched)",
   "Les couches de même couleur se fondent entre elles ; des couleurs différentes se superposent.": "Layers of the same colour blend together; different colours overlap.",
   "Pinceau de terrain": "Terrain brush",

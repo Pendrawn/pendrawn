@@ -267,7 +267,7 @@ const EXP={cv:null,s:1,ox:0,oy:0};
 function render(tgt,o){o=o||{};
   {const pk=doc.seed+"|"+(doc.fond||"");if(parchSeed!==pk){parchment=makeParchment(doc.seed,doc.fond);parchSeed=pk}}
   const x=tgt||mctx,S=tgt?EXP.s:1;if(tgt)x.setTransform(EXP.s,0,0,EXP.s,EXP.ox,EXP.oy);x.drawImage(parchment,0,0);
-  for(const [k,wv] of Object.entries(WASH)){const list=doc.washes.filter(w=>(w.c||"vert")===k);if(!list.length)continue;
+  for(const k of new Set(doc.washes.map(w=>w.c||"vert"))){const wv=washOf(k),list=doc.washes.filter(w=>(w.c||"vert")===k);
     const wc=document.createElement("canvas");wc.width=W/4;wc.height=H/4;const wx=wc.getContext("2d");wx.fillStyle=wv.rgb;
     list.forEach(w=>{wx.beginPath();wx.arc(w.x/4,w.y/4,w.r/4,0,7);wx.fill()});x.save();x.globalAlpha=wv.a;x.filter=`blur(${10*S}px)`;x.drawImage(wc,0,0,W,H);x.restore()}
   (doc.relief||[]).forEach(a=>drawRelief(x,a));

@@ -1,6 +1,7 @@
 /* Pendrawn editor — Colour picker, confirmation dialog, duplicate / clear all / delete. */
 /* ---------- sélecteur de couleur maison (s'ouvre à gauche du bouton, reste dans la fenêtre) ---------- */
 const CP_SETS={tinct:["#96281C","#C0392B","#2B4C7E","#3E6FA8","#2F6B3A","#4E8A4A","#B8902A","#D9B44A","#3A2618","#6B4A2E","#6A2C5E","#C26A1E","#000000","#5A5A5A","#FFFFFF"],
+ lavis:["#788458","#2E4222","#745030","#C4923E","#30766F","#4E7096","#5E7F6A","#3F6B5A","#8A9A5B","#6B8E7F","#9C6B3C","#A0522D","#7D5BA6","#8C2F2F","#5A5A5A"],
  fond:["#ECE0C4","#F4EEDC","#E2CFA4","#D9BF8E","#DAD6CC","#DCE3CF","#F2E6CC","#E8D9B5","#D8C39A","#CDB38A","#E6E1D3","#D3DCE0","#E4D3C8","#D6D9C2","#C9C2B0"]};
 function cpField(id,val,set,title){return `<input type="hidden" id="${id}" value="${val}"><button type="button" class="cpBtn" data-cp="${id}" data-set="${set}" title="${title||"Choisir la couleur"}" aria-label="${title||"Choisir la couleur"}" style="flex:none;width:44px;min-height:30px;background:${val};border:1px solid var(--line)"></button>`}
 const hex2hsl=h=>{const n=parseInt(h.slice(1),16),r=(n>>16&255)/255,g=(n>>8&255)/255,b=(n&255)/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2;let hh=0,ss=0;if(mx!==mn){const d=mx-mn;ss=l>.5?d/(2-mx-mn):d/(mx+mn);hh=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;hh*=60}return [Math.round(hh),Math.round(ss*100),Math.round(l*100)]};

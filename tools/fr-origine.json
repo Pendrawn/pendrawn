@@ -211,6 +211,8 @@
  "Type de lieu": "Type de lieu",
  "Type": "Type",
  "Couleur": "Couleur",
+ "Autre couleur": "Autre couleur",
+ "Choisir l’autre couleur": "Choisir l’autre couleur",
  "Effacer le lavis (sans toucher aux symboles)": "Effacer le lavis (sans toucher aux symboles)",
  "Les couches de même couleur se fondent entre elles ; des couleurs différentes se superposent.": "Les couches de même couleur se fondent entre elles ; des couleurs différentes se superposent.",
  "Pinceau de terrain": "Pinceau de terrain",
