@@ -163,6 +163,25 @@ function generate(){
         d.earth.push({pts:ring(62),k:"fosse",w:22,cl:true,dn:5});d.earth.push({pts:ring(30),k:"talus",w:26,sd:1,cl:true,dn:6});
         const tw=MODE==="plan"?{c:"enceinte",i:1,s:.55}:{c:"porte",i:27+Math.floor(R2()*4),s:1.6};d.syms.push({c:tw.c,i:tw.i,x:Math.round(q[0]),y:Math.round(q[1]+(MODE==="plan"?0:10)),s:tw.s,f:false});
         L(null,{t:pick(P.motte),x:Math.round(q[0]),y:Math.round(q[1])+88,size:24,f:"it",a:0,red:false});break}}}
+  // overlaps: terrain symbols (fields, woods, trees, hills, marshes) must not cover the river, the ponds or the roads.
+  // Done last, on the final symbols and their real size, so that it only removes symbols (same seed, same map otherwise).
+  {const rv=d.rivers[0],rw=rv?Math.max(rv.w0,rv.w1)/2+6:0,roads=d.roads.map(rd=>spline(rd.pts,false,20)),lakes=(d.lakes||[]).map(l=>spline(l.pts,true,8));
+    const TERR=/^(foret|arbre|broussaille|champ|colline|vigne|marais)/;
+    // the drawn part of a symbol: its box without the transparent margins and the top of the trees and hills
+    const core=s=>{const b=spriteBox(s),w=b[2]-b[0],h=b[3]-b[1];return [b[0]+w*.15,b[1]+h*.35,b[2]-w*.15,b[3]-h*.04]};
+    const inBox=(b,p,m)=>p[0]>b[0]-m&&p[0]<b[2]+m&&p[1]>b[1]-m&&p[1]<b[3]+m;
+    const bad=s=>{const b=core(s);
+      if(riverLine.some(p=>inBox(b,p,/^marais/.test(s.c)?0:rw)))return true;
+      if(lakes.some(l=>l.some(p=>inBox(b,p,4))||[[b[0],b[1]],[b[2],b[1]],[b[0],b[3]],[b[2],b[3]]].some(c=>inPoly(c,l))))return true;
+      return roads.some(r=>r.some(p=>inBox(b,p,4)))};
+    // a symbol in the way is moved a little (a few tries, away from the other symbols of the same kind), else removed
+    reseed("overlaps");const same=s=>d.syms.filter(o=>o!==s&&o.c===s.c);
+    d.syms=d.syms.filter(s=>{if(!TERR.test(s.c)||!bad(s))return true;const x0=s.x,y0=s.y,o=same(s);
+      for(let k=0;k<16;k++){const a=rnd(0,6.283),r=rnd(40,170);s.x=Math.round(x0+Math.cos(a)*r);s.y=Math.round(y0+Math.sin(a)*r*.8);
+        if(s.x<60||s.x>W-60||s.y<90||s.y>H-40||reserved([s.x,s.y])||!free([s.x,s.y],90))continue;
+        if(!bad(s)&&!o.some(q=>dist([q.x,q.y],[s.x,s.y])<55))return true}
+      return false});
+    for(let i=pend.length-1;i>=0;i--)if(pend[i].sym&&!d.syms.includes(pend[i].sym))pend.splice(i,1)}
   reseed("labels");settleLabels(d,pend,riverLine);delete d.__river;delete d.__mill;
   doc=d;sel=null;render();panel();updUndo();toast(TF("Carte générée : {1} (graine {2}).",d.title,gen.seed));
 }
