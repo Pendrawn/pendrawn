@@ -1,7 +1,7 @@
 {
   "id": "pendrawn",
   "title": "Pendrawn — Engraved Estate Maps",
-  "description": "Generate and draw the map of a manor, fief or village estate in the style of an old engraved map (ink on parchment, period symbols), in perspective or seen from above, right inside Foundry. The editable map is stored in the scene and the image is applied as its background. System agnostic. / Générez et dessinez la carte d'un domaine, d'un fief ou d'un village dans le style d'une carte gravée ancienne, en perspective ou vue de dessus, directement dans Foundry.",
+  "description": "Generate and draw maps of manors, fiefs or village estates in the style of an old engraved map inside Foundry VTT (works with any game system) or in your browser with the standalone version. Use them as background on Foundry VTT scenes, or export them as images. / Générez et dessinez des cartes de manoirs, fiefs ou villages dans le style d'une carte ancienne manuscrite dans Foundry VTT (avec n'importe quel système de jeu) ou directement dans votre navigateur pour la version autonome. Utilisez-les comme image de fond de vos scènes, ou exportez-les sous forme d'images.",
   "version": "0.3.0",
   "authors": [
     {
