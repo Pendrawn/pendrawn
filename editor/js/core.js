@@ -4,7 +4,7 @@ const FAPI = (()=>{try{return window.parent!==window?window.parent.game?.modules
 const SCENE_ID = new URLSearchParams(location.search).get("scene") || (()=>{try{return window.frameElement?.dataset?.scene||null}catch(e){return null}})();
 const LSKEY = "pendrawn-map"+(SCENE_ID?"-"+SCENE_ID:"");
 const C = {parch:"#ECE0C4", ink:"#3A2618", water:"rgba(128,152,160,0.62)", red:"#96281C", wash:"rgba(120,132,88,0.30)"};
-const WASH = {vert:{n:"Vert pastel",rgb:"rgb(120,132,88)",a:.32},vert_sombre:{n:"Vert sombre",rgb:"rgb(46,66,34)",a:.42},marron:{n:"Marron",rgb:"rgb(116,80,48)",a:.30},ocre:{n:"Ocre",rgb:"rgb(196,146,62)",a:.32},bleu:{n:"Bleu",rgb:"rgb(78,112,150)",a:.34}};
+const WASH = {vert:{n:"Vert pastel",rgb:"rgb(120,132,88)",a:.32},vert_sombre:{n:"Vert sombre",rgb:"rgb(46,66,34)",a:.42},marron:{n:"Marron",rgb:"rgb(116,80,48)",a:.30},ocre:{n:"Ocre",rgb:"rgb(196,146,62)",a:.32},vert_bleu:{n:"Vert-bleu",rgb:"rgb(48,118,116)",a:.34},bleu:{n:"Bleu",rgb:"rgb(78,112,150)",a:.34}};
 const LAYER = c => /^champ|^vigne/.test(c) ? 0 : 1;
 // ordre d'affichage : plan choisi (z), puis champs sous le reste, puis du haut vers le bas de la carte
 const zOrder=(a,b)=>(a.z||0)-(b.z||0)||LAYER(a.c)-LAYER(b.c)||a.y-b.y;

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.3 (in progress)
+- Wash: new blue-green tint, for marshes.
+- English texts proofread: percentages without a space, clearer eraser hint, export error and download message.
+
 ## 0.6.2
 - Packs: their collection now appears in the Collection menu (the menu was built before the packs were read).
 
