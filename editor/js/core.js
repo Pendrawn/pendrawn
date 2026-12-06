@@ -29,7 +29,7 @@ const mctx = map.getContext("2d");
 let parchment = null, parchSeed = null;
 let manifest = {};
 // Symbol sets, by origin (folder under sprites/ and "set" field of the manifest). Names are proper nouns.
-const SETS={vischer:"Vischer",blaeu:"Blaeu",braun:"Braun",gomboust:"Gomboust",lisle:"L’Isle",donia:"Donia",hogenburg:"Hogenburg",defer:"de Fer",mercator:"Mercator",zatta:"Zatta",muller:"Müller",walser:"Walser",pendrawn:"Pendrawn"};
+const SETS={vischer:"Vischer",blaeu:"Blaeu",braun:"Braun",gomboust:"Gomboust",lisle:"L’Isle",donia:"Donia",hogenburg:"Hogenburg",defer:"de Fer",mercator:"Mercator",zatta:"Zatta",muller:"Müller",walser:"Walser",lumbia:"Lumbia",pendrawn:"Pendrawn"};
 // Sprite images are loaded on demand: spriteImg() returns the image once it has loaded, otherwise starts
 // loading it and returns null; the map is redrawn as images arrive. Sizes come from the manifest.
 const IMG_CACHE = {};let imgRaf = 0;

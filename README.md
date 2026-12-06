@@ -53,7 +53,7 @@ Bugs and ideas: https://github.com/Pendrawn/pendrawn/issues
 
 ## Credits and licences
 - Code: MIT License (see `LICENSE`; third-party assets are listed in `NOTICE.md`).
-- Engraved symbols: K. M. Alexander's free map brush sets (Vischer, Blaeu, Braun, L'Isle, Gomboust, Donia, Hogenburg, de Fer, Mercator, Zatta, Müller, Walser), released under **CC0** (public domain) — https://kmalexander.com/free-stuff/fantasy-map-brushes/ — PNG conversions by Richard Moyer. Symbols recoloured and cropped for this module.
+- Engraved symbols: K. M. Alexander's free map brush sets (Vischer, Blaeu, Braun, L'Isle, Gomboust, Donia, Hogenburg, de Fer, Mercator, Zatta, Müller, Walser, Lumbia), released under **CC0** (public domain) — https://kmalexander.com/free-stuff/fantasy-map-brushes/ — PNG conversions by Richard Moyer. Symbols recoloured and cropped for this module.
 - Typeface: IM Fell English and IM Fell English SC by Igino Marini, SIL Open Font License 1.1 (see `editor/fonts/OFL.txt`).
 - Walls and enclosures, plan-view items, bridges, roads, reliefs, banks, washes, frames, compass roses, figures, animals and other decorations without a K. M. Alexander sprite are drawn by the module.
 - Design and direction: Tontione. Code written with the help of **Claude** (Anthropic), an AI assistant; the engraved symbols and the typeface are the human-made works credited above.
@@ -110,6 +110,6 @@ Bugs et idées : https://github.com/Pendrawn/pendrawn/issues
 
 ## Crédits et licences
 - Code : licence MIT (voir `LICENSE` ; les éléments tiers sont listés dans `NOTICE.md`).
-- Symboles : jeux de pinceaux gratuits de K. M. Alexander (Vischer, Blaeu, Braun, L'Isle, Gomboust, Donia, Hogenburg, de Fer, Mercator, Zatta, Müller, Walser), sous licence **CC0** (domaine public) — https://kmalexander.com/free-stuff/fantasy-map-brushes/ — conversions PNG de Richard Moyer.
+- Symboles : jeux de pinceaux gratuits de K. M. Alexander (Vischer, Blaeu, Braun, L'Isle, Gomboust, Donia, Hogenburg, de Fer, Mercator, Zatta, Müller, Walser, Lumbia), sous licence **CC0** (domaine public) — https://kmalexander.com/free-stuff/fantasy-map-brushes/ — conversions PNG de Richard Moyer.
 - Police : IM Fell English et IM Fell English SC d'Igino Marini, SIL Open Font License 1.1.
 - Conception et direction : Tontione. Code écrit avec l'aide de **Claude** (Anthropic), un assistant d'intelligence artificielle ; les symboles et la police sont les œuvres humaines créditées ci-dessus.
