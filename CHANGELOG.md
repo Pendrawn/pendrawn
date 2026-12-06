@@ -4,6 +4,7 @@
 - Generator: fields, woods, trees, hills and marshes no longer cover the river, ponds or roads; a symbol in the way is moved a little, or removed when there is no room. The same seed gives the same map as before apart from these symbols.
 - Scale bar: decimal point in English (0.25), comma in French (0,25).
 - New Drawing tool (I): freehand strokes with a colour and a thickness; each stroke is an item that can be moved, resized, turned, recoloured and stacked above or under the symbols.
+- Mountains: new Mountains terrain (Brush tool), 49 peaks and ranges from K. M. Alexander's Walser set (CC0), and 40 more hills from the same set; Walser added to the Collection menu.
 - Colour picker: eyedropper to take a colour on the map.
 - Cover image, screenshots and icon declared in module.json (media), for the package page.
 
