@@ -7,6 +7,7 @@
 - Mountains: new Mountains terrain (Brush tool, or one at a time with the Place tool), 49 engraved peaks and ranges from K. M. Alexander's Walser set and 79 sketchier ones from his Lumbia set (both CC0), and 40 more hills from Walser; Walser and Lumbia added to the Collection menu.
 - Mountains (plan): new terrain, 23 hachured summits, ridges and slopes made from K. M. Alexander's 19th Century Mountains (CC BY 4.0).
 - Cliffs: new Cliffs terrain (Brush and Place tools), 30 escarpments from Lumbia (CC0).
+- Lists of categories, terrains, kinds and collections in alphabetical order of the interface language.
 - Colour picker: eyedropper to take a colour on the map.
 - Cover image, screenshots and icon declared in module.json (media), for the package page.
 

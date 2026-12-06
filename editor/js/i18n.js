@@ -54,11 +54,21 @@ function trNode(root) {
   do { if (n.nodeType === 3) trTextNode(n); else if (n.nodeType === 1) for (const a of TR_ATTRS) trAttr(n, a); }
   while (n = w.nextNode());
 }
+// lists marked data-sort are put in alphabetical order of their (translated) labels; data-first options stay on top
+function sortSelects(root) {
+  const ss = root.nodeType !== 1 ? [] : root.tagName === "OPTION" ? [root.parentNode] : [...(root.matches("select[data-sort]") ? [root] : []), ...root.querySelectorAll("select[data-sort]")];
+  for (const s of ss) {
+    if (!s || !s.matches || !s.matches("select[data-sort]")) continue;
+    const o = [...s.options], first = o.filter(x => x.hasAttribute("data-first"));
+    const want = [...first, ...o.filter(x => !x.hasAttribute("data-first")).sort((a, b) => a.textContent.localeCompare(b.textContent, LANG, { sensitivity: "base", numeric: true }))];
+    if (want.some((x, i) => x !== o[i])) { const v = s.value; want.forEach(x => s.appendChild(x)); s.value = v; }   // only when not sorted yet (no endless loop)
+  }
+}
 new MutationObserver(ms => {
   for (const m of ms) {
     if (m.type === "characterData") continue;
     if (m.type === "attributes") { trAttr(m.target, m.attributeName); continue; }
-    m.addedNodes.forEach(x => trNode(x));
+    m.addedNodes.forEach(x => { trNode(x); sortSelects(x); });
   }
 }).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: TR_ATTRS });
-trNode(document.body);
+trNode(document.body); sortSelects(document.body);
