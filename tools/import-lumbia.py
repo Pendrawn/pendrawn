@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Import K. M. Alexander's Lumbia Cartography brushes 2.0 (CC0, Photoshop .abr) into sprites/lumbia/: mountains only (sketchy style).
+"""Import K. M. Alexander's Lumbia Cartography brushes 2.0 (CC0, Photoshop .abr) into sprites/lumbia/: mountains and cliffs (sketchy style).
 Usage: python3 -I abr-extract.py "Lumbia Cartography Brushes 2.0.abr" <dir>   then
        python3 -I import-lumbia.py <dir> <pendrawn/editor/sprites>
 Brush names decide the category; each category is scaled to a median height, recoloured to brown ink."""
@@ -9,11 +9,12 @@ from PIL import Image
 
 SRC, OUT = sys.argv[1], sys.argv[2]
 INK = (58, 38, 24)
-RULES = [  # (name pattern, category, target median height); hills, cliffs and trees are left out
+RULES = [  # (name pattern, category, target median height); hills and trees are left out
     (r'^Mother of Mountains', 'montagne', 160),
     (r'^Large Mountain', 'montagne', 120),
     (r'^(Medium|Med\.) Mountain', 'montagne', 95),
     (r'^Small Mountain', 'montagne', 70),
+    (r'^Cliff', 'falaise', 80),
 ]
 L = json.load(open(os.path.join(SRC, 'names.json')))
 groups = {}

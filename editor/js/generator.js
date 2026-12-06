@@ -166,7 +166,7 @@ function generate(){
   // overlaps: terrain symbols (fields, woods, trees, hills, marshes) must not cover the river, the ponds or the roads.
   // Done last, on the final symbols and their real size, so that it only removes symbols (same seed, same map otherwise).
   {const rv=d.rivers[0],rw=rv?Math.max(rv.w0,rv.w1)/2+6:0,roads=d.roads.map(rd=>spline(rd.pts,false,20)),lakes=(d.lakes||[]).map(l=>spline(l.pts,true,8));
-    const TERR=/^(foret|arbre|broussaille|champ|colline|montagne|vigne|marais)/;
+    const TERR=/^(foret|arbre|broussaille|champ|colline|montagne|falaise|vigne|marais)/;
     // the drawn part of a symbol: its box without the transparent margins and the top of the trees and hills
     const core=s=>{const b=spriteBox(s),w=b[2]-b[0],h=b[3]-b[1];return [b[0]+w*.15,b[1]+h*.35,b[2]-w*.15,b[3]-h*.04]};
     const inBox=(b,p,m)=>p[0]>b[0]-m&&p[0]<b[2]+m&&p[1]>b[1]-m&&p[1]<b[3]+m;
