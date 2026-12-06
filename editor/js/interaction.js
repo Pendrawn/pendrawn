@@ -15,6 +15,10 @@ function washAt(p){const c=opt.washColor;if(opt.washErase){const n=doc.washes.le
   if(doc.washes.some(w=>(w.c||"vert")===c&&dist([w.x,w.y],p)<opt.radius*.45))return false;doc.washes.push({x:Math.round(p[0]),y:Math.round(p[1]),r:Math.round(opt.radius),c});return true}
 function eraseAt(p){const n0=doc.syms.length+doc.washes.length;doc.syms=doc.syms.filter(s=>dist([s.x,s.y],p)>opt.radius);doc.washes=doc.washes.filter(w=>dist([w.x,w.y],p)>opt.radius);return n0!==doc.syms.length+doc.washes.length}
 
+// a free-hand stroke becomes a symbol "dessin", on top of the others (z above the highest)
+function addDessin(P){let a=1e9,c=-1e9,d=-1e9;for(const [x,y] of P){if(x<a)a=x;if(x>c)c=x;if(y>d)d=y}
+  const x=Math.round((a+c)/2),y=Math.round(d),z=Math.max(0,...doc.syms.map(s=>s.z||0))+1;
+  commit();doc.syms.push({c:"dessin",i:0,x,y,s:1,f:false,z,col:opt.drawCol,w:opt.drawW,pts:P.map(([px,py])=>[Math.round((px-x)*10)/10,Math.round((py-y)*10)/10])});render();updUndo()}
 /* ---------- interaction ---------- */
 let drag=null;
 view.addEventListener("pointerdown",e=>{
@@ -27,6 +31,7 @@ view.addEventListener("pointerdown",e=>{
   if(tool==="brush"){commit();brushAt(p);drag={brush:true};render();return}
   if(tool==="erase"){commit();eraseAt(p);drag={erase:true};render();return}
   if(tool==="wash"){commit();washAt(p);drag={wash:true};render();return}
+  if(tool==="dessin"){drag={dessin:[[p[0],p[1]]]};paint();return}
   if(tool==="bridge"){const r=riverAt(p,140);if(!r){toast("Cliquer sur une rivière pour y poser un pont.");return}commit();const b={x:Math.round(r.x),y:Math.round(r.y),a:Math.round(r.a),len:Math.round(r.hw*2+34),w:opt.bridgeW,st:opt.bridgeSt};doc.bridges.push(b);sel={kind:"bridge",ref:b};render();panel();return}
   if(tool==="label"){commit();const l={t:"Nouveau nom",x:Math.round(p[0]),y:Math.round(p[1]),size:opt.labelSize,f:opt.labelFont,a:0,red:false};doc.labels.push(l);sel={kind:"label",ref:l};render();panel();setTimeout(()=>{const i=$("lblText");if(i){i.focus();i.select()}},30);return}
   if(["river","road","border","lake","earth","relief"].includes(tool)){
@@ -43,10 +48,11 @@ view.addEventListener("pointermove",e=>{
   if(drag&&drag.brush){if(brushAt(p))render();else paint();return}
   if(drag&&drag.erase){if(eraseAt(p))render();else paint();return}
   if(drag&&drag.wash){if(washAt(p))render();else paint();return}
+  if(drag&&drag.dessin){const P=drag.dessin;if(dist(P[P.length-1],p)>=1.5/viewT.s)P.push([p[0],p[1]]);paint();return}
   if(tool==="select"&&!drag){const h=hit(p),hl=h&&h.kind==="line"&&h.v<0&&!(sel&&sel.ref===h.ref)?h:null;view.style.cursor=h?"pointer":"";if((hl&&hl.ref)!==(hoverLine&&hoverLine.ref)){hoverLine=hl;paint()}}
   if(tool==="brush"||tool==="erase"||tool==="wash"||drawing)paint();
 });
-view.addEventListener("pointerup",()=>{if(drag&&drag.rect){const d=drag;drag=null;if(dist(d.p0,d.p1)>4/viewT.s)sel=rectSelect(d.p0,d.p1);panel();paint();return}if(drag&&(drag.sel||drag.brush||drag.erase||drag.wash))updUndo();drag=null});
+view.addEventListener("pointerup",()=>{if(drag&&drag.dessin){const P=drag.dessin;drag=null;addDessin(P);return}if(drag&&drag.rect){const d=drag;drag=null;if(dist(d.p0,d.p1)>4/viewT.s)sel=rectSelect(d.p0,d.p1);panel();paint();return}if(drag&&(drag.sel||drag.brush||drag.erase||drag.wash))updUndo();drag=null});
 view.addEventListener("pointerleave",()=>{hover=null;paint()});
 view.addEventListener("contextmenu",e=>e.preventDefault());
 // rotate the selection by d degrees: symbols, compass rose, texts (texts are limited to ±90°).

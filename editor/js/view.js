@@ -15,7 +15,7 @@ function hit(p){
   if(doc.cartouche.on&&inBox(p,doc.cartouche._box))return {kind:"cartouche"};
   for(let i=doc.labels.length-1;i>=0;i--){const l=doc.labels[i],b=labelBox(l);if(Math.abs(p[0]-l.x)<b.w/2+4&&Math.abs(p[1]-l.y)<b.h/2+4)return {kind:"label",ref:l}}
   const ss=[...doc.syms].sort((a,b)=>zOrder(b,a));
-  for(const s of ss){if(inBox(p,spriteBox(s)))return {kind:"sym",ref:s}}
+  for(const s of ss){if(s.c==="dessin"?dessinHit(s,p):inBox(p,spriteBox(s)))return {kind:"sym",ref:s}}
   return lineHit(p);
   return null;
 }

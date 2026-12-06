@@ -1,13 +1,29 @@
 /* Pendrawn editor — Map rendering: water, roads, symbols, labels, cartouche, compass, scale; relief contour lines. */
 /* ---------- rendu ---------- */
+// a free drawing is kept as a symbol "dessin": its points are relative to (x, y), the bottom centre of its box,
+// so it moves, scales, rotates and stacks like any other symbol
+function dessinBox(s){let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const [x,y] of s.pts){if(x<a)a=x;if(y<b)b=y;if(x>c)c=x;if(y>d)d=y}const m=(s.w||4)/2;return [a-m,b-m,c+m,d+m]}
+// a drawing is picked on its stroke only, not anywhere in its box (it would hide what lies under it)
+function dessinHit(s,p){const b=dessinBox(s),cy=(b[1]+b[3])/2*s.s;let x=p[0]-s.x,y=p[1]-s.y;
+  if(s.r){const a=-s.r*Math.PI/180,yy=y-cy;[x,y]=[x*Math.cos(a)-yy*Math.sin(a),x*Math.sin(a)+yy*Math.cos(a)+cy]}
+  x/=s.f?-s.s:s.s;y/=s.s;const tol=(s.w||4)/2+8/(viewT.s*s.s),P=s.pts;
+  for(let i=0;i<P.length;i++){const a=P[i],c=P[Math.min(i+1,P.length-1)],dx=c[0]-a[0],dy=c[1]-a[1],L=dx*dx+dy*dy,t=L?Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/L)):0;if(Math.hypot(a[0]+t*dx-x,a[1]+t*dy-y)<tol)return true}
+  return false}
+function drawDessin(ctx,s){const P=s.pts;if(!P||!P.length)return;const b=dessinBox(s),cy=(b[1]+b[3])/2*s.s;
+  ctx.save();ctx.translate(s.x,s.y);if(s.r){ctx.translate(0,cy);ctx.rotate(s.r*Math.PI/180);ctx.translate(0,-cy)}ctx.scale(s.f?-s.s:s.s,s.s);
+  ctx.strokeStyle=ctx.fillStyle=s.col||C.ink;ctx.lineWidth=s.w||4;ctx.lineCap=ctx.lineJoin="round";
+  if(P.length===1){ctx.beginPath();ctx.arc(P[0][0],P[0][1],(s.w||4)/2,0,7);ctx.fill()}
+  else{ctx.beginPath();ctx.moveTo(...P[0]);for(let i=1;i<P.length-1;i++){const m=[(P[i][0]+P[i+1][0])/2,(P[i][1]+P[i+1][1])/2];ctx.quadraticCurveTo(P[i][0],P[i][1],m[0],m[1])}ctx.lineTo(...P[P.length-1]);ctx.stroke()}
+  ctx.restore()}
 function drawSprite(ctx,s){
+  if(s.c==="dessin")return drawDessin(ctx,s);
   if(isProc(s.c,s.i)){ctx.save();ctx.translate(s.x,s.y);if(s.r){const cy=-procBox(s.c,s.i)[1]*s.s/2;ctx.translate(0,cy);ctx.rotate(s.r*Math.PI/180);ctx.translate(0,-cy)}ctx.scale(s.f?-s.s:s.s,s.s);ctx.strokeStyle=C.ink;ctx.lineCap="round";ctx.lineJoin="round";PROC[s.c].draw(ctx,rng(1000+(s.i%PROC[s.c].n)*7919+s.c.length*131),s.i%PROC[s.c].n);ctx.restore();return}
   const im=spriteImg(s.c,s.i);if(!im)return;
   const [w0,h0]=spriteSize(s.c,s.i),w=w0*s.s,h=h0*s.s;
   ctx.save();ctx.globalAlpha=LAYER(s.c)===0?0.85:1;ctx.translate(s.x,s.y);if(s.r){ctx.translate(0,-h/2);ctx.rotate(s.r*Math.PI/180);ctx.translate(0,h/2)}if(s.f)ctx.scale(-1,1);ctx.drawImage(im,-w/2,-h,w,h);ctx.restore();
 }
 function spriteBox(s){const b=spriteBox0(s);if(!s.r)return b;const cx=(b[0]+b[2])/2,cy=(b[1]+b[3])/2,a=s.r*Math.PI/180,c=Math.abs(Math.cos(a)),n=Math.abs(Math.sin(a)),hw=(b[2]-b[0])/2,hh=(b[3]-b[1])/2,W=hw*c+hh*n,H=hw*n+hh*c;return [cx-W,cy-H,cx+W,cy+H]}
-function spriteBox0(s){if(isProc(s.c,s.i)){const [bw,bh]=procBox(s.c,s.i);return [s.x-bw*s.s/2,s.y-bh*s.s,s.x+bw*s.s/2,s.y+3*s.s]}const [w0,h0]=spriteSize(s.c,s.i),w=w0*s.s,h=h0*s.s;return [s.x-w/2,s.y-h,s.x+w/2,s.y]}
+function spriteBox0(s){if(s.c==="dessin"){const b=dessinBox(s);return [s.x+b[0]*s.s,s.y+b[1]*s.s,s.x+b[2]*s.s,s.y+b[3]*s.s]}if(isProc(s.c,s.i)){const [bw,bh]=procBox(s.c,s.i);return [s.x-bw*s.s/2,s.y-bh*s.s,s.x+bw*s.s/2,s.y+3*s.s]}const [w0,h0]=spriteSize(s.c,s.i),w=w0*s.s,h=h0*s.s;return [s.x-w/2,s.y-h,s.x+w/2,s.y]}
 function labelFont(l){return FONTS[l.f].replace("{s}",l.size)}
 function labelBox(l){mctx.font=labelFont(l);const w=mctx.measureText(l.t).width,cv=Math.abs(l.cv||0);if(!cv||!w)return {w,h:l.size};
   const th=cv/100*Math.PI,R=w/th;return {w:2*R*Math.sin(Math.min(th,Math.PI)/2)+l.size*.4,h:l.size+R*(1-Math.cos(th/2))}}
