@@ -1,4 +1,5 @@
 /* Pendrawn editor — Colour picker, confirmation dialog, duplicate / clear all / delete. */
+let cpPicking=false;   // the colour picker's eyedropper is on (the map tools ignore the clicks)
 /* ---------- sélecteur de couleur maison (s'ouvre à gauche du bouton, reste dans la fenêtre) ---------- */
 const CP_SETS={tinct:["#96281C","#C0392B","#2B4C7E","#3E6FA8","#2F6B3A","#4E8A4A","#B8902A","#D9B44A","#3A2618","#6B4A2E","#6A2C5E","#C26A1E","#000000","#5A5A5A","#FFFFFF"],
  dessin:["#3A2618","#000000","#96281C","#C0392B","#2E4222","#4E7096","#30766F","#C4923E","#745030","#7D5BA6","#5A5A5A","#ECE0C4","#FFFFFF","#1E3A5F","#8C2F2F"],
@@ -15,7 +16,7 @@ function openPicker(btn){document.getElementById("cpPop")?.remove();const id=btn
   p.innerHTML=`<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:8px">${(CP_SETS[btn.dataset.set]||CP_SETS.tinct).map(c=>`<button type="button" data-c="${c}" title="${c}" style="height:26px;min-height:0;padding:0;background:${c};border:1px solid rgba(0,0,0,.25)"></button>`).join("")}</div>
    <div class="sq" style="position:relative;height:130px;border-radius:3px;cursor:crosshair;touch-action:none;background:linear-gradient(to top,#000,transparent),linear-gradient(to right,#fff,transparent)"><span class="dot" style="position:absolute;width:12px;height:12px;margin:-7px 0 0 -7px;border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 1px rgba(0,0,0,.6);pointer-events:none"></span></div>
    <input class="hue" type="range" min="0" max="359" aria-label="Teinte" title="Teinte" style="width:100%;margin-top:8px;appearance:none;-webkit-appearance:none;height:12px;border-radius:6px;background:linear-gradient(to right,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)">
-   <div style="display:flex;gap:6px;align-items:center;margin-top:8px"><span class="sw" style="width:28px;height:28px;border:1px solid var(--line,#b9a37c);border-radius:3px;flex:none"></span><input class="hx" type="text" maxlength="7" style="flex:1;min-width:0;font-family:monospace"><button type="button" class="pip" title="Pipette : prendre une couleur sur la carte" aria-label="Pipette : prendre une couleur sur la carte" aria-pressed="false" style="flex:none;padding:0 6px"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4l6 6"/><path d="M17 3l4 4-3 3-4-4z"/><path d="M14 6L5 15l-1 5 5-1 9-9"/></svg></button><button type="button" class="ok" style="flex:none">OK</button></div>`;
+   <div style="display:flex;gap:6px;align-items:center;margin-top:8px"><span class="sw" style="width:28px;height:28px;border:1px solid var(--line,#b9a37c);border-radius:3px;flex:none"></span><input class="hx" type="text" maxlength="7" style="flex:1;min-width:0;font-family:monospace"><button type="button" class="pip" title="Pipette : prendre une couleur sur la carte" aria-label="Pipette : prendre une couleur sur la carte" aria-pressed="false" style="flex:none;padding:0 6px"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5l2.2-2.2a2.4 2.4 0 0 1 3.4 3.4l-2.2 2.2"/><path d="M12.5 5.5l6 6"/><path d="M14.5 8.5L6 17l-.5 2.5-1.5 1.5M6 17l-1 3 3-1 8.5-8.5"/></svg></button><button type="button" class="ok" style="flex:none">OK</button></div>`;
   document.body.appendChild(p);const sw=p.querySelector(".sw"),hx=p.querySelector(".hx"),sq=p.querySelector(".sq"),dot=p.querySelector(".dot"),hue=p.querySelector(".hue");
   const show=()=>{sq.style.backgroundColor=hsv2hex(H,1,1);dot.style.left=S*100+"%";dot.style.top=(1-V)*100+"%";hue.value=Math.round(H)};
   const set=(v,live)=>{v=v.toUpperCase();const i=inp();if(!i)return;i.value=v;document.querySelectorAll(`.cpBtn[data-cp="${id}"]`).forEach(b=>b.style.background=v);sw.style.background=v;hx.value=v;if(!live)i.dispatchEvent(new Event("input",{bubbles:true}))};
@@ -28,15 +29,16 @@ function openPicker(btn){document.getElementById("cpPop")?.remove();const id=btn
   p.querySelectorAll("[data-c]").forEach(c=>c.onclick=()=>fromHex(c.dataset.c));
   hx.onchange=()=>{if(/^#[0-9a-f]{6}$/i.test(hx.value))fromHex(hx.value)};
   // eyedropper: the next click on the map takes the colour of the rendered map at that point (3 × 3 pixels averaged)
+  // stays on, click after click, until OK, Escape or a new click on its button
   const pip=p.querySelector(".pip");let picking=false;
-  const pipOff=()=>{picking=false;pip.setAttribute("aria-pressed","false");pip.style.outline="";view.style.cursor=prevCur};let prevCur="";
-  pip.onclick=()=>{if(picking){pipOff();return}picking=true;prevCur=view.style.cursor;view.style.cursor="crosshair";pip.setAttribute("aria-pressed","true");pip.style.outline="2px solid var(--red,#96281C)";toast("Cliquer sur la carte pour y prendre une couleur. Échap pour annuler.")};
+  const pipOff=()=>{picking=cpPicking=false;pip.setAttribute("aria-pressed","false");pip.style.outline="";view.style.cursor=prevCur};let prevCur="";
+  pip.onclick=()=>{if(picking){pipOff();return}picking=cpPicking=true;prevCur=view.style.cursor;view.style.cursor="crosshair";pip.setAttribute("aria-pressed","true");pip.style.outline="2px solid var(--red,#96281C)";toast("Cliquer sur la carte pour y prendre une couleur. Échap pour annuler.")};
   const take=e=>{if(!picking||e.target!==view)return;e.preventDefault();e.stopImmediatePropagation();
     const q=toMap(e),x=Math.max(1,Math.min(map.width-2,Math.round(q[0]))),y=Math.max(1,Math.min(map.height-2,Math.round(q[1])));  // (H is the hue here)
     try{const d=mctx.getImageData(x-1,y-1,3,3).data;let r=0,g=0,b2=0;for(let i=0;i<36;i+=4){r+=d[i];g+=d[i+1];b2+=d[i+2]}
       fromHex("#"+[r,g,b2].map(v=>Math.round(v/9).toString(16).padStart(2,"0")).join(""))}
     catch(_){toast("Impossible de lire la couleur : une image de la carte vient d’un autre site qui ne l’autorise pas.")}
-    pipOff()};
+    paint()};
   const close=()=>{if(picking)pipOff();p.remove();removeEventListener("pointerdown",out,true);removeEventListener("pointerdown",take,true);removeEventListener("keydown",esc,true)},out=e=>{if(picking)return;if(!p.contains(e.target)&&!e.target.closest(".cpBtn"))close()},esc=e=>{if(e.key==="Escape"){e.stopPropagation();if(picking)pipOff();else close()}};
   addEventListener("pointerdown",take,true);
   p.querySelector(".ok").onclick=close;setTimeout(()=>{addEventListener("pointerdown",out,true);addEventListener("keydown",esc,true)},0)}
