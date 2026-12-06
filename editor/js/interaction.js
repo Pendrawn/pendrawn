@@ -50,7 +50,7 @@ view.addEventListener("pointermove",e=>{
   if(drag&&drag.wash){if(washAt(p))render();else paint();return}
   if(drag&&drag.dessin){const P=drag.dessin;if(dist(P[P.length-1],p)>=1.5/viewT.s)P.push([p[0],p[1]]);paint();return}
   if(tool==="select"&&!drag){const h=hit(p),hl=h&&h.kind==="line"&&h.v<0&&!(sel&&sel.ref===h.ref)?h:null;view.style.cursor=h?"pointer":"";if((hl&&hl.ref)!==(hoverLine&&hoverLine.ref)){hoverLine=hl;paint()}}
-  if(tool==="brush"||tool==="erase"||tool==="wash"||drawing)paint();
+  if(tool==="brush"||tool==="erase"||tool==="wash"||tool==="dessin"||drawing)paint();
 });
 view.addEventListener("pointerup",()=>{if(drag&&drag.dessin){const P=drag.dessin;drag=null;addDessin(P);return}if(drag&&drag.rect){const d=drag;drag=null;if(dist(d.p0,d.p1)>4/viewT.s)sel=rectSelect(d.p0,d.p1);panel();paint();return}if(drag&&(drag.sel||drag.brush||drag.erase||drag.wash))updUndo();drag=null});
 view.addEventListener("pointerleave",()=>{hover=null;paint()});
