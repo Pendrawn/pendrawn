@@ -42,8 +42,8 @@ function spriteImg(c,i){const s=spriteEntry(c,i);if(!s||!s.f)return null;const u
   return im.complete&&im.naturalWidth?im:null}
 function spriteSize(c,i){const s=spriteEntry(c,i);return s&&s.w?[s.w,s.h]:[60,60]}
 // wait until the given symbols ({c,i}) have their images (used before exporting an image)
-function loadSprites(syms){return Promise.all(syms.filter(s=>!isProc(s.c,s.i)).map(s=>new Promise(res=>{if(spriteImg(s.c,s.i))return res();const e=spriteEntry(s.c,s.i),im=e&&IMG_CACHE[e.url||"sprites/"+e.f];if(!im)return res();
-  im.addEventListener("load",res,{once:true});im.addEventListener("error",res,{once:true})})))}
+function loadSprites(syms){return Promise.all(syms.filter(s=>!isProc(s.c,s.i)).map(s=>new Promise(res=>{if(spriteImg(s.c,s.i))return res();const e=spriteEntry(s.c,s.i),im=e&&IMG_CACHE[e.url||"sprites/"+e.f];if(!im||im.complete)return res();  // complete: loaded or already failed (no event will come)
+  im.addEventListener("load",res,{once:true});im.addEventListener("error",res,{once:true});setTimeout(res,8000)})))}
 let doc = null, undo = [], redo = [], hoverLine = null;
 let tool = "select", sel = null, drawing = null, hover = null;
 let viewT = {s:0.4, x:0, y:0};

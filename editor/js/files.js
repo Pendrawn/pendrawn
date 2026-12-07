@@ -10,11 +10,15 @@ function contentBox(noDeco){// compare la carte sans cadre au parchemin seul, en
   for(let y=0;y<a.height;y++)for(let x=0;x<a.width;x++){const i=(y*a.width+x)*4;if(Math.abs(A[i]-B[i])+Math.abs(A[i+1]-B[i+1])+Math.abs(A[i+2]-B[i+2])>30){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}}
   return x1<0?null:[x0/s,y0/s,(x1+1)/s,(y1+1)/s]}
 async function exportDialog(onBlob,title,forScene){
+  try{await exportDialog0(onBlob,title,forScene)}catch(e){console.error(e);toast("L’export a échoué : "+(e&&e.message||e))}}
+async function exportDialog0(onBlob,title,forScene){
+  const slow=setTimeout(()=>toast("Chargement des images…"),600);
   await loadSprites(doc.syms);
-  await Promise.all(Object.values(PACK_IMG).filter(im=>!im.complete).map(im=>new Promise(r=>{im.addEventListener("load",r);im.addEventListener("error",r)})));  // frames and initials of packs
+  await Promise.all(Object.values(PACK_IMG).filter(im=>!im.complete).map(im=>new Promise(r=>{im.addEventListener("load",r);im.addEventListener("error",r);setTimeout(r,8000)})));  // frames and initials of packs
+  clearTimeout(slow);
   document.getElementById("pdrExp")?.remove();const prev=sel;sel=null;render();
   const st=(()=>{try{return JSON.parse(localStorage.getItem("pdr-export"))||{}}catch(e){return {}}})(),cfg=Object.assign({sc:100,crop:false,m:60,fr:true,deco:true,fmt:"webp"},st);
-  let boxes;try{boxes={1:contentBox(false),0:contentBox(true)}}catch(e){console.error(e);toast("Impossible de lire la carte pour l’exporter : une image vient d’un autre site qui ne l’autorise pas.");return}let box=boxes[cfg.deco?1:0]||boxes[1];
+  let boxes;try{boxes={1:contentBox(false),0:contentBox(true)}}catch(e){console.error(e);if(e&&e.name==="SecurityError"){toast("Impossible de lire la carte pour l’exporter : une image vient d’un autre site qui ne l’autorise pas.");return}boxes={1:null,0:null}/* other error: no cropping, the dialog still opens */}let box=boxes[cfg.deco?1:0]||boxes[1];
   const d=document.createElement("div");d.id="pdrExp";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");
   d.style.cssText="position:fixed;inset:0;background:rgba(40,26,16,.35);display:flex;align-items:center;justify-content:center;z-index:50";
   d.innerHTML=`<div style="background:var(--panel,#f3ead6);color:var(--ink,#2e1f14);border:1px solid var(--line,#b9a47e);border-radius:8px;padding:16px 20px;width:360px;box-shadow:0 8px 30px rgba(0,0,0,.3)">

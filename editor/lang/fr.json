@@ -247,6 +247,8 @@
   "Type": "Type",
   "Couleur": "Couleur",
   "Autre couleur": "Autre couleur",
+  "L’export a échoué : ": "L’export a échoué : ",
+  "Chargement des images…": "Chargement des images…",
   "Pipette : prendre une couleur sur la carte": "Pipette : copier une couleur sur la carte",
   "Cliquer sur la carte pour y prendre une couleur. Échap pour annuler.": "Cliquer sur la carte pour y copier une couleur.",
   "Impossible de lire la couleur : une image de la carte vient d’un autre site qui ne l’autorise pas.": "Impossible de lire la couleur : une image de la carte vient d’un autre site qui ne l’autorise pas.",

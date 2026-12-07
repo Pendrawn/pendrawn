@@ -9,6 +9,7 @@ Symbols: 2,398 (602 plan, 1,766 perspective, 30 both); added in this version: 22
 - Mountains (plan): new terrain, 23 hachured summits, ridges and slopes made from K. M. Alexander's 19th Century Mountains (CC BY 4.0).
 - Cliffs: new Cliffs terrain (Brush and Place tools), 30 escarpments from Lumbia (CC0).
 - Lists of categories, terrains, kinds and collections in alphabetical order of the interface language.
+- Export: the dialog no longer stays closed when a symbol image failed to load (it waited for it forever); any other error is now shown.
 - Colour picker: eyedropper to take a colour on the map.
 - Cover image, screenshots and icon declared in module.json (media), for the package page.
 
