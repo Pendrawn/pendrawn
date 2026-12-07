@@ -405,5 +405,12 @@
  "Cliquer sur la carte pour y prendre une couleur. Échap pour annuler.": "Cliquer sur la carte pour y copier une couleur.",
  "Montagnes": "Montagnes",
  "Falaises": "Falaises",
- "Montagnes (plan)": "Montagnes (plan)"
+ "Montagnes (plan)": "Montagnes (plan)",
+ "L’export a échoué : ": "L’export a échoué : ",
+ "Chargement des images…": "Chargement des images…",
+ "Impossible de lire la couleur : une image de la carte vient d’un autre site qui ne l’autorise pas.": "Impossible de lire la couleur : une image de la carte vient d’un autre site qui ne l’autorise pas.",
+ "Dessin": "Dessin",
+ "Dessiner à main levée en glissant ; couleur et épaisseur dans le panneau. Chaque trait se choisit ensuite avec l’outil Choisir pour le déplacer, le changer de taille ou de plan.": "Dessiner à main levée en glissant ; couleur et épaisseur dans le panneau. Chaque trait se choisit ensuite avec l’outil Choisir pour le déplacer, le changer de taille ou de plan.",
+ "Épaisseur": "Épaisseur",
+ "Un nouveau trait se pose au premier plan. Pour le passer sous d’autres éléments : outil Choisir, puis les boutons Superposition.": "Un nouveau trait se pose au premier plan. Pour le passer sous d’autres éléments : outil Choisir, puis les boutons Superposition."
 }
