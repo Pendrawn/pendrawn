@@ -1,5 +1,5 @@
 /**
- * Pendrawn — Engraved Estate Maps (cartes de domaines gravées)
+ * Pendrawn - Engraved Estate Maps (cartes de domaines gravées)
  * Opens the estate map editor in a Foundry window, stores the editable map in the scene (flag)
  * and applies the exported image as the scene (level) background.
  * System agnostic: works with any game system.

@@ -1,6 +1,6 @@
 <p align="center"><img src="media/pendrawn-icon-256.png" width="160" alt="Pendrawn"></p>
 
-# Pendrawn — Engraved Estate Maps
+# Pendrawn - Engraved Estate Maps
 
 *Français plus bas.*
 
@@ -61,7 +61,7 @@ Bugs and ideas: https://github.com/Pendrawn/pendrawn/issues
 
 ---
 
-# Pendrawn — Cartographie à l'ancienne
+# Pendrawn - Cartographie à l'ancienne
 
 Générez et dessinez des cartes de manoirs, fiefs ou villages dans le style d'une carte ancienne manuscrite dans Foundry VTT (avec n'importe quel système de jeu) ou directement dans votre navigateur pour la version autonome. Utilisez-les comme image de fond de vos scènes, ou exportez-les sous forme d'images.
 
