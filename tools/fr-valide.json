@@ -420,5 +420,10 @@
  "Netteté de la trame": "Netteté de la trame",
  "Granularité du parchemin": "Granularité du parchemin",
  "Granularité du parchemin : {1}": "Granularité du parchemin : {1}",
- "Autre motif": "Autre motif"
+ "Autre motif": "Autre motif",
+ "Aucune": "Aucune",
+ "Aucun": "Aucun",
+ "Peu": "Peu",
+ "Moyen": "Moyen",
+ "Beaucoup": "Beaucoup"
 }
