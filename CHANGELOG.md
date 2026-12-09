@@ -1,6 +1,7 @@
 # Changelog
 
 ## 1.0.2 (in progress)
+- Generator: bridges are built square to the river (shortest crossing), the road being straightened on both banks to meet them; the path to the water mill stops at the mill instead of bridging the river under it, and a mill right against a bridge is moved a little along the river.
 - Generator: when the cartouche had been moved (e.g. to the top left), almost the whole map was kept free for it, so forests, hills and marshes had nowhere to go. The areas kept free now follow the real places of the cartouche, the compass rose and the scale bar; villages avoid them too.
 - Generator: Forests, Hills and Marshes are chosen as None / A few / Some / A lot (the % sliders were not real percentages); A lot gives bigger zones than the former maximum.
 - Parchment: the "grain" setting (a number, easily mixed up with the generator's seed) becomes a Granularity slider (0–100) that really changes the paper, from smooth to rough with stains, fine grain, specks and fibres; an Other pattern button draws its stains again.

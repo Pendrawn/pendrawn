@@ -138,9 +138,30 @@ function generate(){
   if(riverLine.length){const i=Math.floor(riverLine.length*rnd(.25,.75)),a=riverLine[i],b=riverLine[Math.min(i+8,riverLine.length-1)];let ang=Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI;if(ang>90)ang-=180;if(ang<-90)ang+=180;
     const nm=pick(P.river);d.__river=nm.charAt(0).toUpperCase()+nm.slice(1);L(null,{t:nm.charAt(0).toUpperCase()+nm.slice(1),x:Math.round(a[0]),y:Math.round(a[1]-48),size:44,f:"it",a:Math.round(ang),red:false})}
   reseed("bridges");if(riverLine.length){const hw=t=>d.rivers[0].w0+(d.rivers[0].w1-d.rivers[0].w0)*t;d.bridges=d.bridges||[];
-    d.roads.forEach(rd=>{const line=spline(rd.pts,false,60);let skip=0;line.forEach((p,k)=>{if(skip>0){skip--;return}let bi=-1,bd=1e9;riverLine.forEach((q,i)=>{const dd=dist(q,p);if(dd<bd){bd=dd;bi=i}});
-      if(bd<10){const q=riverLine[bi],r0=line[Math.max(k-3,0)],r1=line[Math.min(k+3,line.length-1)];
-        if(q[0]>60&&q[0]<W-60&&q[1]>60&&q[1]<H-60&&!d.bridges.some(b=>dist([b.x,b.y],q)<60))d.bridges.push({x:Math.round(q[0]),y:Math.round(q[1]),a:Math.round(((Math.atan2(r1[1]-r0[1],r1[0]-r0[0])*180/Math.PI-90)+540)%360-180),len:Math.round(hw(bi/(riverLine.length-1))*2+40),w:10,st:pick(["dos","arches","bois"])});skip=40}})})}
+    // a bridge is built square to the river (shortest crossing): the road is straightened on both banks to meet it at a right angle
+    d.roads.forEach(rd=>{const line=spline(rd.pts,false,60);let skip=0;const cuts=[];line.forEach((p,k)=>{if(skip>0){skip--;return}let bi=-1,bd=1e9;riverLine.forEach((q,i)=>{const dd=dist(q,p);if(dd<bd){bd=dd;bi=i}});
+      if(bd<10){const q=riverLine[bi],t0=riverLine[Math.max(bi-4,0)],t1=riverLine[Math.min(bi+4,riverLine.length-1)],r0=line[Math.max(k-3,0)],r1=line[Math.min(k+3,line.length-1)];
+        const ta=Math.atan2(t1[1]-t0[1],t1[0]-t0[0]);let nx=-Math.sin(ta),ny=Math.cos(ta);if(nx*(r1[0]-r0[0])+ny*(r1[1]-r0[1])<0){nx=-nx;ny=-ny}   // normal, in the direction of travel
+        const half=hw(bi/(riverLine.length-1));
+        const mill=d.__mill&&d.__mill.sym;
+        if(mill&&rd===d.__mill.road&&dist(q,[mill.x,mill.y])<160){   // the mill path: it stops on the near bank, the water mill stands on the river
+          rd.pts=[...rd.pts.slice(0,Math.min(Math.floor(k/60)+1,rd.pts.length-1)),[Math.round(q[0]-nx*(half+6)),Math.round(q[1]-ny*(half+6))]];skip=1e9;return}
+        if(q[0]>60&&q[0]<W-60&&q[1]>60&&q[1]<H-60&&!d.bridges.some(b=>dist([b.x,b.y],q)<60)){
+          d.bridges.push({x:Math.round(q[0]),y:Math.round(q[1]),a:Math.round(((ta*180/Math.PI)+540)%360-180),len:Math.round(half*2+40),w:10,st:pick(["dos","arches","bois"])});
+          const D=half+70;cuts.push({seg:Math.floor(k/60),q,n:[nx,ny],A:[q[0]-nx*D,q[1]-ny*D],B:[q[0]+nx*D,q[1]+ny*D],D})}
+        skip=40}});
+      // from the last crossing to the first: drop the road's own points too close to the bridge, add the two approach points
+      for(const c of cuts.sort((u,v)=>v.seg-u.seg)){const P=rd.pts;let i0=c.seg,i1=c.seg+1;
+        // keep only points that lie well before the near bank and well after the far bank (no loop back)
+        const along=pt=>(pt[0]-c.q[0])*c.n[0]+(pt[1]-c.q[1])*c.n[1];
+        while(i0>0&&(dist(P[i0],c.q)<c.D+50||along(P[i0])>-c.D-60))i0--;while(i1<P.length-1&&(dist(P[i1],c.q)<c.D+50||along(P[i1])<c.D+60))i1++;
+        rd.pts=[...P.slice(0,i0+1),c.A.map(Math.round),c.B.map(Math.round),...P.slice(i1)]}})}
+  // a water mill right against a bridge: move it along the river, same side and same distance to the water
+  {const m=d.__mill&&d.__mill.sym;if(m&&d.bridges.some(b=>dist([b.x,b.y],[m.x,m.y])<150)){let i0=0,bd=1e9;riverLine.forEach((q,i)=>{const e=dist(q,[m.x,m.y]);if(e<bd){bd=e;i0=i}});
+    const v=[m.x-riverLine[i0][0],m.y-riverLine[i0][1]];
+    for(let k=1;k<riverLine.length;k++){for(const j of [i0+k,i0-k]){if(j<3||j>riverLine.length-4)continue;const q=[riverLine[j][0]+v[0],riverLine[j][1]+v[1]];
+      if(d.bridges.every(b=>dist([b.x,b.y],q)>=170)&&!reserved(q)&&q[0]>80&&q[0]<W-80){m.x=Math.round(q[0]);m.y=Math.round(q[1]);k=1e9;break}}}
+    const rd=d.__mill.road;if(rd){const a=rd.pts[0];rd.pts=[a,[Math.round((a[0]+m.x)/2+rnd(-25,25)),Math.round((a[1]+m.y)/2+rnd(-25,25))],[m.x,m.y-6]]}}}   // its path follows
   if(d.bridges.length){const terr=/^(marais|arbre|broussaille|foret|colline)/;d.syms=d.syms.filter(sy=>!terr.test(sy.c)||!d.bridges.some(b=>dist([sy.x,sy.y],[b.x,b.y])<b.len*0.6+60))}
   reseed("plan");if(MODE==="plan"){// tout en plan : équivalents vus de dessus, le reste est retiré
     const MAP={manoir:"manoir_plan",eglise:"eglise_plan",moulin_eau:"moulin_plan",maison:"maison_plan",village:"village_plan",foret:"foret_plan",arbre:"arbre_plan",broussaille:"arbre_plan",champ_laboure:"champ_plan",champ_ouvert:"champ_plan",champ_haies:"champ_plan",marais:"marais_plan",ruine:"ruine_plan",enceinte:"enceinte"};
