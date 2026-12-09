@@ -31,8 +31,8 @@ function openPicker(btn){document.getElementById("cpPop")?.remove();const id=btn
   // eyedropper: the next click on the map takes the colour of the rendered map at that point (3 × 3 pixels averaged)
   // stays on, click after click, until OK, Escape or a new click on its button
   const pip=p.querySelector(".pip");let picking=false;
-  const pipOff=()=>{picking=cpPicking=false;pip.setAttribute("aria-pressed","false");pip.style.outline="";view.style.cursor=prevCur};let prevCur="";
-  pip.onclick=()=>{if(picking){pipOff();return}picking=cpPicking=true;prevCur=view.style.cursor;view.style.cursor="crosshair";pip.setAttribute("aria-pressed","true");pip.style.outline="2px solid var(--red,#96281C)";toast("Cliquer sur la carte pour y prendre une couleur. Échap pour annuler.")};
+  const pipOff=()=>{picking=cpPicking=false;pip.setAttribute("aria-pressed","false");pip.style.outline="";view.classList.remove("cpPick");paint()};
+  pip.onclick=()=>{if(picking){pipOff();return}picking=cpPicking=true;view.classList.add("cpPick");hoverLine=null;paint();pip.setAttribute("aria-pressed","true");pip.style.outline="2px solid var(--red,#96281C)";toast("Cliquer sur la carte pour y prendre une couleur. Échap pour annuler.")};
   const take=e=>{if(!picking||e.target!==view)return;e.preventDefault();e.stopImmediatePropagation();
     const q=toMap(e),x=Math.max(1,Math.min(map.width-2,Math.round(q[0]))),y=Math.max(1,Math.min(map.height-2,Math.round(q[1])));  // (H is the hue here)
     try{const d=mctx.getImageData(x-1,y-1,3,3).data;let r=0,g=0,b2=0;for(let i=0;i<36;i+=4){r+=d[i];g+=d[i+1];b2+=d[i+2]}

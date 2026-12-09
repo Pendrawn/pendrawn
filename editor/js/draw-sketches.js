@@ -265,7 +265,7 @@ function drawCompass(ctx){
 }
 const EXP={cv:null,s:1,ox:0,oy:0};
 function render(tgt,o){o=o||{};
-  {const pk=doc.seed+"|"+(doc.fond||"");if(parchSeed!==pk){parchment=makeParchment(doc.seed,doc.fond);parchSeed=pk}}
+  {const pk=doc.seed+"|"+(doc.fond||"")+"|"+(doc.gran??GRAN_DEF);if(parchSeed!==pk){parchment=makeParchment(doc.seed,doc.fond,doc.gran);parchSeed=pk}}
   const x=tgt||mctx,S=tgt?EXP.s:1;if(tgt)x.setTransform(EXP.s,0,0,EXP.s,EXP.ox,EXP.oy);x.drawImage(parchment,0,0);
   for(const k of new Set(doc.washes.map(w=>w.c||"vert"))){const wv=washOf(k),list=doc.washes.filter(w=>(w.c||"vert")===k);
     const wc=document.createElement("canvas");wc.width=W/4;wc.height=H/4;const wx=wc.getContext("2d");wx.fillStyle=wv.rgb;

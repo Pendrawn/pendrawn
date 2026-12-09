@@ -49,6 +49,7 @@ view.addEventListener("pointermove",e=>{
   if(drag&&drag.erase){if(eraseAt(p))render();else paint();return}
   if(drag&&drag.wash){if(washAt(p))render();else paint();return}
   if(drag&&drag.dessin){const P=drag.dessin;if(dist(P[P.length-1],p)>=1.5/viewT.s)P.push([p[0],p[1]]);paint();return}
+  if(cpPicking){paint();return}
   if(tool==="select"&&!drag){const h=hit(p),hl=h&&h.kind==="line"&&h.v<0&&!(sel&&sel.ref===h.ref)?h:null;view.style.cursor=h?"pointer":"";if((hl&&hl.ref)!==(hoverLine&&hoverLine.ref)){hoverLine=hl;paint()}}
   if(tool==="brush"||tool==="erase"||tool==="wash"||tool==="dessin"||drawing)paint();
 });

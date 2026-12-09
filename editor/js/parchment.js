@@ -1,18 +1,28 @@
 /* Pendrawn editor — Parchment background and decorative frames. */
 /* ---------- parchemin ---------- */
 const FONDS={"#ECE0C4":"Parchemin","#F4EEDC":"Vélin clair","#E2CFA4":"Parchemin ancien","#D9BF8E":"Ocre","#DAD6CC":"Gris pierre","#DCE3CF":"Vert d’eau"};
-function makeParchment(seed,tint){
+// gran: granularity 0–100 (30 = the former look). It drives the blotches, the fine grain and the specks of the paper.
+const GRAN_DEF=30;
+function makeParchment(seed,tint,gran){
+  const g=Math.max(0,Math.min(100,gran??GRAN_DEF))/100;
   const c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
   x.fillStyle=tint||C.parch;x.fillRect(0,0,W,H);
   const r=rng(seed*7+3);
-  const lo=document.createElement("canvas");lo.width=64;lo.height=44;const lx=lo.getContext("2d");const id=lx.createImageData(64,44);
-  for(let i=0;i<id.data.length;i+=4){const v=r()*255;id.data[i]=id.data[i+1]=id.data[i+2]=v;id.data[i+3]=255}
-  lx.putImageData(id,0,0);
-  x.globalAlpha=0.10;x.globalCompositeOperation="multiply";x.imageSmoothingEnabled=true;x.drawImage(lo,0,0,W,H);
+  const noise=(w,h,a)=>{const lo=document.createElement("canvas");lo.width=w;lo.height=h;const lx=lo.getContext("2d"),id=lx.createImageData(w,h);
+    for(let i=0;i<id.data.length;i+=4){const v=r()*255;id.data[i]=id.data[i+1]=id.data[i+2]=v;id.data[i+3]=255}
+    lx.putImageData(id,0,0);x.globalAlpha=a;x.globalCompositeOperation="multiply";x.imageSmoothingEnabled=true;x.drawImage(lo,0,0,W,H)};
+  noise(64,44,0.04+0.16*g);                       // large soft stains
+  if(g>0)noise(240,160,0.20*g*g);                 // smaller blotches: the paper looks rougher
   x.globalCompositeOperation="source-over";x.globalAlpha=1;
-  const g=x.createImageData(W,H);const d=g.data;
-  for(let i=0;i<d.length;i+=4){const v=(r()-0.5)*16;d[i]=d[i+1]=d[i+2]=v<0?0:255;d[i+3]=Math.abs(v)}
-  const gc=document.createElement("canvas");gc.width=W;gc.height=H;gc.getContext("2d").putImageData(g,0,0);x.drawImage(gc,0,0);
+  // fine grain, pixel by pixel (amplitude grows with the granularity)
+  const amp=g*27,gd=x.createImageData(W,H),d=gd.data;
+  for(let i=0;i<d.length;i+=4){const v=(r()-0.5)*amp*2;d[i]=d[i+1]=d[i+2]=v<0?0:255;d[i+3]=Math.abs(v)}
+  const gc=document.createElement("canvas");gc.width=W;gc.height=H;gc.getContext("2d").putImageData(gd,0,0);x.drawImage(gc,0,0);
+  // specks and short fibres of the paper
+  const n=Math.round(Math.max(0,g-0.15)*W*H/900);x.lineCap="round";
+  for(let k=0;k<n;k++){const px=r()*W,py=r()*H,dark=r()<0.75;x.strokeStyle=x.fillStyle=dark?`rgba(90,60,30,${0.10+0.25*r()*g})`:`rgba(255,250,235,${0.2+0.3*r()})`;
+    if(r()<0.7){x.beginPath();x.arc(px,py,0.4+r()*1.3*g,0,7);x.fill()}
+    else{const a=r()*6.28,l=2+r()*7;x.lineWidth=0.5+r()*0.6;x.beginPath();x.moveTo(px,py);x.quadraticCurveTo(px+Math.cos(a+.6)*l/2,py+Math.sin(a+.6)*l/2,px+Math.cos(a)*l,py+Math.sin(a)*l);x.stroke()}}
   const vg=x.createRadialGradient(W/2,H/2,H*0.45,W/2,H/2,W*0.62);
   vg.addColorStop(0,"rgba(110,70,30,0)");vg.addColorStop(1,"rgba(110,70,30,0.42)");x.fillStyle=vg;x.fillRect(0,0,W,H);
   return c;

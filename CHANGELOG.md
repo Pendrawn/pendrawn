@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2 (in progress)
+- Parchment: the "grain" setting (a number, easily mixed up with the generator's seed) becomes a Granularity slider (0–100) that really changes the paper, from smooth to rough with stains, fine grain, specks and fibres; an Other pattern button draws its stains again.
+- Eyedropper: a pipette cursor that stays while the eyedropper is on, with no hover effect on the map.
+
 ## 1.0.1
 Symbols: 2,398 (602 plan, 1,766 perspective, 30 both); added in this version: 221 (23 plan, 198 perspective).
 - Title: "Pendrawn - Engraved Estate Maps" (short dash), as on the package page.
