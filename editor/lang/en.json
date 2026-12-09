@@ -247,6 +247,8 @@
   "Type": "Type",
   "Couleur": "Colour",
   "Autre couleur": "Other colour",
+  "Trame du parchemin": "Parchment texture",
+  "Trame du parchemin : {1}": "Parchment texture: {1}",
   "Granularité du parchemin": "Parchment granularity",
   "Granularité du parchemin : {1}": "Parchment granularity: {1}",
   "Autre motif": "Other pattern",

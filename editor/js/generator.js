@@ -38,7 +38,7 @@ function settleLabels(d,pend,riverLine){
 function generate(){
   commit();R=rng(gen.seed);const d=emptyDoc();
   // keep the map settings chosen before generating (« Carte » panel): cartouche, coat of arms, compass rose, scale, frame, background, parchment grain
-  if(doc)for(const k of ["cartouche","blason","compass","echelle","frame","frameStyle","fond","seed","gran"])if(doc[k]!==undefined)d[k]=JSON.parse(JSON.stringify(doc[k]));
+  if(doc)for(const k of ["cartouche","blason","compass","echelle","frame","frameStyle","fond","seed","gran","trame"])if(doc[k]!==undefined)d[k]=JSON.parse(JSON.stringify(doc[k]));
   const MODE=opt.vue||"tout";let R2=R;const rnd2=(a,b)=>a+(b-a)*R2();
   // Each family of elements draws from its own random sequence, derived from the seed and the family name:
   // changing one setting (more forest, more villages…) does not reshuffle the others.
