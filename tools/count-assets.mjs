@@ -7,7 +7,7 @@ function load(read) {
   const ctx = { console, Math, JSON, Object, Array, Set, Map, WeakMap, Number, String, Boolean, Date, RegExp, Error, Promise, parseInt, parseFloat, isFinite, isNaN,
     document: stub, window: stub, navigator: stub, localStorage: stub, location: stub, addEventListener() {}, matchMedia: stub, Image: stub, Path2D: stub, devicePixelRatio: 1, setTimeout() {}, requestAnimationFrame() {} };
   vm.createContext(ctx);
-  const files = ["core", "parchment", "render", "draw-places", "draw-rocks", "draw-plan", "draw-justice", "draw-sketches"];
+  const files = ["core", "parchment", "render", "draw-places", "draw-rocks", "draw-plan", "draw-cemetery", "draw-justice", "draw-sketches"];
   for (const f of files) { try { vm.runInContext(read(`js/${f}.js`), ctx, { filename: f }); } catch (e) { /* drawing code needing the page: ignored */ } }
   const out = vm.runInContext("({PROC:typeof PROC!=='undefined'?Object.fromEntries(Object.entries(PROC).map(([c,v])=>[c,v.n])):{}})", ctx);
   const man = JSON.parse(read("sprites/manifest.json"));
