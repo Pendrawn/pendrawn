@@ -27,6 +27,10 @@ const catsFor=list=>list.filter(c=>(manifest[c]||[]).some((_,i)=>viewOk(c,i)));
 function fixView(){{const cs=catsFor(BRUSH_CATS);if(cs.length&&!cs.includes(opt.brushCat))opt.brushCat=cs[0]}for(const [k,ik,L] of [["symCat","symIdx",SYM_CATS],["decCat","decIdx",DECOR_CATS]]){const cs=catsFor(L);if(!cs.length)continue;if(!cs.includes(opt[k])){opt[k]=cs[0];opt[ik]=0}if(!viewOk(opt[k],opt[ik]))opt[ik]=(manifest[opt[k]]||[]).findIndex((_,i)=>viewOk(opt[k],i))}}
 function toolShown(id){return !(["earth","relief"].includes(id)&&opt.vue==="perspective")}
 function setVue(v){opt.vue=v;document.querySelectorAll("#tools button[data-t]").forEach(b=>b.hidden=!toolShown(b.dataset.t));if(typeof tool!=="undefined"&&!toolShown(tool)&&typeof setTool==="function"){setTool("select")}try{localStorage.setItem("pdr-vue",v)}catch(e){}document.querySelectorAll("#vueBar button").forEach(b=>{const on=b.dataset.v===v;b.setAttribute("aria-pressed",on);b.classList.toggle("vOn",on)});if(typeof panel==="function"&&doc)panel()}
+// generator amounts: none / a few / medium / a lot (the value is a factor of the size and number of symbols)
+const QTY=[0,.35,.7,1.3];
+function qtySel(id,label,v,none){const k=QTY.reduce((b,q,i)=>Math.abs(q-v)<Math.abs(QTY[b]-v)?i:b,0);
+  return `<label for="${id}">${label}</label><select id="${id}">${[none,"Peu","Moyen","Beaucoup"].map((n,i)=>`<option value="${QTY[i]}"${i===k?" selected":""}>${n}</option>`).join("")}</select>`}
 function catSelect(id,cats,val){return `<select id="${id}" data-sort>${cats.map(c=>`<option value="${c}"${c===val?" selected":""}>${CAT_FR[c]}</option>`).join("")}</select>`}
 function palette(cat,idx,flt){return `<div id="palette">${(manifest[cat]||[]).map((s,i)=>flt&&!viewOk(cat,i)&&i!==idx?"":`<button data-i="${i}" aria-pressed="${i===idx}" title="${CAT_FR[cat]} ${i+1}"><img alt="" src="${s.src||s.url||"sprites/"+s.f}"></button>`).join("")}</div>`}
 function panel(){
@@ -74,9 +78,7 @@ function genPanel(){return `<h2>Générateur</h2>
   <label for="gHund">Subdivision (facultatif)</label><input id="gHund" type="text" value="${esc(gen.hundred)}" placeholder="ex. Hundred d’Amesbury">
   <div class="row"><div><label for="gCounty">Région</label><input id="gCounty" type="text" value="${esc(gen.county)}"></div><div style="flex:.5"><label for="gYear">Date</label><input id="gYear" type="text" value="${esc(gen.year)}" placeholder="ex. l’an 510"></div></div>
   <label for="gVil">Villages : ${gen.villages}</label><input id="gVil" type="range" min="1" max="6" value="${gen.villages}">
-  <label for="gFor">Forêts : ${Math.round(gen.forest*100)} %</label><input id="gFor" type="range" min="0" max="100" value="${gen.forest*100}">
-  <label for="gHil">Collines : ${Math.round(gen.hills*100)} %</label><input id="gHil" type="range" min="0" max="100" value="${gen.hills*100}">
-  <label for="gMar">Marais : ${Math.round(gen.marsh*100)} %</label><input id="gMar" type="range" min="0" max="100" value="${gen.marsh*100}">
+  ${qtySel("gFor","Forêts",gen.forest,"Aucune")}${qtySel("gHil","Collines",gen.hills,"Aucune")}${qtySel("gMar","Marais",gen.marsh,"Aucun")}
   <label for="gJeu">Collection de symboles</label><select id="gJeu" data-sort><option value="" data-first>Tous</option>${Object.entries(SETS).filter(([k])=>k!=="pendrawn").map(([k,n])=>`<option value="${k}" data-notr${k===gen.jeu?" selected":""}>${n}</option>`).join("")}</select>
   <label class="chk"><input id="gRiv" type="checkbox"${gen.river?" checked":""}> Rivière</label>
   <div class="row"><div><label for="gSeed">Graine</label><input id="gSeed" type="number" value="${gen.seed}"></div><button id="gDice" style="flex:none;margin-top:26px" title="Nouvelle graine au hasard">Au hasard</button></div>
@@ -132,7 +134,7 @@ $("panel").addEventListener("input",e=>{
    case"oRK":opt.roadKind=v;break;case"rdK":sel.ref.k=v;re=true;break;
    case"oLF":opt.labelFont=v;break;case"oLS":opt.labelSize=+v;lab("Taille : "+v);break;
    case"gNames":gen.names=v;break;case"gManor":gen.manor=v;break;case"gHund":gen.hundred=v;break;case"gCounty":gen.county=v;break;case"gYear":gen.year=v;break;
-   case"gVil":gen.villages=+v;lab("Villages : "+v);break;case"gFor":gen.forest=v/100;lab("Forêts : "+v+" %");break;case"gHil":gen.hills=v/100;lab("Collines : "+v+" %");break;case"gMar":gen.marsh=v/100;lab("Marais : "+v+" %");break;
+   case"gVil":gen.villages=+v;lab("Villages : "+v);break;case"gFor":gen.forest=+v;break;case"gHil":gen.hills=+v;break;case"gMar":gen.marsh=+v;break;
    case"gRiv":gen.river=v;break;case"gJeu":gen.jeu=v;break;case"gSeed":gen.seed=+v||1;break;
    case"oDCol":opt.drawCol=v;break;case"oDW":opt.drawW=+v;lab("Épaisseur : "+v);break;case"sDCol":commit();sel.ref.col=v;re=true;break;case"sDW":sel.ref.w=+v;lab("Épaisseur : "+v);re=true;break;
    case"sScale":sel.ref.s=+v;lab("Taille : "+v);re=true;break;case"sFlip":sel.ref.f=v;re=true;break;case"sRot":sel.ref.r=+v;lab("Rotation : "+v+"°");re=true;break;

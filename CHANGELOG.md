@@ -1,6 +1,7 @@
 # Changelog
 
 ## 1.0.2 (in progress)
+- Generator: Forests, Hills and Marshes are chosen as None / A few / Some / A lot (the % sliders were not real percentages); A lot gives bigger zones than the former maximum.
 - Parchment: the "grain" setting (a number, easily mixed up with the generator's seed) becomes a Granularity slider (0–100) that really changes the paper, from smooth to rough with stains, fine grain, specks and fibres; an Other pattern button draws its stains again.
 - Parchment: new texture (crumbly light and dark patches, sparse vertical streaks and a light relief, like worn plaster or old suede), with two sliders: contrast (0 = none; still readable at 100) and sharpness (soft to crisp edges).
 - Eyedropper: a pipette cursor that stays while the eyedropper is on, with no hover effect on the map.
