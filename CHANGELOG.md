@@ -7,7 +7,7 @@ Symbols: 2,403 (605 plan, 1,768 perspective, 30 both); added in this version: 5 
 - Generator: the Forests, Hills and Marshes sliders show None / A few / Some / A lot instead of a percentage (they were not real percentages); the end of the slider gives bigger zones than the former maximum.
 - Parchment: the "grain" setting (a number, easily mixed up with the generator's seed) becomes a Granularity slider (0–100) that really changes the paper, from smooth to rough with stains, fine grain, specks and fibres; an Other pattern button draws its stains again.
 - Parchment: new texture (crumbly light and dark patches, sparse vertical streaks and a light relief, like worn plaster or old suede), with two sliders: contrast (0 = none; still readable at 100) and sharpness (soft to crisp edges).
-- Cemeteries (Place tool), drawn by the code: 3 seen from above (walled square churchyard, irregular churchyard, burial ground fenced with stakes) and 2 in perspective (rustic graveyard, chapel of the dead).
+- Cemeteries (Place tool, and placed by the generator beside the chapel), drawn by the code: 3 seen from above (walled square churchyard, irregular churchyard, burial ground fenced with stakes) and 2 in perspective (rustic graveyard, chapel of the dead).
 - Place tool: marshes, fields (ploughed, open, hedged, plan) and vineyards can be placed one at a time.
 - Eyedropper: a pipette cursor that stays while the eyedropper is on, with no hover effect on the map.
 

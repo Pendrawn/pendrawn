@@ -137,6 +137,11 @@ function generate(){
   reseed("rivername");
   if(riverLine.length){const i=Math.floor(riverLine.length*rnd(.25,.75)),a=riverLine[i],b=riverLine[Math.min(i+8,riverLine.length-1)];let ang=Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI;if(ang>90)ang-=180;if(ang<-90)ang+=180;
     const nm=pick(P.river);d.__river=nm.charAt(0).toUpperCase()+nm.slice(1);L(null,{t:nm.charAt(0).toUpperCase()+nm.slice(1),x:Math.round(a[0]),y:Math.round(a[1]-48),size:44,f:"it",a:Math.round(ang),red:false})}
+  // churchyard beside the chapel (the first free place around it: away from the river, the roads and the other symbols)
+  reseed("cemetery");{const ch=d.syms.find(s=>s.c==="eglise");if(ch){const roads=d.roads.map(rd=>spline(rd.pts,false,20)),a0=rnd(0,6.283);
+    for(let k=0;k<12;k++){const a=a0+k*.52,q=[ch.x+Math.cos(a)*95,ch.y+Math.sin(a)*70+10];
+      if(q[0]<90||q[0]>W-90||q[1]<120||q[1]>H-60||reserved(q)||nearRiver(q,75)||roads.some(l=>l.some(p=>dist(p,q)<45))||d.syms.some(o=>o!==ch&&dist([o.x,o.y],q)<60))continue;
+      d.syms.push({c:"cimetiere",i:pickI(R,"cimetiere",2),x:Math.round(q[0]),y:Math.round(q[1]),s:1.2,f:R()<.5});break}}}
   reseed("bridges");if(riverLine.length){const hw=t=>d.rivers[0].w0+(d.rivers[0].w1-d.rivers[0].w0)*t;d.bridges=d.bridges||[];
     // a bridge is built square to the river (shortest crossing): the road is straightened on both banks to meet it at a right angle
     d.roads.forEach(rd=>{const line=spline(rd.pts,false,60);let skip=0;const cuts=[];line.forEach((p,k)=>{if(skip>0){skip--;return}let bi=-1,bd=1e9;riverLine.forEach((q,i)=>{const dd=dist(q,p);if(dd<bd){bd=dd;bi=i}});
@@ -164,7 +169,7 @@ function generate(){
     const rd=d.__mill.road;if(rd){const a=rd.pts[0];rd.pts=[a,[Math.round((a[0]+m.x)/2+rnd(-25,25)),Math.round((a[1]+m.y)/2+rnd(-25,25))],[m.x,m.y-6]]}}}   // its path follows
   if(d.bridges.length){const terr=/^(marais|arbre|broussaille|foret|colline)/;d.syms=d.syms.filter(sy=>!terr.test(sy.c)||!d.bridges.some(b=>dist([sy.x,sy.y],[b.x,b.y])<b.len*0.6+60))}
   reseed("plan");if(MODE==="plan"){// tout en plan : équivalents vus de dessus, le reste est retiré
-    const MAP={manoir:"manoir_plan",eglise:"eglise_plan",moulin_eau:"moulin_plan",maison:"maison_plan",village:"village_plan",foret:"foret_plan",arbre:"arbre_plan",broussaille:"arbre_plan",champ_laboure:"champ_plan",champ_ouvert:"champ_plan",champ_haies:"champ_plan",marais:"marais_plan",ruine:"ruine_plan",enceinte:"enceinte"};
+    const MAP={manoir:"manoir_plan",eglise:"eglise_plan",moulin_eau:"moulin_plan",maison:"maison_plan",village:"village_plan",foret:"foret_plan",arbre:"arbre_plan",broussaille:"arbre_plan",champ_laboure:"champ_plan",champ_ouvert:"champ_plan",champ_haies:"champ_plan",marais:"marais_plan",ruine:"ruine_plan",cimetiere:"cimetiere_plan",enceinte:"enceinte"};
     const kept=[];for(const sy of d.syms){const c=MAP[sy.c];if(!c)continue;sy.c=c;if(c!=="enceinte"){sy.i=pickI(R2,c,baseN(c));sy.f=false;sy.r=/^(champ|maison)/.test(c)?Math.round(rnd2(-25,25)):0}kept.push(sy)}d.syms=kept;
     for(let i=pend.length-1;i>=0;i--)if(pend[i].sym&&!d.syms.includes(pend[i].sym))pend.splice(i,1);
     (d.bridges||[]).forEach(b=>b.st=R2()<.5?"pierre_plan":"bois_plan");
