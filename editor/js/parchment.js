@@ -5,7 +5,7 @@ const FONDS={"#ECE0C4":"Parchemin","#F4EEDC":"Vélin clair","#E2CFA4":"Parchemin
 const GRAN_DEF=30;
 // trame: 0–100, worn-plaster / old suede look: crumbly light and dark patches (fractal noise, thresholded),
 // sparse vertical streaks, and a light relief. Computed at half size, then enlarged.
-function addTrame(x,t,r){
+function addTrame(x,t,r,sh){   // t: contrast 0–1, sh: sharpness 0–1
   const w=Math.ceil(W/2),h=Math.ceil(H/2);
   const plane=(cw,ch)=>{const c=document.createElement("canvas");c.width=Math.max(2,Math.ceil(cw));c.height=Math.max(2,Math.ceil(ch));const cx=c.getContext("2d"),id=cx.createImageData(c.width,c.height);
       for(let i=0;i<id.data.length;i+=4){id.data[i]=r()*255;id.data[i+3]=255}cx.putImageData(id,0,0);
@@ -18,14 +18,14 @@ function addTrame(x,t,r){
   const sm=(a,b,v)=>{const u=Math.max(0,Math.min(1,(v-a)/(b-a)));return u*u*(3-2*u)};
   const out=new ImageData(w,h),o=out.data;
   for(let y=0;y<h;y++)for(let X=0;X<w;X++){const p=y*w+X,i=p*4,v=f[p],e=(y>0&&X>0)?v-f[p-w-1]:0;
-    const dark=sm(.47,.42,v),light=sm(.53,.59,v);                       // crumbly patches
+    const bw=.015+.075*(1-sh),dark=sm(.47,.47-bw,v),light=sm(.53,.53+bw,v);   // sharper = narrower edge band                       // crumbly patches
     const st=(streak[i]/255-.5)*2*sm(.55,.75,zone[i]/255);              // vertical streaks, only in some zones
-    let d=light*.55-dark*.6+st*.45+e*6;d=Math.max(-1,Math.min(1,d));
-    const a=Math.min(255,Math.abs(d)*t*170);
+    let d=light*.55-dark*.6+st*(.15+.35*sh)+e*(1.5+7*sh);d=Math.max(-1,Math.min(1,d));
+    const a=Math.min(255,Math.abs(d)*t*95);   // 100 % contrast stays readable
     if(d>0){o[i]=255;o[i+1]=240;o[i+2]=205}else{o[i]=92;o[i+1]=62;o[i+2]=26}o[i+3]=a}
   const c2=document.createElement("canvas");c2.width=w;c2.height=h;c2.getContext("2d").putImageData(out,0,0);
-  x.globalAlpha=1;x.globalCompositeOperation="source-over";x.imageSmoothingEnabled=true;x.drawImage(c2,0,0,W,H)}
-function makeParchment(seed,tint,gran,trame){
+  x.globalAlpha=1;x.globalCompositeOperation="source-over";x.imageSmoothingEnabled=true;const bl=(1-sh)*3;if(bl>.3)x.filter=`blur(${bl.toFixed(1)}px)`;x.drawImage(c2,0,0,W,H);x.filter="none"}
+function makeParchment(seed,tint,gran,trame,trameNet){
   const g=Math.max(0,Math.min(100,gran??GRAN_DEF))/100;
   const c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
   x.fillStyle=tint||C.parch;x.fillRect(0,0,W,H);
@@ -45,7 +45,7 @@ function makeParchment(seed,tint,gran,trame){
   for(let k=0;k<n;k++){const px=r()*W,py=r()*H,dark=r()<0.75;x.strokeStyle=x.fillStyle=dark?`rgba(90,60,30,${0.10+0.25*r()*g})`:`rgba(255,250,235,${0.2+0.3*r()})`;
     if(r()<0.7){x.beginPath();x.arc(px,py,0.4+r()*1.3*g,0,7);x.fill()}
     else{const a=r()*6.28,l=2+r()*7;x.lineWidth=0.5+r()*0.6;x.beginPath();x.moveTo(px,py);x.quadraticCurveTo(px+Math.cos(a+.6)*l/2,py+Math.sin(a+.6)*l/2,px+Math.cos(a)*l,py+Math.sin(a)*l);x.stroke()}}
-  if(trame>0)addTrame(x,Math.min(100,trame)/100,rng(seed*13+5));
+  if(trame>0)addTrame(x,Math.min(100,trame)/100,rng(seed*13+5),Math.max(0,Math.min(100,trameNet??50))/100);
   const vg=x.createRadialGradient(W/2,H/2,H*0.45,W/2,H/2,W*0.62);
   vg.addColorStop(0,"rgba(110,70,30,0)");vg.addColorStop(1,"rgba(110,70,30,0.42)");x.fillStyle=vg;x.fillRect(0,0,W,H);
   return c;
