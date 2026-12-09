@@ -27,10 +27,10 @@ const catsFor=list=>list.filter(c=>(manifest[c]||[]).some((_,i)=>viewOk(c,i)));
 function fixView(){{const cs=catsFor(BRUSH_CATS);if(cs.length&&!cs.includes(opt.brushCat))opt.brushCat=cs[0]}for(const [k,ik,L] of [["symCat","symIdx",SYM_CATS],["decCat","decIdx",DECOR_CATS]]){const cs=catsFor(L);if(!cs.length)continue;if(!cs.includes(opt[k])){opt[k]=cs[0];opt[ik]=0}if(!viewOk(opt[k],opt[ik]))opt[ik]=(manifest[opt[k]]||[]).findIndex((_,i)=>viewOk(opt[k],i))}}
 function toolShown(id){return !(["earth","relief"].includes(id)&&opt.vue==="perspective")}
 function setVue(v){opt.vue=v;document.querySelectorAll("#tools button[data-t]").forEach(b=>b.hidden=!toolShown(b.dataset.t));if(typeof tool!=="undefined"&&!toolShown(tool)&&typeof setTool==="function"){setTool("select")}try{localStorage.setItem("pdr-vue",v)}catch(e){}document.querySelectorAll("#vueBar button").forEach(b=>{const on=b.dataset.v===v;b.setAttribute("aria-pressed",on);b.classList.toggle("vOn",on)});if(typeof panel==="function"&&doc)panel()}
-// generator amounts: none / a few / medium / a lot (the value is a factor of the size and number of symbols)
-const QTY=[0,.35,.7,1.3];
-function qtySel(id,label,v,none){const k=QTY.reduce((b,q,i)=>Math.abs(q-v)<Math.abs(QTY[b]-v)?i:b,0);
-  return `<label for="${id}">${label}</label><select id="${id}">${[none,"Peu","Moyen","Beaucoup"].map((n,i)=>`<option value="${QTY[i]}"${i===k?" selected":""}>${n}</option>`).join("")}</select>`}
+// generator amounts: a slider 0–100 (factor 0–1.3 of the size and number of symbols), shown in words: none / a few / some / a lot
+const QTY_MAX=1.3,qtyWord=(v,none)=>v<=0?none:v<34?"Peu":v<67?"Moyen":"Beaucoup";
+function qtySel(id,label,f,none){const v=Math.round(Math.min(QTY_MAX,f)/QTY_MAX*100);
+  return `<label for="${id}">${TF(label+" : {1}",T(qtyWord(v,none)))}</label><input id="${id}" type="range" min="0" max="100" value="${v}" data-none="${none}">`}
 function catSelect(id,cats,val){return `<select id="${id}" data-sort>${cats.map(c=>`<option value="${c}"${c===val?" selected":""}>${CAT_FR[c]}</option>`).join("")}</select>`}
 function palette(cat,idx,flt){return `<div id="palette">${(manifest[cat]||[]).map((s,i)=>flt&&!viewOk(cat,i)&&i!==idx?"":`<button data-i="${i}" aria-pressed="${i===idx}" title="${CAT_FR[cat]} ${i+1}"><img alt="" src="${s.src||s.url||"sprites/"+s.f}"></button>`).join("")}</div>`}
 function panel(){
@@ -134,7 +134,8 @@ $("panel").addEventListener("input",e=>{
    case"oRK":opt.roadKind=v;break;case"rdK":sel.ref.k=v;re=true;break;
    case"oLF":opt.labelFont=v;break;case"oLS":opt.labelSize=+v;lab("Taille : "+v);break;
    case"gNames":gen.names=v;break;case"gManor":gen.manor=v;break;case"gHund":gen.hundred=v;break;case"gCounty":gen.county=v;break;case"gYear":gen.year=v;break;
-   case"gVil":gen.villages=+v;lab("Villages : "+v);break;case"gFor":gen.forest=+v;break;case"gHil":gen.hills=+v;break;case"gMar":gen.marsh=+v;break;
+   case"gVil":gen.villages=+v;lab("Villages : "+v);break;case"gFor":case"gHil":case"gMar":{const f=+v/100*QTY_MAX;if(e.target.id==="gFor")gen.forest=f;else if(e.target.id==="gHil")gen.hills=f;else gen.marsh=f;
+     lab(TF({gFor:"Forêts : {1}",gHil:"Collines : {1}",gMar:"Marais : {1}"}[e.target.id],T(qtyWord(+v,e.target.dataset.none))));break}
    case"gRiv":gen.river=v;break;case"gJeu":gen.jeu=v;break;case"gSeed":gen.seed=+v||1;break;
    case"oDCol":opt.drawCol=v;break;case"oDW":opt.drawW=+v;lab("Épaisseur : "+v);break;case"sDCol":commit();sel.ref.col=v;re=true;break;case"sDW":sel.ref.w=+v;lab("Épaisseur : "+v);re=true;break;
    case"sScale":sel.ref.s=+v;lab("Taille : "+v);re=true;break;case"sFlip":sel.ref.f=v;re=true;break;case"sRot":sel.ref.r=+v;lab("Rotation : "+v+"°");re=true;break;
