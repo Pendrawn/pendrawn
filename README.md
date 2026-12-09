@@ -10,7 +10,7 @@ Use them as background on FoundryVTT scenes, or export them as images.
 ## Features
 - **Generator**: one click gives a complete estate (manor house, villages, fields, woods, hills, river with bridges, roads, chapel, mill, boundary). Same seed, same map. Place-name sets: English, French, German, and English landscape with French-style names.
 - **Perspective or plan**: a View filter switches between engraved symbols drawn in perspective and items seen from above (buildings, fields, forests, walls and enclosures, contour-line hills, banks and ditches, plan-view bridges); the generator follows it.
-- **Symbols** (version 1.0.1): 2,398 — 602 seen from above, 1,766 in perspective, 30 for both views; 2,279 engraved images by K. M. Alexander and 119 drawn by the code.
+- **Symbols** (version 1.0.2): 2,398 — 602 seen from above, 1,766 in perspective, 30 for both views; 2,279 engraved images by K. M. Alexander and 119 drawn by the code.
 - **Editor**: place symbols and decorations, paint terrain with a brush, draw rivers, roads (three kinds), bodies of water and boundaries, colour washes, texts, bridges (three styles), cartouche, compass rose (6 styles), scale bar, frame, background tint, coat of arms, stacking order.
 - **Stored in the scene**: the editable map is saved in the scene itself; reopen the editor any time to change it. **Apply to scene** exports an image (size, cropping and format chosen in the export window) and sets it as the scene background.
 - **Players**: a player who owns a scene can open the editor for it. If players cannot upload files, the image is relayed through the GM's browser.
@@ -68,7 +68,7 @@ Générez et dessinez des cartes de manoirs, fiefs ou villages dans le style d'u
 ## Fonctions
 - **Générateur** : un clic donne un domaine complet (demeure, villages, champs, bois, collines, rivière et ponts, chemins, chapelle, moulin, limites). Même graine, même carte. Jeux de noms : anglais, français, allemands, et campagne anglaise avec des noms francisés.
 - **Perspective ou plan** : un filtre Vue bascule entre les symboles en perspective et les éléments vus de dessus (bâtiments, champs, forêts, murs et enceintes, collines en courbes de niveau, talus et fossés, ponts en plan) ; le générateur le suit.
-- **Symboles** (version 1.0.1) : 2 398 — 602 vus de dessus, 1 766 en perspective, 30 pour les deux vues ; 2 279 gravures de K. M. Alexander et 119 dessinés par le code.
+- **Symboles** (version 1.0.2) : 2 398 — 602 vus de dessus, 1 766 en perspective, 30 pour les deux vues ; 2 279 gravures de K. M. Alexander et 119 dessinés par le code.
 - **Éditeur** : lieux et décors, pinceau de terrain, rivières, chemins (trois types), étendues d'eau, limites, lavis de couleur, textes, ponts (trois styles), cartouche, rose des vents (6 styles), échelle, cadre, teinte du fond, blason, ordre de superposition.
 - **Rangée dans la scène** : la carte modifiable est enregistrée dans la scène elle-même. **Appliquer à la scène** exporte l’image (taille, recadrage et format dans la fenêtre d’export) et la met en fond de la scène.
 - **Joueurs** : un joueur propriétaire d'une scène peut ouvrir l'éditeur pour cette scène. S'il n'a pas le droit de téléverser, l'image passe par le navigateur du MJ.

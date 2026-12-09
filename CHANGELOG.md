@@ -1,6 +1,7 @@
 # Changelog
 
-## 1.0.2 (in progress)
+## 1.0.2
+Symbols: 2,398 (602 plan, 1,766 perspective, 30 both); added in this version: none.
 - Generator: bridges are built square to the river (shortest crossing), the road being straightened on both banks to meet them; the path to the water mill stops at the mill instead of bridging the river under it, and a mill right against a bridge is moved a little along the river.
 - Generator: when the cartouche had been moved (e.g. to the top left), almost the whole map was kept free for it, so forests, hills and marshes had nowhere to go. The areas kept free now follow the real places of the cartouche, the compass rose and the scale bar; villages avoid them too.
 - Generator: the Forests, Hills and Marshes sliders show None / A few / Some / A lot instead of a percentage (they were not real percentages); the end of the slider gives bigger zones than the former maximum.
