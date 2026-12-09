@@ -70,10 +70,13 @@ function generate(){
   if(riverLine.length){let bi=0;riverLine.forEach((q,i)=>{if(dist(q,manor)<dist(riverLine[bi],manor))bi=i});const best=riverLine[bi],dx=manor[0]-best[0],dy=manor[1]-best[1],n=Math.hypot(dx,dy)||1;const rv=d.rivers[0],hwm=rv.w0+(rv.w1-rv.w0)*bi/(riverLine.length-1),ta=riverLine[Math.max(0,bi-2)],tb=riverLine[Math.min(riverLine.length-1,bi+2)],tl=Math.hypot(tb[0]-ta[0],tb[1]-ta[1])||1;let nN=[-(tb[1]-ta[1])/tl,(tb[0]-ta[0])/tl];if(nN[1]>0)nN=[-nN[0],-nN[1]];let nM=[-(tb[1]-ta[1])/tl,(tb[0]-ta[0])/tl];if(nM[0]*dx+nM[1]*dy<0)nM=[-nM[0],-nM[1]];const mp=[best[0]+nN[0]*(hwm+3),best[1]+nN[1]*(hwm+3)];
     d.syms.push({c:"moulin_eau",i:0,x:Math.round(mp[0]),y:Math.round(mp[1]),s:1.1,f:false});taken.push(mp);d.__mill={q:best,u:nM,hw:hwm,sym:d.syms[d.syms.length-1]};L(d.syms[d.syms.length-1],{t:P.mill,x:Math.round(mp[0]),y:Math.round(mp[1])+22,size:26,f:"it",a:0,red:false});
     d.roads.push({pts:[[Math.round(manor[0]),Math.round(manor[1]+10)],[Math.round((manor[0]+mp[0])/2+rnd(-30,30)),Math.round((manor[1]+mp[1])/2+rnd(-30,30))],[Math.round(mp[0]),Math.round(mp[1])]],k:"sentier"});d.__mill.road=d.roads[d.roads.length-1]}
+  // areas kept free for the cartouche, the compass rose and the scale bar, wherever they have been moved
+  const ca=d.cartouche,co=d.compass,ec=d.echelle;
+  const reserved=q=>(ca.on!==false&&Math.abs(q[0]-ca.x)<430&&q[1]>ca.y-190&&q[1]<ca.y+130)||(co.on!==false&&Math.abs(q[0]-co.x)<150&&Math.abs(q[1]-co.y)<150)||(ec&&ec.on&&Math.abs(q[0]-ec.x)<ec.len/2+40&&q[1]>ec.y-70&&q[1]<ec.y+50);
   // villages
   reseed("villages");
   const vnames=[...P.village].sort(()=>R()-.5),vill=[];
-  for(let v=0;v<gen.villages;v++){let p=null;for(let k=0;k<200;k++){const q=[rnd(180,W-180),rnd(200,H-160)];if(inside(q)&&free(q,330)&&!nearRiver(q,90)&&!(q[0]>1800&&q[1]>1300)){p=q;break}}
+  for(let v=0;v<gen.villages;v++){let p=null;for(let k=0;k<200;k++){const q=[rnd(180,W-180),rnd(200,H-160)];if(inside(q)&&free(q,330)&&!nearRiver(q,90)&&!reserved(q)){p=q;break}}
     if(!p)continue;vill.push(p);taken.push(p);const small=R()<.3;
     d.syms.push({c:small?"maison":"village",i:pickI(R,small?"maison":"village",small?4:10),x:Math.round(p[0]),y:Math.round(p[1]),s:small?1.0:1.05,f:R()<.5});
     L(d.syms[d.syms.length-1],{t:(small?P.hamlet(vnames[v]):vnames[v]),x:Math.round(p[0]),y:Math.round(p[1])+24,size:30,f:"it",a:0,red:false});
@@ -85,7 +88,6 @@ function generate(){
   // zones forêt / collines (côtés opposés)
   reseed("zones");
   const fa=rnd(0,6.283),fc=[manor[0]+Math.cos(fa)*W*.36,manor[1]+Math.sin(fa)*H*.36],hc=[manor[0]-Math.cos(fa)*W*.36,manor[1]-Math.sin(fa)*H*.36];
-  const reserved=q=>(q[0]>d.cartouche.x-380&&q[1]>d.cartouche.y-170)||(q[0]>d.compass.x-130&&q[1]<d.compass.y+130);
   const occupied=(q,m)=>!free(q,m+60)||(riverLine.length&&nearRiver(q,75))||reserved(q);
   const scatterZone=(c,center,rx,ry,count,minD,sc)=>{let n=0,placed=[];for(let k=0;k<count*10&&n<count;k++){const a=rnd(0,6.283),r=Math.sqrt(R());const q=[center[0]+Math.cos(a)*rx*r,center[1]+Math.sin(a)*ry*r];
       if(q[0]<50||q[0]>W-50||q[1]<70||q[1]>H-40)continue;if(occupied(q,150))continue;if(placed.some(p=>dist(p,q)<minD))continue;placed.push(q);n++;
