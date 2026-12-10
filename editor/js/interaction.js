@@ -8,7 +8,7 @@ function brushAt(p){
   for(let k=0;k<tries;k++){const a=Math.random()*6.283,r=Math.sqrt(Math.random())*opt.radius,q=[p[0]+Math.cos(a)*r,p[1]+Math.sin(a)*r];
     if(q[0]<30||q[0]>W-30||q[1]<40||q[1]>H-30)continue;
     if(doc.syms.some(s=>LAYER(s.c)===LAYER(c)&&dist([s.x,s.y],q)<sp*(s.c===c?1:0.8)))continue;
-    doc.syms.push({c,i:ok[Math.floor(Math.random()*ok.length)],x:Math.round(q[0]),y:Math.round(q[1]),s:+(DEF_SCALE[c]*(0.85+Math.random()*0.3)).toFixed(2),f:Math.random()<0.5});added=true}
+    {const ii=ok[Math.floor(Math.random()*ok.length)];doc.syms.push({c,i:ii,x:Math.round(q[0]),y:Math.round(q[1]),s:+(defScale(c,ii)*(0.85+Math.random()*0.3)).toFixed(2),f:Math.random()<0.5});added=true}}
   return added;
 }
 function washAt(p){const c=opt.washColor;if(opt.washErase){const n=doc.washes.length;doc.washes=doc.washes.filter(w=>dist([w.x,w.y],p)>opt.radius*.8);return n!==doc.washes.length}
@@ -27,7 +27,7 @@ view.addEventListener("pointerdown",e=>{
   if(tool==="select"){const h=e.shiftKey?null:hit(p);
     if(!e.shiftKey&&sel&&sel.kind==="multi"&&sel.items.some(it=>{const b=selBox(it);return b&&inBox(p,[b[0]-6,b[1]-6,b[2]+6,b[3]+6])})){commit();drag={sel:true,p0:p,orig:selPos(sel)};paint();return}
     if(h){sel=h;commit();drag={sel:true,p0:p,orig:selPos(sel)}}else{sel=null;drag={rect:true,p0:p,p1:p}}panel();paint();return}
-  if(tool==="symbol"||tool==="decor"){commit();const cc=tool==="decor"?opt.decCat:opt.symCat,ii=tool==="decor"?opt.decIdx:opt.symIdx;const s={c:cc,i:ii,x:Math.round(p[0]),y:Math.round(p[1]),s:DEF_SCALE[cc],f:false};doc.syms.push(s);sel={kind:"sym",ref:s};render();panel();return}
+  if(tool==="symbol"||tool==="decor"){commit();const cc=tool==="decor"?opt.decCat:opt.symCat,ii=tool==="decor"?opt.decIdx:opt.symIdx;const s={c:cc,i:ii,x:Math.round(p[0]),y:Math.round(p[1]),s:defScale(cc,ii),f:false};doc.syms.push(s);sel={kind:"sym",ref:s};render();panel();return}
   if(tool==="brush"){commit();brushAt(p);drag={brush:true};render();return}
   if(tool==="erase"){commit();eraseAt(p);drag={erase:true};render();return}
   if(tool==="wash"){commit();washAt(p);drag={wash:true};render();return}

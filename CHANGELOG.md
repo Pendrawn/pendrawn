@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- Decor: the Engraved figure category is merged into Figure (its figures follow the existing ones, at their usual size); its last image (a torture scene) moves to Gallows and pillory. Figure is now offered in both views, so its figures also appear when the View is set to Plan. Saved maps are converted when opened (document format 7).
+
 ## 1.0.2
 Symbols: 2,403 (605 plan, 1,768 perspective, 30 both); added in this version: 5 (3 plan, 2 perspective).
 - Generator: bridges are built square to the river (shortest crossing), the road being straightened on both banks to meet them; the path to the water mill stops at the mill instead of bridging the river under it, and a mill right against a bridge is moved a little along the river.
